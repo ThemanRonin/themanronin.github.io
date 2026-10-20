@@ -158,10 +158,9 @@
         justify-content: space-between;
         gap: 10px;
         flex-wrap: wrap;
-        margin-bottom: 18px;
+        margin-bottom: 14px;
     }
     .toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    /* 云同步与常规功能之间的间隔 */
     .toolbar-gap { width: 14px; flex-shrink: 0; }
 
     input[type="month"] {
@@ -181,6 +180,79 @@
     }
     input[type="month"]:hover { border-color: #c0c0c0; }
     input[type="month"]:focus-visible { border-color: var(--accent); }
+
+    /* ---------- 显示默认班次复选框 ---------- */
+    .toggle-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .02em;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+        transition: all var(--transition);
+    }
+    .toggle-check:hover { border-color: #c0c0c0; background: #f4f4f4; }
+    .toggle-check input {
+        width: 12px;
+        height: 12px;
+        margin: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+    }
+    .toggle-check.is-on {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+    }
+    .toggle-check.is-on:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .toggle-check.is-on input { accent-color: #fff; }
+
+    /* ---------- 分段按钮（A/B 班、白/夜班） ---------- */
+    .seg-group {
+        display: inline-flex;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .seg-btn {
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .02em;
+        font-family: var(--font-sans);
+        color: var(--text);
+        background: var(--surface);
+        border: none;
+        border-right: 1px solid var(--border);
+        cursor: pointer;
+        outline: none;
+        white-space: nowrap;
+        transition: all var(--transition);
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn:hover:not(:disabled):not([aria-pressed="true"]) { background: #f4f4f4; }
+    .seg-btn[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: 600; }
+    .seg-btn:disabled { opacity: .38; cursor: not-allowed; }
+    .seg-btn:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+
+    /* ---------- 周期提示 ---------- */
+    .period-caption {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        letter-spacing: .02em;
+        text-align: right;
+        margin-bottom: 5px;
+        min-height: 16px;
+    }
 
     /* ---------- 星期头 ---------- */
     .weekdays {
@@ -263,7 +335,7 @@
     .day.weekend .day-num { color: #b35b00; }
     .day.today.weekend .day-num { color: var(--today-ring); }
 
-    /* 班次徽标：允许换行，窄屏下「白班加班」自动折成两行 */
+    /* 班次徽标 */
     .shift-badge {
         max-width: 100%;
         font-size: 13px;
@@ -320,7 +392,6 @@
     .stat-num { font-family: var(--font-mono); font-weight: 700; }
     .stat-total { font-size: 11px; color: var(--text-tertiary); margin-left: auto; letter-spacing: .02em; }
 
-    .note { font-size: 11px; color: var(--text-tertiary); letter-spacing: 0.02em; }
     .mt-md { margin-top: 20px; }
     .mt-sm { margin-top: 10px; }
 
@@ -576,7 +647,6 @@
     .sync-row select:focus { border-color: var(--accent); }
     .sync-actions { display: flex; gap: 8px; margin-left: auto; }
 
-    /* 云端 / 本地数据对比（使用微软雅黑，不用等宽字体） */
     .sync-compare {
         display: flex;
         flex-direction: column;
@@ -737,6 +807,12 @@
         background: rgba(102, 217, 232, .10);
         border-color: rgba(102, 217, 232, .28);
     }
+    [data-theme="dark"] .toggle-check:hover { background: #232328; border-color: #45454d; }
+    [data-theme="dark"] .toggle-check.is-on { color: #101013; }
+    [data-theme="dark"] .toggle-check.is-on:hover { background: #ffffff; border-color: #ffffff; }
+    [data-theme="dark"] .toggle-check.is-on input { accent-color: #101013; }
+    [data-theme="dark"] .seg-btn:hover:not(:disabled):not([aria-pressed="true"]) { background: #232328; }
+    [data-theme="dark"] .seg-btn[aria-pressed="true"] { color: #101013; }
 
     [data-theme="dark"] .c-day     { --sc: #79b8ff; --sb: rgba(121, 184, 255, .14); }
     [data-theme="dark"] .c-night   { --sc: #c792ea; --sb: rgba(199, 146, 234, .14); }
@@ -761,12 +837,12 @@
         .header-icon { width: 16px; height: 16px; }
         .toolbar { gap: 8px; }
         .toolbar-group { flex: 1 1 auto; }
-        .toolbar-gap { width: 10px; }
+        .toolbar-gap { width: 8px; }
         input[type="month"] { min-width: 0; flex: 1; font-size: 12px; }
         .btn.icon-btn { width: 30px; height: 30px; }
+        .seg-btn { padding: 5px 9px; }
         .day { min-height: 82px; padding: 7px 3px; gap: 5px; }
         .day-num { font-size: 19px; min-width: 30px; height: 30px; }
-        /* 窄屏徽标收窄内边距，四字班次自动折成两行（白班 / 加班） */
         .shift-badge { font-size: 10px; padding: 2px 4px; border-radius: 2px; line-height: 1.35; }
         .shift-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
         .shift-option { padding: 10px 9px; font-size: 11px; }
@@ -805,20 +881,33 @@
             <!-- 工具栏 -->
             <div class="toolbar">
                 <div class="toolbar-group">
-                    <button class="btn icon-btn" id="prevMonthBtn" type="button" title="上一月" aria-label="上一月">‹</button>
-                    <input type="month" id="monthPicker" aria-label="选择年月">
-                    <button class="btn icon-btn" id="nextMonthBtn" type="button" title="下一月" aria-label="下一月">›</button>
+                    <button class="btn icon-btn" id="prevMonthBtn" type="button" title="上一期" aria-label="上一期">‹</button>
+                    <input type="month" id="monthPicker" aria-label="选择期次">
+                    <button class="btn icon-btn" id="nextMonthBtn" type="button" title="下一期" aria-label="下一期">›</button>
                 </div>
                 <div class="toolbar-group">
                     <button class="btn small" id="todayBtn" type="button">回到今天</button>
-                    <button class="btn small" id="defaultBtn" type="button" aria-pressed="false" title="工作2天休息2天，白/夜班每2个班次周期切换">默认班次</button>
-                    <button class="btn small" id="invertBtn" type="button" aria-pressed="false" disabled title="临时互换默认的白班与夜班">倒转</button>
+                    <label class="toggle-check" id="defaultToggleLabel">
+                        <input type="checkbox" id="defaultEnabled">
+                        <span>显示默认班次</span>
+                    </label>
+                    <div class="seg-group" id="groupSwitch" role="group" aria-label="选择班组">
+                        <button class="seg-btn" type="button" data-group="A">A班</button>
+                        <button class="seg-btn" type="button" data-group="B">B班</button>
+                    </div>
+                    <div class="seg-group" id="shiftSwitch" role="group" aria-label="选择白班或夜班">
+                        <button class="seg-btn" type="button" data-shift="day">白班</button>
+                        <button class="seg-btn" type="button" data-shift="night">夜班</button>
+                    </div>
+                    <span class="toolbar-gap" aria-hidden="true"></span>
                     <button class="btn small" id="importBtn" type="button">导入</button>
                     <button class="btn small" id="exportBtn" type="button">导出</button>
-                    <span class="toolbar-gap" aria-hidden="true"></span>
                     <button class="btn small" id="syncBtn" type="button">云同步</button>
                 </div>
             </div>
+
+            <!-- 周期提示 -->
+            <div class="period-caption" id="periodCaption"></div>
 
             <!-- 星期 -->
             <div class="weekdays">
@@ -831,8 +920,6 @@
             <!-- 统计 -->
             <div class="section-label mt-md"><span id="periodLabel">本期统计</span></div>
             <div class="stats" id="stats"></div>
-
-            <p class="note mt-sm">点击任意日期即可设置班次。数据默认保存在当前浏览器中；只有主动点击「云同步 → 上传」时，才会写入你自己的 JSONBin。统计按班次周期计算：查看某月时，统计该月 1 号所在周期（上月 26 号至本月 25 号），26 号及以后计入下期。「默认班次」按工作 2 天、休息 2 天循环，工作日每 2 个班次周期在夜班 / 白班之间切换：10 月、11 月班次（9/26 - 11/25）为夜班，12 月、1 月班次（11/26 - 1/25）为白班。开启「倒转」可临时互换默认的白班 / 夜班，不影响手动设置。</p>
         </main>
 
         <!-- ================= 侧栏 ================= -->
@@ -984,7 +1071,7 @@
             <button class="btn small" id="restoreBackup" type="button" disabled>恢复自动备份</button>
         </div>
 
-        <div class="import-hint" style="margin-top:8px">JSON 备份包含排班与「默认班次 / 倒转」开关；CSV 与文本只含排班。</div>
+        <div class="import-hint" style="margin-top:8px">JSON 备份包含排班与「显示默认班次 / 班组 / 班次类型」设置；CSV 与文本只含排班。</div>
         <div class="import-status" id="exportStatus" style="margin-top:10px"></div>
     </div>
 </div>
@@ -1014,15 +1101,11 @@
     const $ = function (id) { return document.getElementById(id); };
 
     /* ============================================================
-            这里保存的只是个人排班数据
-            非敏感内容，公开到仓库并无大碍
-            因此直接将配置写入源码，省去在每台设备上重复填写的麻烦。
-            如果哪天觉得不妥，只需在 JSONBin 后台重建 Access Key 并更新
-            SYNC_DEFAULT.key 即可，Bin ID 不受影响。
+       云同步配置（个人排班数据，非敏感内容）
        ============================================================ */
     const SYNC_DEFAULT = {
-        binId: '6ad307b2ffd5d1605372d051',        // Bin ID
-        key:   '$2a$10$OH.5eWnz3mflLI45mtYKouNkL9nrKIaAveu37K.KKpThlGhjaHdCG'     // Access Key
+        binId: '6ad307b2ffd5d1605372d051',
+        key:   '$2a$10$OH.5eWnz3mflLI45mtYKouNkL9nrKIaAveu37K.KKpThlGhjaHdCG'
     };
     const SYNC_PLACEHOLDER_BIN = 'PUT_YOUR_BIN_ID_HERE';
     const SYNC_PLACEHOLDER_KEY = 'PUT_YOUR_ACCESS_KEY_HERE';
@@ -1041,7 +1124,6 @@
     const SHIFT_MAP = {};
     SHIFT_DEFS.forEach(function (s) { SHIFT_MAP[s.id] = s; });
 
-    /* 导入时识别班次名称（键统一小写） */
     const SHIFT_ALIASES = {
         '白班': 'day', '白': 'day', '日班': 'day', '早班': 'day', 'day': 'day',
         '夜班': 'night', '夜': 'night', '晚班': 'night', 'night': 'night',
@@ -1057,23 +1139,22 @@
     const WEEK_SHORT = ['日', '一', '二', '三', '四', '五', '六'];
     const STORE_KEY = 'shift_calendar_v1';
     const DEFAULT_KEY = 'shift_calendar_default_v1';
-    const INVERT_KEY = 'shift_calendar_invert_v1';
+    const GROUP_KEY = 'shift_calendar_group_v1';
+    const SHIFTTYPE_KEY = 'shift_calendar_shifttype_v1';
     const BACKUP_KEY = 'shift_calendar_backup_v1';
     const LOCAL_META_KEY = 'shift_calendar_local_meta_v1';
     const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-    /* 统计周期：上月 26 号 ~ 本月 25 号（含首尾，覆盖本月 1 号所在周期） */
+    /* 统计周期：上月 26 号 ~ 本月 25 号（含首尾） */
     const PERIOD_START_DAY = 26;
     const PERIOD_END_DAY = 25;
 
-    /* 默认班次规则 */
+    /* 默认班次规则：工作 2 天、休息 2 天循环，B 班相位偏移 2 天 */
     const DEFAULT_RULE = {
         baseDate: { y: 2026, m: 9, d: 12 },
         cycle: 4,
         restCount: 2,
-        shiftBaseYear: 2026,
-        shiftBaseMonth: 9,
-        groupSize: 2
+        groupBPhase: 2
     };
 
     /* ============================================================
@@ -1082,14 +1163,13 @@
     const calendarEl   = $('calendar');
     const statsEl      = $('stats');
     const periodLabel  = $('periodLabel');
+    const periodCaption= $('periodCaption');
     const monthPicker  = $('monthPicker');
     const overlay      = $('overlay');
     const modalTitle   = $('modalTitle');
     const modalSub     = $('modalSub');
     const shiftGrid    = $('shiftGrid');
     const clearDayBtn  = $('clearDayBtn');
-    const defaultBtn   = $('defaultBtn');
-    const invertBtn    = $('invertBtn');
 
     const importOverlay = $('importOverlay');
     const importText    = $('importText');
@@ -1120,6 +1200,15 @@
         return Math.round(Date.UTC(y, m, d) / 86400000);
     }
 
+    /* 某日期所属的班次周期（26 号及以后算下一期） */
+    function periodForDate(y, m, d) {
+        if (d >= PERIOD_START_DAY) {
+            m++;
+            if (m > 11) { m = 0; y++; }
+        }
+        return { y: y, m: m };
+    }
+
     let toastTimer = null;
     function showToast(msg) {
         const t = $('toast');
@@ -1129,7 +1218,6 @@
         toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
     }
 
-    /* 统一时间格式：yyyy-MM-dd HH:mm:ss */
     function formatTs(ts) {
         if (!ts) return '—';
         const d = new Date(ts);
@@ -1137,11 +1225,9 @@
             ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
     }
 
-    /* 相对时间差：刚刚 / x秒前 / x分y秒前 / x小时y分前 / x天y小时前 */
     function formatAgo(ts) {
         if (!ts) return '';
         const diff = Date.now() - ts;
-        /* 未来时间（跨设备时钟偏差）不显示负数 */
         if (diff < 0) return '刚刚';
         const sec = Math.floor(diff / 1000);
         if (sec < 1) return '刚刚';
@@ -1155,7 +1241,6 @@
         return day + '天前';
     }
 
-    /* 时间 + 时间差：2026-10-17 19:48:29 (3分45秒前) */
     function formatTsWithAgo(ts) {
         if (!ts) return '—';
         return formatTs(ts) + ' (' + formatAgo(ts) + ')';
@@ -1178,7 +1263,15 @@
         return sm + '月' + sd + '日 - ' + ed + '日';
     }
 
-    /* 任一模态打开时锁定页面滚动，避免关闭一个弹窗后背景被误解锁 */
+    /* ISO 周数 */
+    function isoWeek(dt) {
+        const d = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    }
+
     function anyOverlayOpen() {
         return [overlay, importOverlay, syncOverlay, confirmOverlay, exportOverlay].some(function (el) {
             return el && el.classList.contains('open');
@@ -1304,7 +1397,6 @@
     /* ============================================================
        持久化
        ============================================================ */
-    /* 只保留合法日期键与已知班次，供本地读取、云端下载、JSON 恢复共用 */
     function sanitizeStore(data) {
         const out = {};
         if (!data || typeof data !== 'object') return out;
@@ -1316,7 +1408,6 @@
         return out;
     }
 
-    /* 两个排班表是否完全一致（键集合与班次值都相同） */
     function storeEqual(a, b) {
         const ka = Object.keys(a);
         const kb = Object.keys(b);
@@ -1338,7 +1429,6 @@
         }
     }
 
-    /* 本地数据最后修改时间（用于判断本地是否被修改 / 覆盖） */
     function loadLocalMeta() {
         try {
             const raw = localStorage.getItem(LOCAL_META_KEY);
@@ -1351,7 +1441,7 @@
     }
 
     function saveLocalMeta() {
-        try { localStorage.setItem(LOCAL_META_KEY, JSON.stringify(localMeta)); } catch (e) { /* 忽略 */ }
+        try { localStorage.setItem(LOCAL_META_KEY, JSON.stringify(localMeta)); } catch (e) { }
     }
 
     function saveStore() {
@@ -1362,7 +1452,6 @@
             showToast('本地保存失败，请尽快导出备份');
             return;
         }
-        /* 只有内容真的发生变化时才更新本地修改时间 */
         if (json !== lastSavedStoreJson) {
             lastSavedStoreJson = json;
             localMeta.modifiedAt = Date.now();
@@ -1371,7 +1460,6 @@
         }
     }
 
-    /* 覆盖性操作前的本地快照，可在「导出 / 备份」中恢复 */
     function backupStore(reason) {
         if (!Object.keys(store).length) return;
         try {
@@ -1379,12 +1467,13 @@
                 store: store,
                 settings: {
                     defaultEnabled: defaultEnabled,
-                    inverted: inverted
+                    defaultGroup: defaultGroup,
+                    defaultShiftType: defaultShiftType
                 },
                 savedAt: Date.now(),
                 reason: reason || ''
             }));
-        } catch (e) { /* 容量不足时忽略，手动导出仍可用 */ }
+        } catch (e) { }
     }
 
     function loadBackup() {
@@ -1412,23 +1501,31 @@
     }
     function saveDefaultEnabled() {
         try { localStorage.setItem(DEFAULT_KEY, defaultEnabled ? '1' : '0'); }
-        catch (e) { /* 忽略 */ }
+        catch (e) { }
     }
 
-    function loadInverted() {
-        try { return localStorage.getItem(INVERT_KEY) === '1'; }
-        catch (e) { return false; }
+    function loadDefaultGroup() {
+        try {
+            const v = localStorage.getItem(GROUP_KEY);
+            return v === 'B' ? 'B' : 'A';
+        } catch (e) { return 'A'; }
     }
-    function saveInverted() {
-        try { localStorage.setItem(INVERT_KEY, inverted ? '1' : '0'); }
-        catch (e) { /* 忽略 */ }
+    function saveDefaultGroup() {
+        try { localStorage.setItem(GROUP_KEY, defaultGroup); } catch (e) { }
+    }
+
+    function loadDefaultShiftType() {
+        try {
+            const v = localStorage.getItem(SHIFTTYPE_KEY);
+            return v === 'day' ? 'day' : 'night';
+        } catch (e) { return 'night'; }
+    }
+    function saveDefaultShiftType() {
+        try { localStorage.setItem(SHIFTTYPE_KEY, defaultShiftType); } catch (e) { }
     }
 
     /* ============================================================
        云同步
-       配置直接读源码内置值；打开弹窗时查询一次云端并缓存，
-       上传 / 下载直接使用缓存，只有点「刷新」才重新读取。
-       时间显示附带相对时间差，弹窗打开期间每秒刷新。
        ============================================================ */
     const SYNC_META_KEY = 'shift_calendar_sync_meta_v1';
     const SYNC_TIMEOUT_MS = 12000;
@@ -1443,12 +1540,8 @@
         ? { binId: SYNC_DEFAULT.binId, key: SYNC_DEFAULT.key }
         : { binId: '', key: '' };
 
-    /* 本次查询到的云端数据快照：{ remoteStore, remoteTs, count, fetchedAt } */
     let syncCache = null;
 
-    /* 上次成功同步的时间，用于判断云端是否在其它设备上被更新过。
-       JSONBin 不提供服务器端更新时间，这里用写入端自带的 updatedAt，
-       跨设备时钟偏差可能影响判断，因此只作为「额外提示」而非拦截条件。 */
     function loadSyncMeta() {
         try {
             const raw = localStorage.getItem(SYNC_META_KEY);
@@ -1479,7 +1572,6 @@
             : '尚未同步';
     }
 
-    /* 云端行状态：type = 'idle' | 'time' | 'text' */
     let syncCloudState = { type: 'idle', ts: 0, text: '', isError: false, title: '' };
 
     function renderCloudTime() {
@@ -1516,7 +1608,6 @@
         }
     }
 
-    /* 本地行时间显示 */
     function renderLocalTime() {
         const el = $('syncLocalTime');
         if (!el) return;
@@ -1529,7 +1620,6 @@
         }
     }
 
-    /* 云同步弹窗打开期间，每秒刷新一次相对时间差 */
     let syncMetaTimer = null;
     function startSyncMetaTimer() {
         stopSyncMetaTimer();
@@ -1645,7 +1735,6 @@
         renderLocalTime();
     }
 
-    /* 打开弹窗时（或点「刷新」时）查询云端，并把结果缓存起来 */
     async function refreshCloudInfo() {
         renderLocalCount();
 
@@ -1696,7 +1785,6 @@
         }
     }
 
-    /* 上传：直接基于打开时（或刷新时）缓存的数据做判断，不再请求云端 */
     function doUpload() {
         if (!syncConfigured()) {
             setSyncStatus('没有可用的云端配置，无法上传', true);
@@ -1742,7 +1830,6 @@
             const payload = { store: store, updatedAt: Date.now() };
             await pushJsonbin(payload, t.signal);
 
-            /* 上传成功后，云端内容即本机内容，直接更新缓存，不再重复拉取 */
             const count = Object.keys(store).length;
             syncCache = {
                 remoteStore: JSON.parse(JSON.stringify(store)),
@@ -1767,7 +1854,6 @@
         }
     }
 
-    /* 下载：直接使用缓存中的云端数据，不再请求云端 */
     function doDownload() {
         if (!syncConfigured()) {
             setSyncStatus('没有可用的云端配置，无法下载', true);
@@ -1785,7 +1871,6 @@
             return;
         }
 
-        /* 内容完全一致时不再走覆盖流程，直接提示无需下载 */
         if (storeEqual(store, syncCache.remoteStore)) {
             setSyncStatus('云端与本机数据一致，无需下载', false);
             showToast('数据一致，无需下载');
@@ -1848,7 +1933,6 @@
         confirmReturnFocus = document.activeElement;
         confirmOverlay.classList.add('open');
         syncBodyLock();
-        /* 破坏性操作默认聚焦「取消」，避免回车误确认 */
         $('confirmCancel').focus();
     }
 
@@ -1869,10 +1953,13 @@
     let localMeta = loadLocalMeta();
     let lastSavedStoreJson = JSON.stringify(store);
     let defaultEnabled = loadDefaultEnabled();
-    let inverted = loadInverted();
+    let defaultGroup = loadDefaultGroup();
+    let defaultShiftType = loadDefaultShiftType();
+
     const _now = new Date();
-    let viewYear = _now.getFullYear();
-    let viewMonth = _now.getMonth();
+    const _initPeriod = periodForDate(_now.getFullYear(), _now.getMonth(), _now.getDate());
+    let viewYear = _initPeriod.y;
+    let viewMonth = _initPeriod.m;
     let editingDate = null;
 
     /* ============================================================
@@ -1882,31 +1969,15 @@
         if (!defaultEnabled) return null;
 
         const base = DEFAULT_RULE.baseDate;
-        const diff = dayIndex(y, m, d) - dayIndex(base.y, base.m, base.d);
+        let diff = dayIndex(y, m, d) - dayIndex(base.y, base.m, base.d);
+        /* B 班相位偏移 2 天，与 A 班互补 */
+        if (defaultGroup === 'B') diff += DEFAULT_RULE.groupBPhase;
+
         const mod = ((diff % DEFAULT_RULE.cycle) + DEFAULT_RULE.cycle) % DEFAULT_RULE.cycle;
         if (mod < DEFAULT_RULE.restCount) return 'rest';
-
-        let pYear = y;
-        let pMonth = m;
-        if (d >= PERIOD_START_DAY) {
-            pMonth++;
-            if (pMonth > 11) { pMonth = 0; pYear++; }
-        }
-        const periodIdx = pYear * 12 + pMonth;
-        const baseIdx = DEFAULT_RULE.shiftBaseYear * 12 + DEFAULT_RULE.shiftBaseMonth;
-        const groupIdx = Math.floor((periodIdx - baseIdx) / DEFAULT_RULE.groupSize);
-        const normalized = ((groupIdx % 2) + 2) % 2;
-
-        let shiftType = normalized === 0 ? 'night' : 'day';
-
-        if (inverted) {
-            shiftType = shiftType === 'night' ? 'day' : 'night';
-        }
-
-        return shiftType;
+        return defaultShiftType;   // 'day' 或 'night'
     }
 
-    /* 某天最终生效的班次 + 是否为默认 */
     function resolveDay(y, m, d) {
         const k = keyOf(y, m, d);
         if (store[k]) return { shift: store[k], isDefault: false };
@@ -1916,15 +1987,34 @@
     }
 
     /* ============================================================
-       日历渲染
+       日历渲染（26 号 ~ 次月 25 号）
        ============================================================ */
+    function getPeriodRange() {
+        const start = new Date(viewYear, viewMonth - 1, PERIOD_START_DAY);
+        const end = new Date(viewYear, viewMonth, PERIOD_END_DAY);
+        return { start: start, end: end };
+    }
+
     function renderCalendar() {
         monthPicker.value = viewYear + '-' + pad2(viewMonth + 1);
 
-        const firstDow = new Date(viewYear, viewMonth, 1).getDay();
-        const offset = (firstDow + 6) % 7;
-        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-        const totalCells = Math.ceil((offset + daysInMonth) / 7) * 7;
+        const range = getPeriodRange();
+        const start = range.start;
+        const end = range.end;
+
+        periodCaption.textContent = '本期 ' + formatRangeText(range);
+
+        const startDow = start.getDay();
+        const leading = (startDow + 6) % 7;
+        const endDow = end.getDay();
+        const trailing = 6 - ((endDow + 6) % 7);
+
+        const totalDays = Math.round(
+            (Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
+             Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) / 86400000
+        ) + 1;
+
+        const totalCells = leading + totalDays + trailing;
 
         const today = new Date();
         const todayKey = keyOf(today.getFullYear(), today.getMonth(), today.getDate());
@@ -1932,18 +2022,23 @@
         const frag = document.createDocumentFragment();
 
         for (let i = 0; i < totalCells; i++) {
-            const dayNum = i - offset + 1;
+            const off = i - leading;
             const cell = document.createElement('div');
 
-            if (dayNum < 1 || dayNum > daysInMonth) {
+            if (off < 0 || off >= totalDays) {
                 cell.className = 'day blank';
                 frag.appendChild(cell);
                 continue;
             }
 
-            const key = keyOf(viewYear, viewMonth, dayNum);
-            const info = resolveDay(viewYear, viewMonth, dayNum);
-            const dow = new Date(viewYear, viewMonth, dayNum).getDay();
+            const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + off);
+            const y = dt.getFullYear();
+            const m = dt.getMonth();
+            const d = dt.getDate();
+            const key = keyOf(y, m, d);
+
+            const info = resolveDay(y, m, d);
+            const dow = dt.getDay();
 
             cell.className = 'day';
             if (key === todayKey) cell.classList.add('today');
@@ -1953,14 +2048,14 @@
             cell.setAttribute('role', 'gridcell');
             cell.setAttribute(
                 'aria-label',
-                viewYear + '年' + (viewMonth + 1) + '月' + dayNum + '日，' +
+                y + '年' + (m + 1) + '月' + d + '日，' +
                 (key === todayKey ? '今天，' : '') +
                 (info.shift ? SHIFT_MAP[info.shift].name + (info.isDefault ? '（默认）' : '') : '未排班')
             );
 
             const num = document.createElement('span');
             num.className = 'day-num';
-            num.textContent = dayNum;
+            num.textContent = d;
             cell.appendChild(num);
 
             if (info.shift) {
@@ -1979,15 +2074,8 @@
     }
 
     /* ============================================================
-       统计周期：视图月 1 号所在班次周期（上月 26 号 ~ 本月 25 号）
-       例：查看 2026 年 10 月 => 9/26 ~ 10/25；10/26 起计入 11 月周期
+       统计
        ============================================================ */
-    function getPeriodRange() {
-        const start = new Date(viewYear, viewMonth - 1, PERIOD_START_DAY);
-        const end = new Date(viewYear, viewMonth, PERIOD_END_DAY);
-        return { start: start, end: end };
-    }
-
     function renderStats() {
         const counts = {};
         SHIFT_DEFS.forEach(function (s) { counts[s.id] = 0; });
@@ -2052,7 +2140,7 @@
         todayDayNum.textContent = d;
 
         const dayOfYear = Math.floor((Date.UTC(y, m, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
-        todayWeek.textContent = WEEK_NAMES[dow] + ' · 今年第 ' + dayOfYear + ' 天';
+        todayWeek.textContent = WEEK_NAMES[dow] + ' · 今年第 ' + dayOfYear + ' 天 · 第 ' + isoWeek(now) + ' 周';
 
         let lunar = null;
         try { lunar = solar2lunar(y, m + 1, d); } catch (err) { lunar = null; }
@@ -2068,7 +2156,6 @@
             todayLunarEl.textContent = '农历信息不可用';
         }
 
-        /* 标签：节日 / 节气 */
         const tags = [];
         const seen = {};
         function pushTag(text, cls) {
@@ -2102,7 +2189,6 @@
             todayTagsEl.appendChild(el);
         });
 
-        /* 今日班次 */
         const info = resolveDay(y, m, d);
         todayShiftMain.innerHTML = '';
 
@@ -2180,32 +2266,19 @@
     }
 
     function updateToggleButtons() {
-        if (defaultEnabled) {
-            defaultBtn.classList.add('primary');
-            defaultBtn.textContent = '默认班次 · 开';
-            defaultBtn.setAttribute('aria-pressed', 'true');
-        } else {
-            defaultBtn.classList.remove('primary');
-            defaultBtn.textContent = '默认班次';
-            defaultBtn.setAttribute('aria-pressed', 'false');
-        }
+        const chk = $('defaultEnabled');
+        chk.checked = defaultEnabled;
+        const lbl = $('defaultToggleLabel');
+        if (lbl) lbl.classList.toggle('is-on', defaultEnabled);
 
-        if (!defaultEnabled) {
-            invertBtn.disabled = true;
-            invertBtn.classList.remove('primary');
-            invertBtn.textContent = '倒转';
-            invertBtn.setAttribute('aria-pressed', 'false');
-        } else if (inverted) {
-            invertBtn.disabled = false;
-            invertBtn.classList.add('primary');
-            invertBtn.textContent = '倒转 · 开';
-            invertBtn.setAttribute('aria-pressed', 'true');
-        } else {
-            invertBtn.disabled = false;
-            invertBtn.classList.remove('primary');
-            invertBtn.textContent = '倒转';
-            invertBtn.setAttribute('aria-pressed', 'false');
-        }
+        document.querySelectorAll('#groupSwitch .seg-btn').forEach(function (b) {
+            b.disabled = !defaultEnabled;
+            b.setAttribute('aria-pressed', b.dataset.group === defaultGroup ? 'true' : 'false');
+        });
+        document.querySelectorAll('#shiftSwitch .seg-btn').forEach(function (b) {
+            b.disabled = !defaultEnabled;
+            b.setAttribute('aria-pressed', b.dataset.shift === defaultShiftType ? 'true' : 'false');
+        });
     }
 
     /* ============================================================
@@ -2321,7 +2394,6 @@
             let line = rawLine.trim();
             if (!line) return;
             if (line.charAt(0) === '#' || line.slice(0, 2) === '//') return;
-            /* 跳过 CSV 表头 */
             if (line.indexOf('日期') === 0 || /^date\b/i.test(line)) return;
 
             line = line.replace(/[年月]/g, '/').replace(/[日号]/g, ' ');
@@ -2344,7 +2416,6 @@
 
             let namePart;
             if (rest.indexOf(',') !== -1 || rest.indexOf('，') !== -1) {
-                /* CSV：日期,星期,班次 —— 取最后一列 */
                 const cols = rest.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
                 namePart = cols.length ? cols[cols.length - 1] : rest;
             } else {
@@ -2361,7 +2432,6 @@
         return { entries: entries, failed: failed };
     }
 
-    /* JSON 备份：兼容 { store, settings } 与直接导出日期映射两种结构 */
     function parseJsonBackup(text) {
         let obj;
         try { obj = JSON.parse(text); } catch (e) { return null; }
@@ -2389,9 +2459,13 @@
                 defaultEnabled = settings.defaultEnabled;
                 saveDefaultEnabled();
             }
-            if (typeof settings.inverted === 'boolean') {
-                inverted = settings.inverted;
-                saveInverted();
+            if (settings.defaultGroup === 'A' || settings.defaultGroup === 'B') {
+                defaultGroup = settings.defaultGroup;
+                saveDefaultGroup();
+            }
+            if (settings.defaultShiftType === 'day' || settings.defaultShiftType === 'night') {
+                defaultShiftType = settings.defaultShiftType;
+                saveDefaultShiftType();
             }
         }
 
@@ -2399,8 +2473,9 @@
 
         const firstKey = entries[0].key;
         const fp = parseKey(firstKey);
-        viewYear = fp.y;
-        viewMonth = fp.m;
+        const pp = periodForDate(fp.y, fp.m, fp.d);
+        viewYear = pp.y;
+        viewMonth = pp.m;
 
         render();
     }
@@ -2527,7 +2602,8 @@
             exportedAt: new Date().toISOString(),
             settings: {
                 defaultEnabled: defaultEnabled,
-                inverted: inverted
+                defaultGroup: defaultGroup,
+                defaultShiftType: defaultShiftType
             },
             store: subset
         }, null, 2);
@@ -2678,9 +2754,13 @@
                         defaultEnabled = b.settings.defaultEnabled;
                         saveDefaultEnabled();
                     }
-                    if (typeof b.settings.inverted === 'boolean') {
-                        inverted = b.settings.inverted;
-                        saveInverted();
+                    if (b.settings.defaultGroup === 'A' || b.settings.defaultGroup === 'B') {
+                        defaultGroup = b.settings.defaultGroup;
+                        saveDefaultGroup();
+                    }
+                    if (b.settings.defaultShiftType === 'day' || b.settings.defaultShiftType === 'night') {
+                        defaultShiftType = b.settings.defaultShiftType;
+                        saveDefaultShiftType();
                     }
                 }
 
@@ -2725,8 +2805,9 @@
 
     $('todayBtn').addEventListener('click', function () {
         const d = new Date();
-        viewYear = d.getFullYear();
-        viewMonth = d.getMonth();
+        const p = periodForDate(d.getFullYear(), d.getMonth(), d.getDate());
+        viewYear = p.y;
+        viewMonth = p.m;
         render();
     });
 
@@ -2742,23 +2823,33 @@
         render();
     });
 
-    defaultBtn.addEventListener('click', function () {
-        defaultEnabled = !defaultEnabled;
+    $('defaultEnabled').addEventListener('change', function () {
+        defaultEnabled = this.checked;
         saveDefaultEnabled();
         render();
-        showToast(defaultEnabled
-            ? '默认班次已开启：工作 2 天、休息 2 天，白/夜班每 2 个周期切换'
-            : '默认班次已关闭');
+        showToast(defaultEnabled ? '已显示默认班次' : '已隐藏默认班次');
     });
 
-    invertBtn.addEventListener('click', function () {
-        if (!defaultEnabled) return;
-        inverted = !inverted;
-        saveInverted();
+    $('groupSwitch').addEventListener('click', function (e) {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn || btn.disabled) return;
+        const g = btn.dataset.group;
+        if (g !== 'A' && g !== 'B') return;
+        defaultGroup = g;
+        saveDefaultGroup();
         render();
-        showToast(inverted
-            ? '默认班次已倒转：白班 ↔ 夜班'
-            : '默认班次已恢复正常（未倒转）');
+        showToast('默认班次已切换为 ' + g + ' 班');
+    });
+
+    $('shiftSwitch').addEventListener('click', function (e) {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn || btn.disabled) return;
+        const s = btn.dataset.shift;
+        if (s !== 'day' && s !== 'night') return;
+        defaultShiftType = s;
+        saveDefaultShiftType();
+        render();
+        showToast('默认班次已切换为 ' + (s === 'day' ? '白班' : '夜班'));
     });
 
     clearDayBtn.addEventListener('click', function () {
@@ -2870,7 +2961,6 @@
     renderLocalTime();
     render();
 
-    /* 页面常开跨天时刷新「今日」面板、今日高亮与未来 7 天 */
     let lastTodayKey = keyOf(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
 
     function checkDateRollover() {
@@ -2888,7 +2978,7 @@
     });
 })();
 
-/* ============ 主题切换：与站内其他页面共用 cipher_theme_v2 ============ */
+/* ============ 主题切换 ============ */
 var THEME_KEY = 'cipher_theme_v2';
 function applyTheme(theme, persist) {
     var normalized = theme === 'dark' ? 'dark' : 'light';
@@ -2901,7 +2991,7 @@ function applyTheme(theme, persist) {
         btn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
     }
     if (persist !== false) {
-        try { localStorage.setItem(THEME_KEY, normalized); } catch (e) { /* 存储不可用时仅本次生效 */ }
+        try { localStorage.setItem(THEME_KEY, normalized); } catch (e) { }
     }
 }
 applyTheme(document.documentElement.getAttribute('data-theme') || 'light', false);
