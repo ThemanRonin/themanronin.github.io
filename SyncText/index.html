@@ -945,6 +945,122 @@ placeholder="在这里输入临时内容……
     });
 
     /* ============================================================
+       压缩层
+       ------------------------------------------------------------
+       浏览器原生 CompressionStream 目前只支持编码 gzip / deflate /
+       deflate-raw，不支持 brotli。这里优先尝试 brotli（为将来预留，
+       若浏览器某天支持会自动升级），否则退到 deflate-raw —— 同样
+       零依赖、CSP 兼容，对文本的压缩率接近 brotli q9。
+
+       存储格式（v2）：
+         { v: 2, c: 'br' | 'df' | 'dl', d: '<base64>', updatedAt }
+       同时兼容旧明文格式：
+         { text: '<明文>', updatedAt }
+       ============================================================ */
+    const HAS_STREAM_CODEC =
+        (typeof CompressionStream !== 'undefined') &&
+        (typeof DecompressionStream !== 'undefined') &&
+        (typeof TextEncoder !== 'undefined') &&
+        (typeof TextDecoder !== 'undefined') &&
+        (typeof Blob !== 'undefined') &&
+        (typeof Response !== 'undefined');
+
+    function pickCompressionFormat() {
+        if (!HAS_STREAM_CODEC) return null;
+        try { new CompressionStream('brotli'); return 'brotli'; } catch (e) { /* 不支持 */ }
+        try { new CompressionStream('deflate-raw'); return 'deflate-raw'; } catch (e) { /* 不支持 */ }
+        try { new CompressionStream('deflate'); return 'deflate'; } catch (e) { /* 不支持 */ }
+        return null;
+    }
+
+    const COMPRESSION_FORMAT = pickCompressionFormat();
+    const COMPRESSION_CODE = COMPRESSION_FORMAT === 'brotli' ? 'br'
+                           : COMPRESSION_FORMAT === 'deflate-raw' ? 'df'
+                           : COMPRESSION_FORMAT === 'deflate' ? 'dl'
+                           : null;
+
+    async function compressBytes(format, bytes) {
+        const stream = new Blob([bytes]).stream()
+            .pipeThrough(new CompressionStream(format));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+
+    async function decompressBytes(format, bytes) {
+        const stream = new Blob([bytes]).stream()
+            .pipeThrough(new DecompressionStream(format));
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+
+    function bytesToBase64(bytes) {
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+    }
+
+    function base64ToBytes(b64) {
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes;
+    }
+
+    /* 构建待上传的 JSON 记录（已压缩） */
+    async function buildRecord(text) {
+        const updatedAt = Date.now();
+
+        if (COMPRESSION_FORMAT && COMPRESSION_CODE) {
+            const input = new TextEncoder().encode(text);
+            const compressed = await compressBytes(COMPRESSION_FORMAT, input);
+            return JSON.stringify({
+                v: 2,
+                c: COMPRESSION_CODE,
+                d: bytesToBase64(compressed),
+                updatedAt: updatedAt
+            });
+        }
+
+        /* 极端兜底：浏览器不支持压缩时，退回旧明文格式 */
+        return JSON.stringify({ text: text, updatedAt: updatedAt });
+    }
+
+    /* 解析云端记录 —— 同时兼容旧明文与新版压缩 */
+    async function parseRecord(record) {
+        if (!record || typeof record !== 'object') return null;
+        const updatedAt = Number(record.updatedAt) || 0;
+
+        if (typeof record.d === 'string' && record.c) {
+            let format;
+            if (record.c === 'br') format = 'brotli';
+            else if (record.c === 'df') format = 'deflate-raw';
+            else if (record.c === 'dl') format = 'deflate';
+            else {
+                const e = new Error('未知压缩格式');
+                e.code = 'decode';
+                throw e;
+            }
+
+            let raw;
+            try {
+                raw = await decompressBytes(format, base64ToBytes(record.d));
+            } catch (e) {
+                const err = new Error('云端内容解压失败');
+                err.code = 'decode';
+                throw err;
+            }
+            return { text: new TextDecoder().decode(raw), updatedAt: updatedAt };
+        }
+
+        if (typeof record.text === 'string') {
+            return { text: record.text, updatedAt: updatedAt };
+        }
+
+        return null;
+    }
+
+    /* ============================================================
        网络层：统一超时 + 错误归类
        ============================================================ */
     function timedFetch(url, options, timeoutMs, externalSignal) {
@@ -1002,6 +1118,9 @@ placeholder="在这里输入临时内容……
             return '内容约 ' + formatSize(err.bytes) + '，超过云端单次上限 ' +
                 formatSize(CLOUD_LIMIT) + '，请删减后再同步';
         }
+        if (err.code === 'decode') {
+            return '云端内容无法解析，可能已损坏';
+        }
         if (err.code === 'timeout') {
             return '请求超时（' + Math.round(REQUEST_TIMEOUT / 1000) + ' 秒），请检查网络后重试';
         }
@@ -1021,19 +1140,6 @@ placeholder="在这里输入临时内容……
     /* ============================================================
        JSONBin 读写
        ============================================================ */
-    function buildRecord(text) {
-        return JSON.stringify({ text: text, updatedAt: Date.now() });
-    }
-
-    function capacityError(text) {
-        const bytes = byteLength(buildRecord(text));
-        if (bytes <= CLOUD_LIMIT) return null;
-        const e = new Error('内容过大');
-        e.code = 'too_large';
-        e.bytes = bytes;
-        return e;
-    }
-
     async function pullRemote(signal) {
         const r = await timedFetch(API_BASE + '/latest', {
             method: 'GET',
@@ -1046,12 +1152,19 @@ placeholder="在这里输入临时内容……
         if (!r.ok) throw httpError(r.status);
 
         const j = await r.json();
-        return (j && j.record) ? j.record : null;
+        return await parseRecord(j && j.record ? j.record : null);
     }
 
     async function pushRemote(text) {
-        const tooLarge = capacityError(text);
-        if (tooLarge) throw tooLarge;
+        const body = await buildRecord(text);
+        const bytes = byteLength(body);
+
+        if (bytes > CLOUD_LIMIT) {
+            const e = new Error('内容过大');
+            e.code = 'too_large';
+            e.bytes = bytes;
+            throw e;
+        }
 
         const r = await timedFetch(API_BASE, {
             method: 'PUT',
@@ -1059,11 +1172,22 @@ placeholder="在这里输入临时内容……
                 'Content-Type': 'application/json',
                 'X-Access-Key': ACCESS_KEY
             },
-            body: buildRecord(text)
+            body: body
         }, REQUEST_TIMEOUT);
 
         if (!r.ok) throw httpError(r.status);
         return r.json();
+    }
+
+    /* 压缩后的大小检查（异步：需要先压缩） */
+    async function capacityError(text) {
+        const body = await buildRecord(text);
+        const bytes = byteLength(body);
+        if (bytes <= CLOUD_LIMIT) return null;
+        const e = new Error('内容过大');
+        e.code = 'too_large';
+        e.bytes = bytes;
+        return e;
     }
 
     /* 推送成功后的统一收尾 */
@@ -1177,7 +1301,7 @@ placeholder="在这里输入临时内容……
 
             /* 云端为空且本地有内容 —— 必须上传。先做容量检查，
                超限时不必再发一次注定失败的请求 */
-            const capErr = capacityError(local);
+            const capErr = await capacityError(local);
             if (capErr) {
                 setState('err', '内容过大');
                 toast(describeError(capErr));
@@ -1505,7 +1629,7 @@ placeholder="在这里输入临时内容……
         if (!pendingCloud) { closeConflict(); return; }
 
         const local = editor.value;
-        const capErr = capacityError(local);
+        const capErr = await capacityError(local);
         if (capErr) {
             showConflictError(describeError(capErr));
             return;
