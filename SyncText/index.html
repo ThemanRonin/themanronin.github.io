@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.jsonbin.io; base-uri 'none'; form-action 'none'">
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://vfpukyfdtxexxrqhprpb.supabase.co https://api.jsonbin.io; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SyncText</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M 6 2 C 5.4777778 2 4.9453899 2.1913289 4.5683594 2.5683594 C 4.1913289 2.9453899 4 3.4777778 4 4 L 4 20 C 4 20.522222 4.1913289 21.05461 4.5683594 21.431641 C 4.9453899 21.808671 5.4777778 22 6 22 L 18 22 C 18.522222 22 19.05461 21.808671 19.431641 21.431641 C 19.808671 21.05461 20 20.522222 20 20 L 20 7.9863281 L 14.013672 2 L 6 2 z M 6 4 L 13 4 L 13 9 L 18 9 L 18 20 L 6 20 L 6 4 z M 8 12 L 8 14 L 16 14 L 16 12 L 8 12 z M 8 16 L 8 18 L 16 18 L 16 16 L 8 16 z'></path></svg>">
@@ -38,7 +38,7 @@
         --shadow: 0 14px 44px rgba(0, 0, 0, .16);
         --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', 'Monaco', 'Menlo', monospace;
         --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-        --font-editor: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+--font-editor: 'Microsoft YaHei', '微软雅黑', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         --transition: 120ms ease;
         color-scheme: light;
     }
@@ -74,7 +74,7 @@
     .header {
         display: flex;
         align-items: center;
-        gap: 10px;
+gap: 10px;
         flex-wrap: wrap;
     }
     .header-title {
@@ -91,7 +91,56 @@
         user-select: none;
     }
     .header-subtitle { font-size: 12px; color: var(--text-tertiary); }
-    .dtp-theme-toggle { margin-left: auto; padding: 6px 12px; font-size: 11px; }
+    .header-tools {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .dtp-theme-toggle { padding: 6px 12px; font-size: 11px; }
+
+    /* ---------- 传输方式下拉框 ---------- */
+    .backend-picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        color: var(--text-tertiary);
+        white-space: nowrap;
+    }
+    .backend-picker-label { letter-spacing: .04em; }
+    .select-wrap { position: relative; display: inline-flex; align-items: center; }
+.backend-select {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 29px;
+        padding: 0 27px 0 10px;
+        font-family: var(--font-sans);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .02em;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+        outline: none;
+        transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+    .backend-select:hover { border-color: #c0c0c0; background: #f4f4f4; }
+    .backend-select:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(26,26,26,.12); }
+    .backend-select:disabled { opacity: .42; cursor: not-allowed; }
+    .backend-select option { color: var(--text); background: var(--surface); }
+    .select-wrap svg {
+        position: absolute;
+        right: 9px;
+        width: 10px;
+        height: 10px;
+color: var(--text-tertiary);
+        pointer-events: none;
+    }
 
     /* ---------- 同步状态徽标 ---------- */
     .sync-state {
@@ -125,7 +174,7 @@
     .sync-state[data-state="ok"] {
         color: var(--ok);
         border-color: rgba(35, 122, 56, .30);
-        background: linear-gradient(180deg, rgba(35, 122, 56, .11), rgba(35, 122, 56, .055));
+background: linear-gradient(180deg, rgba(35, 122, 56, .11), rgba(35, 122, 56, .055));
         box-shadow: 0 0 0 3px rgba(35, 122, 56, .06);
     }
     .sync-state[data-state="ok"]::before {
@@ -156,7 +205,7 @@
         0%   { box-shadow: 0 0 0 0 rgba(35, 122, 56, .45); }
         70%  { box-shadow: 0 0 0 5px rgba(35, 122, 56, 0); }
         100% { box-shadow: 0 0 0 0 rgba(35, 122, 56, 0); }
-    }
+}
     @keyframes syncBlink {
         0%, 100% { opacity: .25; }
         50%      { opacity: 1; }
@@ -186,7 +235,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 6px;
+gap: 6px;
         padding: 8px 16px;
         font-size: 12px;
         font-weight: 500;
@@ -209,7 +258,7 @@
     .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
     .btn:disabled { opacity: .42; cursor: not-allowed; }
     .btn:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
-    .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     /* ---------- 编辑区 ---------- */
     .editor {
@@ -241,7 +290,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        cursor: ns-resize;
+cursor: ns-resize;
         touch-action: none;
         user-select: none;
         outline: none;
@@ -270,7 +319,7 @@
     /* ---------- 底栏 ---------- */
     .footer {
         display: flex;
-        align-items: center;
+align-items: center;
         justify-content: space-between;
         gap: 14px;
         flex-wrap: wrap;
@@ -305,7 +354,7 @@
         border-radius: 0 var(--radius) var(--radius) 0;
         border-left-color: rgba(127, 127, 127, .45);
         font-size: 13px;
-    }
+}
     .btn-sync-caret svg {
         display: block;
         transition: transform 160ms ease;
@@ -340,7 +389,7 @@
         gap: 1px;
         width: 100%;
         padding: 8px 10px;
-        border: none;
+border: none;
         border-radius: 4px;
         background: transparent;
         color: var(--text);
@@ -374,7 +423,7 @@
         z-index: 100;
         display: flex;
         align-items: center;
-        justify-content: center;
+justify-content: center;
         padding: 18px;
         background: rgba(0, 0, 0, .34);
         -webkit-backdrop-filter: blur(2px);
@@ -407,7 +456,7 @@
 
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .modal-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-    .modal-sub { font-size: 11px; color: var(--text-tertiary); letter-spacing: .03em; margin-top: 3px; line-height: 1.6; }
+.modal-sub { font-size: 11px; color: var(--text-tertiary); letter-spacing: .03em; margin-top: 3px; line-height: 1.6; }
 
     .preview-label {
         font-size: 11px;
@@ -441,7 +490,7 @@
         padding: 8px 11px;
         font-size: 12px;
         line-height: 1.6;
-        color: var(--danger);
+color: var(--danger);
         background: rgba(192, 57, 43, .07);
         border: 1px solid rgba(192, 57, 43, .28);
         border-radius: var(--radius);
@@ -478,7 +527,7 @@
         pointer-events: none;
         transform: translate(-50%, 12px);
         transition: opacity 180ms ease, transform 180ms ease;
-        max-width: calc(100vw - 32px);
+max-width: calc(100vw - 32px);
         text-align: center;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -510,7 +559,7 @@
         --text-secondary: #a1a1a8;
         --text-tertiary: #71717a;
         --border: #2c2c31;
-        --border-light: #222227;
+--border-light: #222227;
         --accent: #e9e9ec;
         --accent-hover: #ffffff;
         --danger: #e5484d;
@@ -518,13 +567,15 @@
         --shadow: 0 14px 44px rgba(0, 0, 0, .62);
     }
     [data-theme="dark"] .btn:hover { background: #232328; border-color: #45454d; }
+    [data-theme="dark"] .backend-select:hover { background: #232328; border-color: #45454d; }
+    [data-theme="dark"] .backend-select:focus-visible { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
     [data-theme="dark"] .btn:focus-visible { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
     [data-theme="dark"] .btn.primary { color: #101013; }
     [data-theme="dark"] .btn.primary:hover { background: #ffffff; border-color: #ffffff; }
     [data-theme="dark"] .btn:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
     [data-theme="dark"] .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #101013; }
     [data-theme="dark"] .editor:hover { border-color: #45454d; }
-    [data-theme="dark"] .resize-handle:hover::before,
+[data-theme="dark"] .resize-handle:hover::before,
     [data-theme="dark"] .resize-handle:focus-visible::before { background: var(--text-secondary); }
     [data-theme="dark"] .overlay { background: rgba(0, 0, 0, .58); }
     [data-theme="dark"] .modal-error {
@@ -544,7 +595,7 @@
         }
         .sync-state[data-state="ok"]::before,
         .sync-state[data-state="busy"]::before { animation: none; }
-    }
+}
 
     /* ---------- 响应式 ---------- */
     @media (max-width: 640px) {
@@ -578,8 +629,23 @@
         <span class="header-dot" aria-hidden="true">·</span>
         <span class="header-subtitle">刷新即清空 · 仅云端留存</span>
         <span class="sync-state" id="syncState" data-state="off">未同步</span>
-        <button class="btn dtp-theme-toggle" id="themeToggle" type="button"
-                title="切换深色 / 浅色模式" aria-label="切换深色或浅色模式" aria-pressed="false">深色模式</button>
+<div class="header-tools">
+            <label class="backend-picker" title="选择数据传输方式">
+                <span class="backend-picker-label">数据源</span>
+                <span class="select-wrap">
+                    <select class="backend-select" id="backendSelect" aria-label="数据传输方式"
+                            autocomplete="off">
+                        <option value="supabase" selected>Supabase</option>
+                        <option value="jsonbin">JSONBin</option>
+                    </select>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+            </label>
+            <button class="btn dtp-theme-toggle" id="themeToggle" type="button"
+                    title="切换深色 / 浅色模式" aria-label="切换深色或浅色模式" aria-pressed="false">深色模式</button>
+</div>
     </div>
 
     <textarea class="editor" id="editor" spellcheck="false" autocomplete="off"
@@ -609,7 +675,7 @@ placeholder="在这里输入临时内容……
             <button class="btn primary btn-sync" id="syncBtn" type="button">云同步</button>
             <button class="btn primary btn-sync-caret" id="syncCaret" type="button"
                     aria-haspopup="menu" aria-expanded="false" aria-controls="syncMenu"
-                    title="更多同步方式：上传 / 下载" aria-label="更多同步方式">
+title="更多同步方式：上传 / 下载" aria-label="更多同步方式">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
                      aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
@@ -632,7 +698,7 @@ placeholder="在这里输入临时内容……
 <!-- 冲突选择弹窗 -->
 <div class="overlay" id="conflictOverlay">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="conflictTitle">
-        <div class="modal-head">
+<div class="modal-head">
             <div>
                 <div class="modal-title" id="conflictTitle">内容不一致</div>
                 <div class="modal-sub" id="conflictSub">云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。</div>
@@ -654,7 +720,7 @@ placeholder="在这里输入临时内容……
             <button class="btn small" id="conflictCancel" type="button">取消</button>
             <button class="btn small" id="useCloudBtn" type="button">用云端覆盖本地</button>
             <button class="btn small primary" id="useLocalBtn" type="button">用本地覆盖云端</button>
-        </div>
+</div>
     </div>
 </div>
 
@@ -670,15 +736,28 @@ placeholder="在这里输入临时内容……
     const $ = function (id) { return document.getElementById(id); };
 
     /* ============================================================
-       云配置（与 index.html 同一 Bin，沿用同一 Access Key）
+       传输方式配置（密钥按需求硬编码，仅用于临时文本传输）
        ============================================================ */
-    const BIN_ID     = '6ad3130dac6210605a392fc1';
-    const ACCESS_KEY = '$2a$10$OH.5eWnz3mflLI45mtYKouNkL9nrKIaAveu37K.KKpThlGhjaHdCG';
-    const API_BASE   = 'https://api.jsonbin.io/v3/b/' + BIN_ID;
+    const BACKEND_SUPABASE = 'supabase';
+    const BACKEND_JSONBIN  = 'jsonbin';
+    const BACKEND_LABELS   = { supabase: 'Supabase', jsonbin: 'JSONBin' };
+
+    /* Supabase：Publishable Key 可放在前端；数据表与 RLS 策略见交付说明 */
+    const SUPABASE_URL    = 'https://vfpukyfdtxexxrqhprpb.supabase.co';
+    const SUPABASE_KEY    = 'sb_publishable_1fUL7uS-5uyoe3DJ5FQZhA_yfNF5FBR';
+    const SUPABASE_TABLE  = 'synctext';
+    const SUPABASE_ROW_ID = 'main';
+    const SUPABASE_API    = SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE;
+/* JSONBin：原有传输配置保持不变 */
+    const BIN_ID      = '6ad3130dac6210605a392fc1';
+    const ACCESS_KEY  = '$2a$10$OH.5eWnz3mflLI45mtYKouNkL9nrKIaAveu37K.KKpThlGhjaHdCG';
+    const JSONBIN_API = 'https://api.jsonbin.io/v3/b/' + BIN_ID;
 
     const REQUEST_TIMEOUT = 15000;              // 单次请求超时（毫秒）
     const READY_MAX_AGE   = 30000;              // 就绪缓存有效期（毫秒）
-    const CLOUD_LIMIT     = 100 * 1024;         // JSONBin 免费版单个 JSON 上限
+    const CLOUD_LIMIT     = 100 * 1024;         // 单次同步内容上限（按压缩后的记录计）
+
+    let currentBackend = BACKEND_SUPABASE;      // 默认使用 Supabase，不做本地持久化
 
     /* ============================================================
        DOM
@@ -690,7 +769,8 @@ placeholder="在这里输入临时内容……
     const syncMenu        = $('syncMenu');
     const uploadBtn       = $('uploadBtn');
     const downloadBtn     = $('downloadBtn');
-    const metaText        = $('metaText');
+    const backendSelect   = $('backendSelect');
+const metaText        = $('metaText');
     const cloudMeta       = $('cloudMeta');
     const syncState       = $('syncState');
     const conflictOverlay = $('conflictOverlay');
@@ -706,11 +786,11 @@ placeholder="在这里输入临时内容……
     let cloudUpdatedAt  = 0;      // 云端记录的最后更新时间戳
     let cloudHasContent = null;   // 云端是否有内容（null = 尚未拉取）
     let pendingCloud    = null;   // 冲突待决时暂存的云端内容
-    let readyCloud      = null;   // 进入页面时后台拉取的云端内容（含 fetchedAt）
-    let syncSeq         = 0;      // 正式同步次数，用于丢弃过期的就绪数据
-    let readyAbort      = null;   // 就绪请求的 AbortController，正式同步时中断
+    let readyCloud      = null;   // 后台拉取的云端内容（含 fetchedAt / backend）
+    let readyReqId      = 0;      // 就绪请求编号，用于丢弃过期响应
+    let readyAbort      = null;   // 就绪请求的 AbortController，正式同步 / 切换时中断
     let conflictTimer   = null;   // 冲突弹窗打开时刷新相对时间的定时器
-    let undoSnapshot    = null;   // 覆盖本地前的内容，供 Toast 撤销
+let undoSnapshot    = null;   // 覆盖本地前的内容，供 Toast 撤销
     let lastFocused     = null;   // 弹窗打开前的焦点，关闭时归还
 
     /* ============================================================
@@ -740,7 +820,7 @@ placeholder="在这里输入临时内容……
                 action.run();
             };
             toastEl.classList.add('has-action');
-        } else {
+} else {
             toastActionEl.hidden = true;
             toastActionEl.onclick = null;
             toastEl.classList.remove('has-action');
@@ -769,7 +849,7 @@ placeholder="在这里输入临时内容……
         if (diff < 10000) return '刚刚';
         const sec = Math.floor(diff / 1000);
         if (sec < 60) return sec + ' 秒前';
-        const min = Math.floor(sec / 60);
+const min = Math.floor(sec / 60);
         if (min < 60) return min + ' 分钟前';
         const hour = Math.floor(min / 60);
         if (hour < 24) return hour + ' 小时前';
@@ -790,6 +870,7 @@ placeholder="在这里输入临时内容……
         syncBtn.textContent = on ? '同步中…' : '云同步';
         uploadBtn.disabled = on;
         downloadBtn.disabled = on;
+        backendSelect.disabled = on;
     }
 
     /* UTF-8 字节数（中文按 3 字节计） */
@@ -801,7 +882,7 @@ placeholder="在这里输入临时内容……
                 return new Blob([text]).size;
             } catch (e2) {
                 return text.length;
-            }
+}
         }
     }
 
@@ -836,7 +917,7 @@ placeholder="在这里输入临时内容……
         if (cloudHasContent === false) {
             cloudMeta.textContent = '云端暂无内容';
         } else if (cloudUpdatedAt) {
-            cloudMeta.textContent = '云端更新于 ' + fmtTime(cloudUpdatedAt);
+cloudMeta.textContent = '云端更新于 ' + fmtTime(cloudUpdatedAt);
         } else if (cloudHasContent) {
             cloudMeta.textContent = '云端有内容 · 时间未知';
         } else {
@@ -868,7 +949,7 @@ placeholder="在这里输入临时内容……
 
     function maxHeight() {
         return Math.max(220, window.innerHeight - 210);
-    }
+}
     function clampHeight(h) {
         return Math.round(Math.min(Math.max(h, MIN_H), maxHeight()));
     }
@@ -901,7 +982,7 @@ placeholder="在这里输入临时内容……
 
     resizeHandle.addEventListener('pointerdown', function (e) {
         if (e.button !== undefined && e.button !== 0) return;
-        dragging = true;
+dragging = true;
         dragStartY = e.clientY;
         dragStartH = editor.offsetHeight;
         document.body.classList.add('is-resizing');
@@ -928,7 +1009,7 @@ placeholder="在这里输入临时内容……
     resizeHandle.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
         e.preventDefault();
-        const delta = e.key === 'ArrowUp' ? -24 : 24;
+const delta = e.key === 'ArrowUp' ? -24 : 24;
         applyHeight(editor.offsetHeight + delta, true);
     });
 
@@ -958,7 +1039,7 @@ placeholder="在这里输入临时内容……
          { text: '<明文>', updatedAt }
        ============================================================ */
     const HAS_STREAM_CODEC =
-        (typeof CompressionStream !== 'undefined') &&
+(typeof CompressionStream !== 'undefined') &&
         (typeof DecompressionStream !== 'undefined') &&
         (typeof TextEncoder !== 'undefined') &&
         (typeof TextDecoder !== 'undefined') &&
@@ -980,7 +1061,7 @@ placeholder="在这里输入临时内容……
                            : null;
 
     async function compressBytes(format, bytes) {
-        const stream = new Blob([bytes]).stream()
+const stream = new Blob([bytes]).stream()
             .pipeThrough(new CompressionStream(format));
         return new Uint8Array(await new Response(stream).arrayBuffer());
     }
@@ -1008,22 +1089,26 @@ placeholder="在这里输入临时内容……
     }
 
     /* 构建待上传的 JSON 记录（已压缩） */
-    async function buildRecord(text) {
-        const updatedAt = Date.now();
+    async function buildRecordObject(text) {
+const updatedAt = Date.now();
 
         if (COMPRESSION_FORMAT && COMPRESSION_CODE) {
             const input = new TextEncoder().encode(text);
             const compressed = await compressBytes(COMPRESSION_FORMAT, input);
-            return JSON.stringify({
+            return {
                 v: 2,
                 c: COMPRESSION_CODE,
                 d: bytesToBase64(compressed),
                 updatedAt: updatedAt
-            });
+            };
         }
 
         /* 极端兜底：浏览器不支持压缩时，退回旧明文格式 */
-        return JSON.stringify({ text: text, updatedAt: updatedAt });
+        return { text: text, updatedAt: updatedAt };
+    }
+
+    async function buildRecord(text) {
+        return JSON.stringify(await buildRecordObject(text));
     }
 
     /* 解析云端记录 —— 同时兼容旧明文与新版压缩 */
@@ -1035,7 +1120,7 @@ placeholder="在这里输入临时内容……
             let format;
             if (record.c === 'br') format = 'brotli';
             else if (record.c === 'df') format = 'deflate-raw';
-            else if (record.c === 'dl') format = 'deflate';
+else if (record.c === 'dl') format = 'deflate';
             else {
                 const e = new Error('未知压缩格式');
                 e.code = 'decode';
@@ -1066,7 +1151,7 @@ placeholder="在这里输入临时内容……
     function timedFetch(url, options, timeoutMs, externalSignal) {
         const ms = timeoutMs || REQUEST_TIMEOUT;
         let timer = null;
-        let timedOut = false;
+let timedOut = false;
 
         if (typeof AbortController !== 'undefined') {
             const ctl = new AbortController();
@@ -1096,7 +1181,7 @@ placeholder="在这里输入临时内容……
             return r;
         }, function (err) {
             done();
-            if (timedOut) {
+if (timedOut) {
                 const e = new Error('请求超时');
                 e.code = 'timeout';
                 throw e;
@@ -1126,6 +1211,15 @@ placeholder="在这里输入临时内容……
         }
         if (err.name === 'AbortError') return '请求已取消';
 
+        /* Supabase 专属错误：建表与 RLS 是最常见的首次配置问题 */
+        if (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
+            (err.sbMessage && /Could not find the table/i.test(err.sbMessage))) {
+return 'Supabase 数据表尚未创建，请先在 SQL Editor 中执行建表语句';
+        }
+        if (err.sbCode === '42501') {
+            return 'Supabase 数据表权限不足，请检查 RLS 策略（HTTP ' + (err.status || 401) + '）';
+        }
+
         const s = err.status;
         if (s === 401 || s === 403) return '访问密钥无效或已失效（HTTP ' + s + '）';
         if (s === 404) return '云端记录不存在或已被删除（HTTP 404）';
@@ -1138,24 +1232,114 @@ placeholder="在这里输入临时内容……
     }
 
     /* ============================================================
-       JSONBin 读写
+       数据后端：Supabase / JSONBin
        ============================================================ */
-    async function pullRemote(signal) {
-        const r = await timedFetch(API_BASE + '/latest', {
+    function supabaseHeaders(extra) {
+        const headers = {
+            'apikey': SUPABASE_KEY,
+            'Authorization': 'Bearer ' + SUPABASE_KEY
+        };
+        if (extra) {
+            Object.keys(extra).forEach(function (k) { headers[k] = extra[k]; });
+}
+        return headers;
+    }
+
+    async function supabaseHttpError(r) {
+        const e = httpError(r.status);
+        e.backend = BACKEND_SUPABASE;
+        try {
+            const info = await r.json();
+            if (info && typeof info === 'object') {
+                e.sbCode = typeof info.code === 'string' ? info.code : '';
+                e.sbMessage = typeof info.message === 'string' ? info.message : '';
+            }
+        } catch (ignore) { /* 非 JSON 错误体 */ }
+        return e;
+    }
+
+    /* Supabase PostgREST：单行记录（id = main），payload 为压缩后的 JSON 对象 */
+    async function pullSupabase(signal) {
+        const url = SUPABASE_API + '?id=eq.' + encodeURIComponent(SUPABASE_ROW_ID) +
+            '&select=payload,updated_at&limit=1';
+        const r = await timedFetch(url, {
+            method: 'GET',
+            headers: supabaseHeaders({ 'Accept': 'application/json' }),
+            cache: 'no-store'
+        }, REQUEST_TIMEOUT, signal);
+
+        if (!r.ok) throw await supabaseHttpError(r);
+const rows = await r.json();
+        if (!Array.isArray(rows) || !rows.length) return null;
+
+        const row = rows[0] || {};
+        let record = row.payload;
+        if (typeof record === 'string') {
+            try { record = JSON.parse(record); }
+            catch (e) {
+                const err = new Error('云端内容无法解析');
+                err.code = 'decode';
+                throw err;
+            }
+        }
+        if (!record || typeof record !== 'object') return null;
+
+        if (!record.updatedAt && row.updated_at) {
+            const ts = Date.parse(row.updated_at);
+            if (!isNaN(ts)) record = Object.assign({}, record, { updatedAt: ts });
+        }
+
+        return await parseRecord(record);
+    }
+
+    async function pushSupabase(text) {
+        const record = await buildRecordObject(text);
+        const payloadJson = JSON.stringify(record);
+        const bytes = byteLength(payloadJson);
+
+        if (bytes > CLOUD_LIMIT) {
+            const e = new Error('内容过大');
+e.code = 'too_large';
+            e.bytes = bytes;
+            throw e;
+        }
+
+        const body = JSON.stringify({
+            id: SUPABASE_ROW_ID,
+            payload: record,
+            updated_at: new Date(record.updatedAt).toISOString()
+        });
+
+        const r = await timedFetch(SUPABASE_API + '?on_conflict=id', {
+            method: 'POST',
+            headers: supabaseHeaders({
+                'Content-Type': 'application/json',
+                'Prefer': 'resolution=merge-duplicates,return=representation'
+            }),
+            body: body
+        }, REQUEST_TIMEOUT);
+
+        if (!r.ok) throw await supabaseHttpError(r);
+        return r.json();
+    }
+
+    /* JSONBin 读写（原有实现） */
+    async function pullJsonbin(signal) {
+        const r = await timedFetch(JSONBIN_API + '/latest', {
             method: 'GET',
             headers: { 'X-Access-Key': ACCESS_KEY },
             cache: 'no-store'
         }, REQUEST_TIMEOUT, signal);
 
         /* 无记录时 JSONBin 返回 404，语义上等同于「云端为空」 */
-        if (r.status === 404) return null;
+if (r.status === 404) return null;
         if (!r.ok) throw httpError(r.status);
 
         const j = await r.json();
         return await parseRecord(j && j.record ? j.record : null);
     }
 
-    async function pushRemote(text) {
+    async function pushJsonbin(text) {
         const body = await buildRecord(text);
         const bytes = byteLength(body);
 
@@ -1166,7 +1350,7 @@ placeholder="在这里输入临时内容……
             throw e;
         }
 
-        const r = await timedFetch(API_BASE, {
+        const r = await timedFetch(JSONBIN_API, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
@@ -1179,9 +1363,24 @@ placeholder="在这里输入临时内容……
         return r.json();
     }
 
+    function pullRemoteFor(backend, signal) {
+        return backend === BACKEND_SUPABASE
+            ? pullSupabase(signal)
+            : pullJsonbin(signal);
+    }
+function pullRemote(signal) {
+        return pullRemoteFor(currentBackend, signal);
+    }
+
+    function pushRemote(text) {
+        return currentBackend === BACKEND_SUPABASE
+            ? pushSupabase(text)
+            : pushJsonbin(text);
+    }
+
     /* 压缩后的大小检查（异步：需要先压缩） */
     async function capacityError(text) {
-        const body = await buildRecord(text);
+        const body = JSON.stringify(await buildRecordObject(text));
         const bytes = byteLength(body);
         if (bytes <= CLOUD_LIMIT) return null;
         const e = new Error('内容过大');
@@ -1203,7 +1402,7 @@ placeholder="在这里输入临时内容……
     /* ============================================================
        应用云端内容到编辑区（会覆盖本地，因此保留一份可撤销副本）
        ============================================================ */
-    function applyRemote(text, ts, doneMsg) {
+function applyRemote(text, ts, doneMsg) {
         const prev = editor.value;
 
         editor.value = text;
@@ -1236,11 +1435,11 @@ placeholder="在这里输入临时内容……
     }
 
     /* ============================================================
-       中断就绪请求并作废其缓存（正式同步前调用）
+中断就绪请求并作废其缓存（正式同步前调用）
        ============================================================ */
     function cancelReady() {
         readyCloud = null;
-        syncSeq++;
+        readyReqId++;
         if (readyAbort) {
             try { readyAbort.abort(); } catch (e) { /* 忽略 */ }
             readyAbort = null;
@@ -1253,8 +1452,10 @@ placeholder="在这里输入临时内容……
     async function doSync() {
         if (busy) return;
 
-        /* 就绪缓存超龄即作废，避免用几分钟前的快照做判断 */
-        if (readyCloud !== null && (Date.now() - readyCloud.fetchedAt) >= READY_MAX_AGE) {
+        /* 就绪缓存超龄或不属于当前后端即作废，避免用过期的快照做判断 */
+        if (readyCloud !== null &&
+            (readyCloud.backend !== currentBackend ||
+             (Date.now() - readyCloud.fetchedAt) >= READY_MAX_AGE)) {
             readyCloud = null;
         }
 
@@ -1265,12 +1466,11 @@ placeholder="在这里输入临时内容……
             const rc = readyCloud;
             const local = editor.value;
             const localEmpty = local.trim() === '';
-            const cloudEmpty = rc.text.trim() === '';
+const cloudEmpty = rc.text.trim() === '';
 
             if (local === rc.text) {
                 /* 两边一致 —— 无需请求 */
                 readyCloud = null;
-                syncSeq++;
                 baseline = local;
                 dirty = false;
                 cloudHasContent = !cloudEmpty;
@@ -1284,7 +1484,6 @@ placeholder="在这里输入临时内容……
             if (!cloudEmpty && !localEmpty) {
                 /* 两边都有内容且不同 —— 直接弹冲突，预览用缓存数据 */
                 readyCloud = null;
-                syncSeq++;
                 pendingCloud = { text: rc.text, time: rc.time };
                 openConflict(rc.text, local, rc.time, 'sync');
                 setState('off', '待选择');
@@ -1294,9 +1493,8 @@ placeholder="在这里输入临时内容……
             if (!cloudEmpty && localEmpty) {
                 /* 本地空白、云端有内容 —— 直接应用缓存 */
                 readyCloud = null;
-                syncSeq++;
                 applyRemote(rc.text, rc.time);
-                return;
+return;
             }
 
             /* 云端为空且本地有内容 —— 必须上传。先做容量检查，
@@ -1329,7 +1527,7 @@ placeholder="在这里输入临时内容……
             /* ① 两边完全一致 —— 无事可做，只刷新基线 */
             if (local === cloudText) {
                 baseline = local;
-                dirty = false;
+dirty = false;
                 if (cloudTime) cloudUpdatedAt = cloudTime;
                 else cloudUpdatedAt = 0;
                 renderMeta();
@@ -1360,7 +1558,7 @@ placeholder="在这里输入临时内容……
 
             if (localUntouched) {
                 applyRemote(cloudText, cloudTime);
-                return;
+return;
             }
 
             /* ④ 云端自上次同步后未改动 —— 以本地为准 */
@@ -1395,8 +1593,7 @@ placeholder="在这里输入临时内容……
         const isUpload = intent === 'upload';
 
         cancelReady();
-
-        busy = true;
+busy = true;
         setBusy(true);
         setState('busy', '核对云端…');
 
@@ -1424,7 +1621,7 @@ placeholder="在这里输入临时内容……
                     ? '云端与本地均无内容'
                     : '云端与本地内容一致，无需' + (isUpload ? '上传' : '下载'));
                 return;
-            }
+}
 
             /* ② 上传：云端为空，直接推送 */
             if (isUpload && cloudEmpty) {
@@ -1458,7 +1655,7 @@ placeholder="在这里输入临时内容……
         } catch (err) {
             setState('err', '同步失败');
             toast(describeError(err));
-        } finally {
+} finally {
             busy = false;
             setBusy(false);
         }
@@ -1486,8 +1683,7 @@ placeholder="在这里输入临时内容……
         syncCaret.setAttribute('aria-expanded', 'false');
         if (appEl) appEl.classList.remove('menu-open');
     }
-
-    syncCaret.addEventListener('click', function (e) {
+syncCaret.addEventListener('click', function (e) {
         e.stopPropagation();
         if (syncMenu.classList.contains('open')) closeMenu();
         else openMenu();
@@ -1518,7 +1714,7 @@ placeholder="在这里输入临时内容……
         if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
 
         const items = [uploadBtn, downloadBtn].filter(function (b) { return !b.disabled; });
-        if (!items.length) return;
+if (!items.length) return;
 
         e.preventDefault();
         const i = items.indexOf(document.activeElement);
@@ -1530,6 +1726,41 @@ placeholder="在这里输入临时内容……
 
     uploadBtn.addEventListener('click', function () { doTransfer('upload'); });
     downloadBtn.addEventListener('click', function () { doTransfer('download'); });
+
+    /* ============================================================
+       传输方式切换：Supabase（默认） / JSONBin
+       ============================================================ */
+    function switchBackend(next) {
+        if (busy) {
+            backendSelect.value = currentBackend;
+            return;
+        }
+        if (next !== BACKEND_SUPABASE && next !== BACKEND_JSONBIN) next = BACKEND_SUPABASE;
+        if (next === currentBackend) return;
+
+        currentBackend = next;
+closeMenu();
+        cancelReady();
+
+        /* 两种后端的数据互不相通：保留文本框内容，清空会话内同步基线 */
+        baseline = null;
+        dirty = false;
+        cloudUpdatedAt = 0;
+        cloudHasContent = null;
+        pendingCloud = null;
+        undoSnapshot = null;
+
+        if (conflictOverlay.classList.contains('open')) closeConflict();
+
+        renderMeta();
+        setState('off', '未同步');
+        toast('已切换到 ' + BACKEND_LABELS[currentBackend]);
+        startReady();
+    }
+
+    backendSelect.addEventListener('change', function () {
+        switchBackend(backendSelect.value);
+    });
 
     /* ============================================================
        冲突弹窗
@@ -1545,7 +1776,7 @@ placeholder="在这里输入临时内容……
     }
 
     function setConflictBusy(on) {
-        $('conflictCancel').disabled = on;
+$('conflictCancel').disabled = on;
         $('useCloudBtn').disabled = on;
         $('useLocalBtn').disabled = on;
         $('useLocalBtn').textContent = on ? '上传中…' : '用本地覆盖云端';
@@ -1568,7 +1799,7 @@ placeholder="在这里输入临时内容……
             useCloudBtn.classList.remove('primary');
         } else {
             subEl.textContent = '云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。';
-            useLocalBtn.classList.add('primary');
+useLocalBtn.classList.add('primary');
             useCloudBtn.classList.remove('primary');
         }
 
@@ -1598,7 +1829,7 @@ placeholder="在这里输入临时内容……
     function closeConflict() {
         clearInterval(conflictTimer);
         conflictTimer = null;
-        conflictOverlay.classList.remove('open');
+conflictOverlay.classList.remove('open');
         if (appEl) appEl.removeAttribute('aria-hidden');
         setConflictBusy(false);
         hideConflictError();
@@ -1629,7 +1860,7 @@ placeholder="在这里输入临时内容……
         if (!pendingCloud) { closeConflict(); return; }
 
         const local = editor.value;
-        const capErr = await capacityError(local);
+const capErr = await capacityError(local);
         if (capErr) {
             showConflictError(describeError(capErr));
             return;
@@ -1665,7 +1896,7 @@ placeholder="在这里输入临时内容……
         if (!conflictOverlay.classList.contains('open')) return;
 
         const items = conflictOverlay.querySelectorAll('.modal-foot button:not([disabled])');
-        if (!items.length) return;
+if (!items.length) return;
 
         const first = items[0];
         const last = items[items.length - 1];
@@ -1695,7 +1926,7 @@ placeholder="在这里输入临时内容……
     editor.addEventListener('input', function () {
         dirty = true;
         /* 继续编辑后，上一次覆盖的撤销点即失效，避免把新输入一起撤掉 */
-        if (undoSnapshot) {
+if (undoSnapshot) {
             undoSnapshot = null;
             if (toastEl.classList.contains('has-action')) hideToast();
         }
@@ -1731,7 +1962,7 @@ placeholder="在这里输入临时内容……
 
     /* 有未同步内容时拦截刷新 / 关闭，避免误触后直接丢失 */
     window.addEventListener('beforeunload', function (e) {
-        if (!editor.value.trim()) return;
+if (!editor.value.trim()) return;
         if (editor.value === baseline) return;
         e.preventDefault();
         e.returnValue = '';
@@ -1741,6 +1972,7 @@ placeholder="在这里输入临时内容……
     /* ============================================================
        初始化
        ============================================================ */
+    backendSelect.value = currentBackend;
     setState('off', '未同步');
     renderMeta();
     try {
@@ -1748,46 +1980,70 @@ placeholder="在这里输入临时内容……
     } catch (e) { /* 忽略 */ }
 
     /* ============================================================
-       进入页面即后台就绪：立即拉取一次云端内容，仅缓存、不覆盖
-       文本框，状态置为「已就绪」。就绪期间按钮保持可点击——此时
-       点击云同步会中断就绪请求、重新发起一次同步并等待响应。
-       就绪完成后，点击云同步优先用缓存数据与文本框比对：一致则
-       提示无需同步；两边均有内容且不同则直接弹「内容不一致」；
-       本地空白则直接应用缓存；仅「云端为空且本地有内容」需上传
-       时才发起请求。若期间发生过正式同步，则丢弃就绪数据，按
-       既有完整逻辑处理。
+       进入页面 / 切换传输方式后后台就绪：立即拉取一次当前后端的
+       云端内容，仅缓存、不覆盖文本框，状态置为「已就绪」。就绪期间
+       按钮保持可点击——此时点击云同步会中断就绪请求、重新发起一次
+       同步并等待响应。就绪完成后，点击云同步优先用缓存数据与文本框
+       比对：一致则提示无需同步；两边均有内容且不同则直接弹「内容
+       不一致」；本地空白则直接应用缓存；仅「云端为空且本地有内容」
+       需上传时才发起请求。若期间发生过正式同步或再次切换/刷新就绪，
+       则通过请求编号丢弃过期结果。
        ============================================================ */
-    (function initReady() {
+    function startReady() {
+cancelReady();
+
+        const reqId = readyReqId;
+        const backend = currentBackend;
+
         setState('busy', '就绪中…');
 
         readyAbort = (typeof AbortController !== 'undefined')
             ? new AbortController()
             : null;
 
-        pullRemote(readyAbort ? readyAbort.signal : undefined)
+        pullRemoteFor(backend, readyAbort ? readyAbort.signal : undefined)
             .then(function (remote) {
-                /* 期间用户已触发过正式同步 → 本次结果已过期 */
-                if (syncSeq !== 0) return;
+                /* 期间已发生正式同步、切换传输方式或再次发起就绪请求 → 丢弃 */
+                if (reqId !== readyReqId) return;
 
                 const cloudText = (remote && typeof remote.text === 'string') ? remote.text : '';
                 const cloudTime = (remote && Number(remote.updatedAt)) || 0;
 
-                readyCloud = { text: cloudText, time: cloudTime, fetchedAt: Date.now() };
+                readyCloud = {
+                    text: cloudText,
+                    time: cloudTime,
+                    fetchedAt: Date.now(),
+                    backend: backend
+                };
                 readyAbort = null;
                 cloudHasContent = cloudText.trim() !== '';
                 cloudUpdatedAt = cloudTime;
                 renderMeta();
-                setState('ok', '已就绪');
+setState('ok', '已就绪');
             })
             .catch(function (err) {
+                if (reqId !== readyReqId) return;
                 readyAbort = null;
-                /* 被正式同步主动打断 → 状态由该同步接管，不改变 */
+                /* 被正式同步或切换方式主动打断 → 状态由新流程接管，不改变 */
                 if (err && err.name === 'AbortError') return;
-                /* 就绪失败不打扰用户，保持未同步，点击时走完整逻辑 */
-                if (syncSeq !== 0) return;
+
+                /* 首次配置类错误直接体现在状态徽标上，便于排查 */
+                if (err && (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
+                    (err.sbMessage && /Could not find the table/i.test(err.sbMessage)))) {
+                    setState('err', '数据表未就绪');
+                    return;
+                }
+                if (err && err.sbCode === '42501') {
+                    setState('err', '权限不足');
+                    return;
+                }
+
+                /* 其他就绪失败不打扰用户，保持未同步，点击时走完整逻辑 */
                 setState('off', '未同步');
             });
-    })();
+    }
+
+    startReady();
 })();
 
 /* ============ 主题切换：与站内其他页面共用 cipher_theme_v2 ============ */
