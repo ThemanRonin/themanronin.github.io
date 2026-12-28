@@ -91,7 +91,14 @@
         gap: 8px;
         flex-wrap: wrap;
     }
-    .dtp-theme-toggle { padding: 6px 12px; font-size: 11px; }
+    .btn.dtp-theme-toggle {
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        font-size: 14px;
+        line-height: 1;
+        flex: 0 0 auto;
+    }
 
     /* ---------- 实时保存 ---------- */
     .realtime-toggle {
@@ -107,10 +114,10 @@
         position: relative;
     }
     .realtime-toggle:hover { color: var(--text); }
-    .realtime-toggle input {
+.realtime-toggle input {
         position: absolute;
         width: 1px;
-height: 1px;
+        height: 1px;
         opacity: 0;
         pointer-events: none;
     }
@@ -140,8 +147,8 @@ height: 1px;
         border-color: var(--accent);
     }
     .realtime-toggle input:checked + .realtime-box::after {
-        transform: translateY(-1px) rotate(-45deg) scale(1);
-}
+transform: translateY(-1px) rotate(-45deg) scale(1);
+    }
     .realtime-toggle input:focus-visible + .realtime-box {
         box-shadow: 0 0 0 2px rgba(26, 26, 26, .16);
     }
@@ -162,9 +169,48 @@ height: 1px;
     .save-status[data-state="saved"] { color: var(--ok); }
     .save-status[data-state="warn"] { color: var(--warn); }
     .save-status[data-state="err"] { color: var(--danger); }
+    .save-status[data-icon="spinner"],
+    .save-status[data-icon="check"] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 14px;
+height: 14px;
+        max-width: none;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    .save-status[data-icon="spinner"] {
+        width: 12px;
+        height: 12px;
+        box-sizing: border-box;
+        color: var(--text-secondary);
+        border: 1.6px solid currentColor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: save-status-spin .8s linear infinite;
+    }
+    .save-status[data-icon="check"] {
+        color: var(--ok);
+    }
+    .save-status[data-icon="check"]::before {
+        content: '';
+        width: 5px;
+        height: 9px;
+        border-right: 1.8px solid currentColor;
+        border-bottom: 1.8px solid currentColor;
+        transform: translateY(-1px) rotate(40deg);
+    }
+    @keyframes save-status-spin {
+        to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .save-status[data-icon="spinner"] { animation-duration: 1.6s; }
+    }
 
     /* ---------- 同步状态徽标 ---------- */
-    .sync-state {
+.sync-state {
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -173,7 +219,7 @@ height: 1px;
         letter-spacing: .03em;
         padding: 3px 11px;
         border-radius: 999px;
-border: 1px solid var(--border);
+        border: 1px solid var(--border);
         color: var(--text-tertiary);
         background: var(--surface);
         white-space: nowrap;
@@ -196,7 +242,7 @@ border: 1px solid var(--border);
         color: var(--ok);
         border-color: rgba(35, 122, 56, .30);
         background: linear-gradient(180deg, rgba(35, 122, 56, .11), rgba(35, 122, 56, .055));
-        box-shadow: 0 0 0 3px rgba(35, 122, 56, .06);
+box-shadow: 0 0 0 3px rgba(35, 122, 56, .06);
     }
     .sync-state[data-state="ok"]::before {
         opacity: 1;
@@ -205,7 +251,7 @@ border: 1px solid var(--border);
 
     /* 同步中：圆点闪烁 */
     .sync-state[data-state="busy"] {
-color: var(--text-secondary);
+        color: var(--text-secondary);
         border-color: var(--border);
         background: var(--surface);
     }
@@ -230,13 +276,13 @@ color: var(--text-secondary);
     @keyframes syncBlink {
         0%, 100% { opacity: .25; }
         50%      { opacity: 1; }
-    }
+}
 
     [data-theme="dark"] .sync-state[data-state="ok"] {
         color: var(--ok);
         border-color: rgba(123, 216, 143, .34);
         background: linear-gradient(180deg, rgba(123, 216, 143, .14), rgba(123, 216, 143, .07));
-box-shadow: 0 0 0 3px rgba(123, 216, 143, .07);
+        box-shadow: 0 0 0 3px rgba(123, 216, 143, .07);
     }
     [data-theme="dark"] .sync-state[data-state="ok"]::before {
         animation-name: syncPulseDark;
@@ -260,14 +306,14 @@ box-shadow: 0 0 0 3px rgba(123, 216, 143, .07);
         padding: 8px 16px;
         font-size: 12px;
         font-weight: 500;
-        letter-spacing: 0.02em;
+letter-spacing: 0.02em;
         cursor: pointer;
         border: 1px solid var(--border);
         border-radius: var(--radius);
         background: var(--surface);
         color: var(--text);
         transition: all var(--transition);
-font-family: var(--font-sans);
+        font-family: var(--font-sans);
         white-space: nowrap;
         outline: none;
         user-select: none;
@@ -280,8 +326,7 @@ font-family: var(--font-sans);
     .btn:disabled { opacity: .42; cursor: not-allowed; }
     .btn:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
     .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    /* ---------- 编辑区 ---------- */
+/* ---------- 编辑区 ---------- */
     .editor {
         display: block;
         width: 100%;
@@ -289,7 +334,7 @@ font-family: var(--font-sans);
         padding: 16px 18px;
         font-family: var(--font-editor);
         font-size: 13.5px;
-line-height: 1.8;
+        line-height: 1.8;
         color: var(--text);
         background: var(--surface);
         border: 1px solid var(--border);
@@ -315,7 +360,7 @@ line-height: 1.8;
         touch-action: none;
         user-select: none;
         outline: none;
-        border-radius: var(--radius);
+border-radius: var(--radius);
         transition: background var(--transition);
     }
     .resize-handle::before {
@@ -323,7 +368,7 @@ line-height: 1.8;
         width: 44px;
         height: 3px;
         border-radius: 2px;
-background: var(--border);
+        background: var(--border);
         transition: background var(--transition), width var(--transition);
     }
     .resize-handle:hover::before,
@@ -343,7 +388,7 @@ background: var(--border);
         align-items: stretch;
         gap: 12px;
         min-width: 0;
-    }
+}
     .editor-area {
         flex: 1 1 auto;
         min-width: 0;
@@ -354,7 +399,7 @@ background: var(--border);
 
     .outline-panel {
         flex: 0 0 224px;
-width: 224px;
+        width: 224px;
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -384,7 +429,7 @@ width: 224px;
         margin-right: auto;
         font-family: var(--font-mono);
         font-size: 9.5px;
-        color: var(--text-tertiary);
+color: var(--text-tertiary);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -392,7 +437,7 @@ width: 224px;
     .outline-add-btn {
         flex: 0 0 auto;
         border: 1px solid var(--border);
-background: var(--surface);
+        background: var(--surface);
         color: var(--text-secondary);
         font-family: var(--font-sans);
         font-size: 10px;
@@ -420,7 +465,7 @@ background: var(--surface);
     .outline-caret {
         flex: 0 0 16px;
         width: 16px;
-        height: 22px;
+height: 22px;
         padding: 0;
         border: 0;
         border-radius: 3px;
@@ -428,7 +473,7 @@ background: var(--surface);
         color: var(--text-tertiary);
         font-family: var(--font-sans);
         font-size: 9px;
-line-height: 1;
+        line-height: 1;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -453,11 +498,11 @@ line-height: 1;
         cursor: pointer;
         transition: background var(--transition), color var(--transition);
     }
-    .outline-node:hover { background: rgba(0, 0, 0, .045); color: var(--text); }
+.outline-node:hover { background: rgba(0, 0, 0, .045); color: var(--text); }
     .outline-node.active { background: rgba(0, 0, 0, .08); color: var(--text); font-weight: 600; }
     .outline-node-title {
         min-width: 0;
-overflow: hidden;
+        overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
     }
@@ -483,7 +528,7 @@ overflow: hidden;
         border-top: 1px solid var(--border-light);
         font-size: 10px;
         line-height: 1.55;
-        color: var(--text-tertiary);
+color: var(--text-tertiary);
     }
     .outline-bar {
         display: flex;
@@ -494,7 +539,7 @@ overflow: hidden;
         margin-bottom: 6px;
     }
     .outline-breadcrumb {
-flex: 1 1 auto;
+        flex: 1 1 auto;
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -521,11 +566,11 @@ flex: 1 1 auto;
         cursor: pointer;
         white-space: nowrap;
         transition: background var(--transition), color var(--transition), border-color var(--transition);
-    }
+}
     .view-tab:hover:not(:disabled) { color: var(--text); background: rgba(0, 0, 0, .045); }
     .view-tab.active { color: var(--text); background: var(--surface); border-color: var(--border); font-weight: 600; }
     .view-tab:disabled { opacity: .42; cursor: default; }
-.view-tab:focus-visible,
+    .view-tab:focus-visible,
     .outline-add-btn:focus-visible,
     .outline-caret:focus-visible,
     .outline-node:focus-visible,
@@ -547,13 +592,12 @@ flex: 1 1 auto;
     }
     .outline-mobile-btn:hover { color: var(--text); }
     .outline-backdrop { display: none; }
-
-    [data-theme="dark"] .outline-add-btn:hover,
+[data-theme="dark"] .outline-add-btn:hover,
     [data-theme="dark"] .outline-node:hover,
     [data-theme="dark"] .outline-caret:hover,
     [data-theme="dark"] .view-tab:hover:not(:disabled) { background: rgba(255, 255, 255, .07); }
     [data-theme="dark"] .outline-node.active { background: rgba(255, 255, 255, .11); }
-[data-theme="dark"] .outline-empty code { background: rgba(255, 255, 255, .10); }
+    [data-theme="dark"] .outline-empty code { background: rgba(255, 255, 255, .10); }
 
     @media (max-width: 820px) {
         .app { max-width: 920px; }
@@ -574,7 +618,7 @@ flex: 1 1 auto;
             visibility: hidden;
             transform: translateX(-102%);
             transition: transform 180ms ease, visibility 0s linear 180ms;
-        }
+}
         .outline-panel.open {
             visibility: visible;
             transform: translateX(0);
@@ -586,7 +630,7 @@ flex: 1 1 auto;
             inset: 0;
             z-index: 95;
             background: rgba(0, 0, 0, .36);
-}
+        }
         .outline-backdrop[hidden] { display: none; }
         .outline-mobile-btn { display: inline-flex; }
     }
@@ -607,7 +651,7 @@ flex: 1 1 auto;
         color: var(--text-tertiary);
         letter-spacing: .02em;
         line-height: 1.6;
-        white-space: normal;
+white-space: normal;
         overflow-wrap: anywhere;
     }
     .about-link {
@@ -620,7 +664,7 @@ flex: 1 1 auto;
         letter-spacing: .02em;
         color: var(--text-tertiary);
         opacity: .78;
-cursor: pointer;
+        cursor: pointer;
         white-space: nowrap;
         transition: color var(--transition), opacity var(--transition);
     }
@@ -641,7 +685,7 @@ cursor: pointer;
     }
 
     /* ---------- 自动重试提示条 ---------- */
-    .auto-retry-bar {
+.auto-retry-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -652,7 +696,7 @@ cursor: pointer;
         color: var(--text-secondary);
         background: rgba(192, 57, 43, .06);
         border: 1px solid rgba(192, 57, 43, .26);
-border-radius: var(--radius);
+        border-radius: var(--radius);
     }
     .auto-retry-bar[hidden] { display: none; }
     .auto-retry-text {
@@ -679,7 +723,7 @@ border-radius: var(--radius);
     }
     .sync-group .btn-sync {
         border-radius: var(--radius) 0 0 var(--radius);
-        padding: 11px 30px;
+padding: 11px 30px;
         min-width: 148px;
         font-size: 13px;
         font-weight: 600;
@@ -689,7 +733,7 @@ border-radius: var(--radius);
         padding: 11px 11px;
         border-radius: 0 var(--radius) var(--radius) 0;
         border-left-color: rgba(127, 127, 127, .45);
-font-size: 13px;
+        font-size: 13px;
     }
     .btn-sync-caret svg {
         display: block;
@@ -712,7 +756,7 @@ font-size: 13px;
         border-radius: 6px;
         box-shadow: var(--shadow);
         z-index: 60;
-        opacity: 0;
+opacity: 0;
         visibility: hidden;
         transition: opacity 140ms ease;
     }
@@ -724,7 +768,7 @@ font-size: 13px;
         align-items: flex-start;
         gap: 1px;
         width: 100%;
-padding: 8px 10px;
+        padding: 8px 10px;
         border: none;
         border-radius: 4px;
         background: transparent;
@@ -745,7 +789,7 @@ padding: 8px 10px;
         box-shadow: inset 0 0 0 1px var(--text-tertiary);
     }
     .sync-menu-item:disabled { opacity: .42; cursor: not-allowed; }
-    .sync-menu-hint {
+.sync-menu-hint {
         font-size: 10.5px;
         font-weight: 400;
         color: var(--text-tertiary);
@@ -758,7 +802,7 @@ padding: 8px 10px;
         inset: 0;
         z-index: 100;
         display: flex;
-align-items: center;
+        align-items: center;
         justify-content: center;
         padding: 18px;
         background: rgba(0, 0, 0, .34);
@@ -785,14 +829,14 @@ align-items: center;
         border-radius: 6px;
         padding: 20px;
         box-shadow: var(--shadow);
-        transform: translateY(10px) scale(.985);
+transform: translateY(10px) scale(.985);
         transition: transform 180ms cubic-bezier(.2, .8, .3, 1);
     }
     .overlay.open .modal { transform: none; }
 
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .modal-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
-.modal-sub { font-size: 11px; color: var(--text-tertiary); letter-spacing: .03em; margin-top: 3px; line-height: 1.6; }
+    .modal-sub { font-size: 11px; color: var(--text-tertiary); letter-spacing: .03em; margin-top: 3px; line-height: 1.6; }
 
     .preview-time { font-family: var(--font-mono); font-size: 10.5px; font-weight: 400; opacity: .85; letter-spacing: 0; }
 
@@ -810,7 +854,7 @@ align-items: center;
         display: inline-flex;
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        overflow: hidden;
+overflow: hidden;
         background: var(--bg);
     }
     .diff-mode-btn {
@@ -823,7 +867,7 @@ align-items: center;
         line-height: 1.5;
         letter-spacing: .03em;
         cursor: pointer;
-transition: background var(--transition), color var(--transition);
+        transition: background var(--transition), color var(--transition);
     }
     .diff-mode-btn + .diff-mode-btn { border-left: 1px solid var(--border); }
     .diff-mode-btn:hover { color: var(--text); background: rgba(127, 127, 127, .09); }
@@ -839,7 +883,7 @@ transition: background var(--transition), color var(--transition);
         margin-top: 8px;
         display: flex;
         align-items: center;
-        justify-content: space-between;
+justify-content: space-between;
         gap: 4px 12px;
         flex-wrap: wrap;
     }
@@ -853,7 +897,7 @@ transition: background var(--transition), color var(--transition);
     }
     .diff-grid {
         margin-top: 10px;
-display: grid;
+        display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 10px;
     }
@@ -877,7 +921,7 @@ display: grid;
         border-bottom: 1px solid var(--border);
     }
     .diff-pane-stat {
-        font-family: var(--font-mono);
+font-family: var(--font-mono);
         font-size: 10px;
         color: var(--text-tertiary);
         white-space: nowrap;
@@ -889,7 +933,7 @@ display: grid;
         font-size: 12px;
         line-height: 1.7;
         -webkit-overflow-scrolling: touch;
-}
+    }
     .diff-row {
         display: flex;
         align-items: stretch;
@@ -917,7 +961,7 @@ display: grid;
         user-select: none;
     }
     .diff-text {
-        flex: 1 1 auto;
+flex: 1 1 auto;
         min-height: 1.7em;
         padding-right: 10px;
         white-space: pre;
@@ -927,7 +971,7 @@ display: grid;
     .diff-row.del { background: rgba(192, 57, 43, .10); }
     .diff-row.del .diff-sign { color: var(--danger); font-weight: 600; }
     .diff-row.ins { background: rgba(35, 122, 56, .10); }
-.diff-row.ins .diff-sign { color: var(--ok); font-weight: 600; }
+    .diff-row.ins .diff-sign { color: var(--ok); font-weight: 600; }
     .diff-row.empty { background: rgba(127, 127, 127, .06); }
     .diff-row.gap {
         width: auto;
@@ -946,7 +990,7 @@ display: grid;
 
     /* ---------- 关于 ---------- */
     .modal.about-modal { max-width: 380px; padding: 18px; }
-    .about-body {
+.about-body {
         margin-top: 12px;
         font-size: 12.5px;
         line-height: 1.75;
@@ -957,7 +1001,7 @@ display: grid;
     .about-keys span { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
     .about-github {
         display: flex;
-align-items: baseline;
+        align-items: baseline;
         flex-wrap: wrap;
         gap: 2px 7px;
         font-size: 11.5px;
@@ -976,7 +1020,7 @@ align-items: baseline;
     /* 弹窗内的行内错误：上传失败时保留弹窗，错误就地显示 */
     .modal-error {
         margin-top: 12px;
-        padding: 8px 11px;
+padding: 8px 11px;
         font-size: 12px;
         line-height: 1.6;
         color: var(--danger);
@@ -990,7 +1034,7 @@ align-items: baseline;
         margin-top: 16px;
         padding-top: 14px;
         border-top: 1px solid var(--border-light);
-display: flex;
+        display: flex;
         align-items: center;
         justify-content: flex-end;
         gap: 8px;
@@ -1012,7 +1056,7 @@ display: flex;
     .modal.history-modal {
         max-width: 880px;
         width: 100%;
-        height: min(80vh, 760px);
+height: min(80vh, 760px);
         max-height: 90vh;
         padding: 0;
         overflow: hidden;
@@ -1027,7 +1071,7 @@ display: flex;
         padding: 20px 22px 14px;
         border-bottom: 1px solid var(--border-light);
         flex-shrink: 0;
-}
+    }
     .history-body {
         flex: 1;
         min-height: 0;
@@ -1051,7 +1095,7 @@ display: flex;
         width: 100%;
         padding: 9px 10px;
         text-align: left;
-        color: var(--text);
+color: var(--text);
         background: transparent;
         border: 1px solid transparent;
         border-radius: 5px;
@@ -1061,7 +1105,7 @@ display: flex;
     }
     .history-item:hover { background: rgba(127, 127, 127, .09); }
     .history-item:focus-visible { outline: none; border-color: var(--accent); }
-.history-item.active {
+    .history-item.active {
         background: rgba(127, 127, 127, .12);
         border-color: var(--border);
     }
@@ -1082,7 +1126,7 @@ display: flex;
         font-size: 10.5px;
         color: var(--text-tertiary);
         white-space: nowrap;
-    }
+}
     .history-item-time,
     .history-item-meta {
         font-family: var(--font-mono);
@@ -1097,7 +1141,7 @@ display: flex;
         padding: 16px 20px 14px;
         display: flex;
         flex-direction: column;
-gap: 10px;
+        gap: 10px;
     }
     .history-detail-head {
         display: flex;
@@ -1119,7 +1163,7 @@ gap: 10px;
         overflow: auto;
         padding: 14px 16px;
         font-family: var(--font-editor);
-        font-size: 13px;
+font-size: 13px;
         line-height: 1.8;
         color: var(--text);
         background: var(--bg);
@@ -1131,7 +1175,7 @@ gap: 10px;
     }
     .history-content:focus { border-color: var(--accent); }
     .history-content[hidden], .history-diff[hidden], .history-diff-controls[hidden] { display: none; }
-.history-view-bar {
+    .history-view-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1155,7 +1199,7 @@ gap: 10px;
         flex-direction: column;
     }
     .history-diff .diff-grid {
-        flex: 1;
+flex: 1;
         min-height: 0;
         margin-top: 0;
         grid-template-rows: minmax(0, 1fr);
@@ -1174,7 +1218,7 @@ gap: 10px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-gap: 10px;
+        gap: 10px;
         flex-wrap: wrap;
         flex-shrink: 0;
     }
@@ -1195,7 +1239,7 @@ gap: 10px;
         padding: 28px;
         text-align: center;
         font-size: 12.5px;
-        color: var(--text-secondary);
+color: var(--text-secondary);
     }
 
     /* ---------- Toast ---------- */
@@ -1214,7 +1258,7 @@ gap: 10px;
         background: var(--text);
         border-radius: var(--radius);
         opacity: 0;
-pointer-events: none;
+        pointer-events: none;
         transform: translate(-50%, 12px);
         transition: opacity 180ms ease, transform 180ms ease;
         max-width: calc(100vw - 32px);
@@ -1230,7 +1274,7 @@ pointer-events: none;
         font-weight: 600;
         letter-spacing: .04em;
         color: inherit;
-        background: rgba(127, 127, 127, .26);
+background: rgba(127, 127, 127, .26);
         border: 1px solid rgba(127, 127, 127, .45);
         border-radius: 3px;
         cursor: pointer;
@@ -1245,7 +1289,7 @@ pointer-events: none;
         color-scheme: dark;
         --bg: #0d0d0f;
         --surface: #17171a;
---text: #e9e9ec;
+        --text: #e9e9ec;
         --text-secondary: #a1a1a8;
         --text-tertiary: #71717a;
         --border: #2c2c31;
@@ -1261,12 +1305,12 @@ pointer-events: none;
     
     [data-theme="dark"] .btn:focus-visible { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
     [data-theme="dark"] .btn.primary { color: #101013; }
-    [data-theme="dark"] .btn.primary:hover { background: #ffffff; border-color: #ffffff; }
+[data-theme="dark"] .btn.primary:hover { background: #ffffff; border-color: #ffffff; }
     [data-theme="dark"] .btn:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
     [data-theme="dark"] .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #101013; }
     [data-theme="dark"] .editor:hover { border-color: #45454d; }
     [data-theme="dark"] .resize-handle:hover::before,
-[data-theme="dark"] .resize-handle:focus-visible::before { background: var(--text-secondary); }
+    [data-theme="dark"] .resize-handle:focus-visible::before { background: var(--text-secondary); }
     [data-theme="dark"] .overlay { background: rgba(0, 0, 0, .58); }
     [data-theme="dark"] .modal-error {
         background: rgba(229, 72, 77, .10);
@@ -1275,14 +1319,14 @@ pointer-events: none;
     [data-theme="dark"] .btn-sync-caret { border-left-color: rgba(16, 16, 19, .30); }
     [data-theme="dark"] .sync-menu-item:hover:not(:disabled) { background: rgba(255, 255, 255, .08); }
     [data-theme="dark"] .sync-menu-item:focus-visible { background: rgba(255, 255, 255, .08); }
-    [data-theme="dark"] .realtime-toggle input:focus-visible + .realtime-box { box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
+[data-theme="dark"] .realtime-toggle input:focus-visible + .realtime-box { box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
     [data-theme="dark"] .auto-retry-bar {
         background: rgba(229, 72, 77, .09);
         border-color: rgba(229, 72, 77, .32);
     }
     [data-theme="dark"] .history-item:hover { background: rgba(255, 255, 255, .06); }
     [data-theme="dark"] .history-item.active { background: rgba(255, 255, 255, .09); }
-[data-theme="dark"] .diff-mode-btn.active { color: #101013; }
+    [data-theme="dark"] .diff-mode-btn.active { color: #101013; }
     [data-theme="dark"] .diff-row.del { background: rgba(229, 72, 77, .16); }
     [data-theme="dark"] .diff-row.ins { background: rgba(123, 216, 143, .12); }
     [data-theme="dark"] .diff-row.empty { background: rgba(255, 255, 255, .04); }
@@ -1293,26 +1337,42 @@ pointer-events: none;
         *, *::before, *::after {
             animation-duration: .01ms !important;
             animation-iteration-count: 1 !important;
-            transition-duration: .01ms !important;
+transition-duration: .01ms !important;
         }
         .sync-state[data-state="ok"]::before,
         .sync-state[data-state="busy"]::before { animation: none; }
     }
 
+    @media (max-width: 340px) {
+        .header { gap: 4px; }
+    }
+
     /* ---------- 响应式 ---------- */
     @media (max-width: 640px) {
         body { padding: 16px 10px 32px; }
-        .header { gap: 8px; }
-        .header-tools { gap: 6px 8px; }
-        .save-status { max-width: 132px; }
-/* iOS 在输入框字号小于 16px 时聚焦会自动放大页面，移动端必须保持 16px */
+        .header {
+            flex-wrap: nowrap;
+            gap: 6px;
+        }
+        .header-title,
+        .sync-state { flex: 0 0 auto; }
+        .header-tools {
+            flex-wrap: nowrap;
+            flex-shrink: 0;
+            gap: 6px;
+        }
+        .save-status {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: none;
+        }
+        /* iOS 在输入框字号小于 16px 时聚焦会自动放大页面，移动端必须保持 16px */
         .editor { font-size: 16px; padding: 12px 13px; line-height: 1.7; }
         .footer { gap: 10px; }
         .footer-left { flex-basis: 100%; }
         .footer-actions { width: 100%; gap: 8px; }
         .btn-history { padding: 12px 14px; }
-
-        .sync-group { flex: 1 1 auto; min-width: 0; }
+.sync-group { flex: 1 1 auto; min-width: 0; }
         .sync-group .btn-sync {
             flex: 1 1 auto;
             min-width: 0;
@@ -1330,14 +1390,14 @@ pointer-events: none;
         .modal { padding: 16px; }
         .modal.history-modal { padding: 0; height: min(86vh, 760px); }
         .history-head { padding: 16px 16px 12px; }
-.history-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+        .history-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
         .history-list {
             flex-direction: row;
             overflow-x: auto;
             overflow-y: hidden;
             border-right: none;
             border-bottom: 1px solid var(--border-light);
-            padding: 8px;
+padding: 8px;
         }
         .history-item { min-width: 168px; width: auto; flex: 0 0 auto; }
         .history-detail { padding: 12px 14px; gap: 8px; }
@@ -1356,12 +1416,12 @@ pointer-events: none;
         <span class="save-status" id="saveStatus" data-state="idle" aria-live="polite"></span>
         <div class="header-tools">
             <label class="realtime-toggle" title="勾选后，文本框内容停止变化 1 秒后自动保存到云端">
-<input type="checkbox" id="realtimeSave">
+                <input type="checkbox" id="realtimeSave">
                 <span class="realtime-box" aria-hidden="true"></span>
                 <span>实时保存</span>
             </label>
             <button class="btn dtp-theme-toggle" id="themeToggle" type="button"
-                    title="切换深色 / 浅色模式" aria-label="切换深色或浅色模式" aria-pressed="false">深色模式</button>
+title="切换到深色模式" aria-label="切换到深色模式" aria-pressed="false">🌙</button>
         </div>
     </div>
 
@@ -1375,11 +1435,11 @@ pointer-events: none;
             </div>
             <div class="outline-body">
                 <div class="outline-tree" id="outlineTree" role="tree" aria-label="标题大纲"></div>
-<div class="outline-empty" id="outlineEmpty">
+                <div class="outline-empty" id="outlineEmpty">
                     <div class="outline-empty-title">还没有目录</div>
                     <div>在正文行首使用：<br><code>* 母项</code>　<code>** 子项</code><br>目录会自动生成。</div>
                 </div>
-            </div>
+</div>
             <div class="outline-hint">点击目录项查看并编辑当前章节；数据仍是同一份纯文本。</div>
         </aside>
         <div class="outline-backdrop" id="outlineBackdrop" hidden></div>
@@ -1392,12 +1452,12 @@ pointer-events: none;
                 <div class="view-tabs" role="group" aria-label="编辑视图">
                     <button class="view-tab active" id="viewFullBtn" type="button" aria-pressed="true">全文</button>
                     <button class="view-tab" id="viewSectionBtn" type="button" aria-pressed="false" disabled
-title="定位到文本插入光标所在的章节；不在标题处时向上归属到最近的标题">当前章节</button>
+                            title="定位到文本插入光标所在的章节；不在标题处时向上归属到最近的标题">当前章节</button>
                 </div>
             </div>
 
             <textarea class="editor" id="editor" spellcheck="false" autocomplete="off"
-                      autocapitalize="off" autocorrect="off"
+autocapitalize="off" autocorrect="off"
 placeholder="在这里输入临时内容……
 
 点击「云同步」时：
@@ -1425,11 +1485,11 @@ placeholder="在这里输入临时内容……
 
     <div class="footer">
         <div class="footer-left">
-<span class="meta" id="metaText">0 字符 · 0 行</span>
+            <span class="meta" id="metaText">0 字符 · 0 行</span>
             <div class="footer-subline">
                 <span class="meta" id="cloudMeta"></span>
                 <button class="about-link" id="aboutBtn" type="button" title="关于 SyncText">关于 · v26.12.28</button>
-            </div>
+</div>
         </div>
 
         <div class="footer-actions">
@@ -1442,12 +1502,12 @@ placeholder="在这里输入临时内容……
                         title="更多同步方式：上传 / 下载" aria-label="更多同步方式">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
-aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                         aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
 
                 <div class="sync-menu" id="syncMenu" role="menu" aria-label="更多同步方式">
                     <button class="sync-menu-item" id="uploadBtn" type="button" role="menuitem">
-                        上传
+上传
                         <span class="sync-menu-hint">以本地覆盖云端（先核对）</span>
                     </button>
                     <button class="sync-menu-item" id="downloadBtn" type="button" role="menuitem">
@@ -1466,14 +1526,14 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
         <div class="modal-head">
             <div>
                 <div class="modal-title" id="conflictTitle">内容不一致</div>
-<div class="modal-sub" id="conflictSub">云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。</div>
+                <div class="modal-sub" id="conflictSub">云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。</div>
             </div>
         </div>
 
         <div class="conflict-toolbar">
             <div class="diff-modes" role="group" aria-label="差异显示方式">
                 <button class="diff-mode-btn active" id="diffAllBtn" type="button" aria-pressed="true">全部显示</button>
-                <button class="diff-mode-btn" id="diffOnlyBtn" type="button" aria-pressed="false">仅看差异</button>
+<button class="diff-mode-btn" id="diffOnlyBtn" type="button" aria-pressed="false">仅看差异</button>
             </div>
         </div>
         <div class="conflict-meta">
@@ -1488,7 +1548,7 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
         <div class="diff-grid">
             <div class="diff-pane">
                 <div class="diff-pane-head">
-<span>云端</span>
+                    <span>云端</span>
                     <span class="diff-pane-stat" id="cloudStat"></span>
                 </div>
                 <div class="diff-pane-body" id="cloudPreview"></div>
@@ -1496,7 +1556,7 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
             <div class="diff-pane">
                 <div class="diff-pane-head">
                     <span>本地 · 当前文本框</span>
-                    <span class="diff-pane-stat" id="localStat"></span>
+<span class="diff-pane-stat" id="localStat"></span>
                 </div>
                 <div class="diff-pane-body" id="localPreview"></div>
             </div>
@@ -1516,14 +1576,14 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
         <div class="modal-head">
             <div>
                 <div class="modal-title" id="retryTitle">云端同步连续失败</div>
-<div class="modal-sub" id="retrySub"></div>
+                <div class="modal-sub" id="retrySub"></div>
             </div>
         </div>
         <div class="confirm-copy" id="retryBody"></div>
         <div class="modal-foot">
             <button class="btn small" id="retryCancelBtn" type="button">暂不</button>
             <button class="btn small primary" id="retryAcceptBtn" type="button">自动重试直到成功</button>
-        </div>
+</div>
     </div>
 </div>
 
@@ -1539,27 +1599,27 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
         </div>
         <div class="history-body" id="historyBody">
             <div class="history-list" id="historyList" role="listbox" aria-label="历史版本列表"></div>
-<div class="history-detail">
+            <div class="history-detail">
                 <div class="history-detail-head">
                     <div class="history-detail-title" id="historyDetailTitle">版本详情</div>
                     <div class="history-detail-time" id="historyDetailTime"></div>
                 </div>
                 <div class="history-view-bar">
                     <div class="diff-modes" role="group" aria-label="历史版本查看方式">
-                        <button class="diff-mode-btn active" id="historyTextViewBtn" type="button" aria-pressed="true">文本</button>
+<button class="diff-mode-btn active" id="historyTextViewBtn" type="button" aria-pressed="true">文本</button>
                         <button class="diff-mode-btn" id="historyDiffViewBtn" type="button" aria-pressed="false"
                                 disabled title="与当前版本逐行对比">对比当前</button>
                     </div>
                     <div class="history-diff-controls" id="historyDiffControls" hidden>
                         <div class="diff-modes" role="group" aria-label="差异显示方式">
                             <button class="diff-mode-btn active" id="historyDiffAllBtn" type="button" aria-pressed="true">全部显示</button>
-<button class="diff-mode-btn" id="historyDiffOnlyBtn" type="button" aria-pressed="false">仅看差异</button>
+                            <button class="diff-mode-btn" id="historyDiffOnlyBtn" type="button" aria-pressed="false">仅看差异</button>
                         </div>
                         <span class="diff-summary" id="historyDiffSummary"></span>
                     </div>
                 </div>
                 <div class="history-content" id="historyContent" tabindex="0"></div>
-                <div class="history-diff" id="historyDiff" hidden>
+<div class="history-diff" id="historyDiff" hidden>
                     <div class="diff-grid">
                         <div class="diff-pane">
                             <div class="diff-pane-head">
@@ -1571,14 +1631,14 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
                         <div class="diff-pane">
                             <div class="diff-pane-head">
                                 <span>当前版本</span>
-<span class="diff-pane-stat" id="historyDiffRightStat"></span>
+                                <span class="diff-pane-stat" id="historyDiffRightStat"></span>
                             </div>
                             <div class="diff-pane-body" id="historyDiffRight"></div>
                         </div>
                     </div>
                 </div>
                 <div class="history-detail-foot">
-                    <span class="history-readonly">只读预览；恢复前会二次确认</span>
+<span class="history-readonly">只读预览；恢复前会二次确认</span>
                     <div class="history-detail-actions">
                         <button class="btn small" id="historyCopyBtn" type="button" title="复制所选版本的完整文本">复制此版本</button>
                         <button class="btn small primary" id="historyRestoreBtn" type="button" disabled>当前版本</button>
@@ -1590,7 +1650,7 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
             <div id="historyStateText"></div>
             <button class="btn small" id="historyRetryBtn" type="button">重新加载</button>
         </div>
-</div>
+    </div>
 </div>
 
 <!-- 恢复历史版本确认弹窗 -->
@@ -1600,7 +1660,7 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
             <div>
                 <div class="modal-title" id="restoreTitle">恢复历史版本</div>
                 <div class="modal-sub" id="restoreSub"></div>
-            </div>
+</div>
         </div>
         <div class="confirm-copy" id="restoreBody"></div>
         <div class="modal-foot">
@@ -1616,13 +1676,13 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
         <div class="modal-head">
             <div>
                 <div class="modal-title" id="aboutTitle">关于 SyncText</div>
-<div class="modal-sub">版本 v26.12.28</div>
+                <div class="modal-sub">版本 v26.12.28</div>
             </div>
         </div>
         <div class="about-body">
             <p>轻量纯文本同步工具，数据存储于 Supabase。</p>
             <p class="about-github"><span>GitHub 主页</span><a href="https://github.com/ThemanRonin/themanronin.github.io" id="aboutGithubLink" target="_blank" rel="noopener noreferrer">ThemanRonin/themanronin.github.io</a></p>
-            <p class="about-keys"><span>Ctrl / Cmd + S</span> 保存当前内容<br><span>Ctrl / Cmd + Enter</span> 云同步</p>
+<p class="about-keys"><span>Ctrl / Cmd + S</span> 保存当前内容<br><span>Ctrl / Cmd + Enter</span> 云同步</p>
         </div>
         <div class="modal-foot">
             <button class="btn small" id="aboutCloseBtn" type="button">关闭</button>
@@ -1642,15 +1702,14 @@ aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
     const $ = function (id) { return document.getElementById(id); };
 
     /* ============================================================
-Supabase 配置
+       Supabase 配置
        ============================================================ */
     const SUPABASE_URL    = 'https://vfpukyfdtxexxrqhprpb.supabase.co';
     const SUPABASE_KEY    = 'sb_publishable_1fUL7uS-5uyoe3DJ5FQZhA_yfNF5FBR';
     const SUPABASE_TABLE  = 'synctext';
     const SUPABASE_ROW_ID = 'main';
     const SUPABASE_API    = SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE;
-
-    const REQUEST_TIMEOUT = 5000;               // 单次请求超时（毫秒）
+const REQUEST_TIMEOUT = 5000;               // 单次请求超时（毫秒）
     const READY_MAX_AGE   = 30000;              // 就绪缓存有效期（毫秒）
     const CLOUD_LIMIT     = 1024 * 1024;        // 单条同步记录上限（按压缩后的记录计）
     const AUTO_SAVE_INTERVAL = 10000;           // 自动保存间隔：10 秒
@@ -1660,7 +1719,7 @@ Supabase 配置
     const HISTORY_LIMIT = 5;                    // 历史记录最多保留 5 个版本
     const HISTORY_THROTTLE_MS = 10 * 60 * 1000; // 自动保存至少间隔 10 分钟才写入历史版本
     const REALTIME_PREF_KEY = 'synctext_realtime_save_v1';
-const LOCAL_DRAFT_KEY = 'synctext_local_draft_v1';
+    const LOCAL_DRAFT_KEY = 'synctext_local_draft_v1';
 
     /* ============================================================
        DOM
@@ -1669,7 +1728,7 @@ const LOCAL_DRAFT_KEY = 'synctext_local_draft_v1';
     const resizeHandle    = $('resizeHandle');
     const syncBtn         = $('syncBtn');
     const syncCaret       = $('syncCaret');
-    const syncMenu        = $('syncMenu');
+const syncMenu        = $('syncMenu');
     const uploadBtn       = $('uploadBtn');
     const downloadBtn     = $('downloadBtn');
     const realtimeSave    = $('realtimeSave');
@@ -1683,7 +1742,7 @@ const LOCAL_DRAFT_KEY = 'synctext_local_draft_v1';
     const retryOverlay    = $('retryOverlay');
     const historyOverlay  = $('historyOverlay');
     const restoreOverlay  = $('restoreOverlay');
-const aboutOverlay    = $('aboutOverlay');
+    const aboutOverlay    = $('aboutOverlay');
     const autoRetryBar    = $('autoRetryBar');
     const autoRetryText   = $('autoRetryText');
     const autoRetryStop   = $('autoRetryStop');
@@ -1691,7 +1750,7 @@ const aboutOverlay    = $('aboutOverlay');
     const outlinePanel    = $('outlinePanel');
     const outlineBackdrop = $('outlineBackdrop');
     const outlineTree     = $('outlineTree');
-    const outlineEmpty    = $('outlineEmpty');
+const outlineEmpty    = $('outlineEmpty');
     const outlineCount    = $('outlineCount');
     const outlineBreadcrumb = $('outlineBreadcrumb');
     const viewFullBtn     = $('viewFullBtn');
@@ -1704,14 +1763,14 @@ const aboutOverlay    = $('aboutOverlay');
        会话内状态 —— 文本内容只存在内存，刷新即失效；仅实时保存开关与高度做本地记忆
        ============================================================ */
     let baseline        = null;   // 最近一次与云端达成一致时的内容
-let dirty           = false;  // 自最近一次同步后用户是否改动过
+    let dirty           = false;  // 自最近一次同步后用户是否改动过
     let busy            = false;  // 是否有前台同步 / 保存 / 上传操作进行中
     let busyLabel       = '';     // 前台操作期间按钮文字
     let cloudUpdatedAt  = 0;      // 云端记录的最后更新时间戳
     let cloudHasContent = null;   // 云端是否有内容（null = 尚未拉取）
     let pendingCloud    = null;   // 冲突待决时暂存的云端内容（含 history）
     let readyCloud      = null;   // 后台拉取的云端内容（含 history / fetchedAt）
-    let readyReqId      = 0;      // 就绪请求编号，用于丢弃过期响应
+let readyReqId      = 0;      // 就绪请求编号，用于丢弃过期响应
     let readyAbort      = null;   // 就绪请求的 AbortController，正式同步 / 切换时中断
     let conflictTimer   = null;   // 冲突弹窗打开时刷新相对时间的定时器
     let undoSnapshot    = null;   // 覆盖本地前的内容，供 Toast 撤销
@@ -1722,7 +1781,7 @@ let dirty           = false;  // 自最近一次同步后用户是否改动过
     let autoRetry       = { active: false, attempt: 0, timer: null };
     let backgroundSavePromise = null; // 后台保存（实时 / 自动）Promise
     let realtimeTimer   = null;   // 实时保存防抖定时器
-let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
+    let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
     let historyVersions = [];     // 历史记录弹窗中的版本列表
     let historySelected = 0;      // 当前选中的历史版本
     let historyViewMode = 'text'; // 历史版本查看方式：'text' | 'diff'
@@ -1730,7 +1789,7 @@ let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
     let historyDiffMode = 'all';  // 历史对比显示方式：'all' | 'diff'
     let historyDiffScrollSync = false; // 防止历史对比左右窗格滚动互相触发
     let historyReqSeq   = 0;      // 历史记录读取编号
-    let pendingRestore  = null;   // 待确认恢复的历史版本
+let pendingRestore  = null;   // 待确认恢复的历史版本
     let restoreReqSeq   = 0;      // 历史恢复请求编号
     let draftSaveTimer  = null;   // 本地草稿延迟写入定时器
     let draftWarned     = false;  // 本地草稿写入失败只提示一次
@@ -1741,7 +1800,7 @@ let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
     let compressionStats = { text: null, before: 0, after: 0, supported: true };
     let compressionSeq  = 0;
     /* 最近一次从云端读取 / 写入后已知的完整版本列表（当前版在 [0]），
-供底栏按“当前内容 + 全部历史版本”的完整记录计算实际大小 */
+       供底栏按“当前内容 + 全部历史版本”的完整记录计算实际大小 */
     let knownCloudVersions = [];
     let knownCloudHistoryAt = 0;
     let knownCloudManual = false;
@@ -1752,7 +1811,7 @@ let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
     let fullText = '';                 // 完整纯文本（同步 / 草稿 / 历史 / Diff 都只读写它）
     let viewMode = 'full';             // 'full' | 'section'
     let selectedHeadingLine = null;    // 当前选中的标题行号（0 起）
-    let sectionRange = null;           // 当前章节视图在 fullText 中的范围 { start, end }
+let sectionRange = null;           // 当前章节视图在 fullText 中的范围 { start, end }
     let outlineState = { flat: [], roots: [] };
     const outlineCollapsed = new Set();
 
@@ -1767,7 +1826,7 @@ let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
     function hideToast() {
         toastEl.classList.remove('show');
         clearTimeout(toastTimer);
-toastTimer = null;
+        toastTimer = null;
     }
 
     /* action 可选：{ label, run }，用于「覆盖后可撤销」这类一次性操作 */
@@ -1780,7 +1839,7 @@ toastTimer = null;
             toastActionEl.onclick = function (e) {
                 e.preventDefault();
                 hideToast();
-                action.run();
+action.run();
             };
             toastEl.classList.add('has-action');
         } else {
@@ -1800,7 +1859,7 @@ toastTimer = null;
     function fmtTime(ts) {
         if (!ts) return '';
         const d = new Date(ts);
-if (isNaN(d.getTime())) return '';
+        if (isNaN(d.getTime())) return '';
         return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
                ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
     }
@@ -1810,7 +1869,7 @@ if (isNaN(d.getTime())) return '';
         const d = new Date(ts);
         if (isNaN(d.getTime())) return '';
         return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
-    }
+}
 
     /* 相对时间分段：1 分钟内返回 null（显示「刚刚」） */
     function relativeParts(ts) {
@@ -1825,7 +1884,7 @@ if (isNaN(d.getTime())) return '';
         if (days > 0 || hours > 0) parts.push(hours + '小时');
         parts.push(mins + '分钟');
         return parts;
-}
+    }
 
     /* 相对时间（用于弹窗）：刚刚 / X分钟前 / X小时X分钟前 / X天X小时X分钟前 */
     function fmtRelative(ts) {
@@ -1840,8 +1899,7 @@ if (isNaN(d.getTime())) return '';
         const parts = relativeParts(ts);
         return parts ? parts.join('') + '前更新' : '刚刚';
     }
-
-    function setState(kind, text) {
+function setState(kind, text) {
         syncState.dataset.state = kind;
         syncState.textContent = text;
     }
@@ -1858,36 +1916,47 @@ if (isNaN(d.getTime())) return '';
     }
 
     function setBusy(on, label) {
-busyLabel = on ? (label || '同步中…') : '';
+        busyLabel = on ? (label || '同步中…') : '';
         refreshBusyUI();
         if (!on) scheduleRealtimeSave();
     }
 
-    /* 后台保存状态：只在顶栏给出轻量文字，不弹 Toast 打扰输入 */
+    /* 后台保存状态：保存中显示旋转图标，保存成功显示绿色对勾；警告和错误仍显示文字 */
     function setSaveStatus(state, text, autoHideMs) {
         clearTimeout(saveStatusTimer);
         saveStatusTimer = null;
-        saveStatus.dataset.state = state || 'idle';
+        var nextState = state || 'idle';
+        var icon = '';
+        if (!text && nextState === 'saving') icon = 'spinner';
+        else if (!text && nextState === 'saved') icon = 'check';
+saveStatus.dataset.state = nextState;
+        if (icon) saveStatus.dataset.icon = icon;
+        else saveStatus.removeAttribute('data-icon');
         saveStatus.textContent = text || '';
-        saveStatus.title = text || '';
-        saveStatus.classList.toggle('show', !!text);
-        if (text && autoHideMs) {
+        var label = text || (icon === 'spinner' ? '保存中' : icon === 'check' ? '已保存' : '');
+        saveStatus.title = label;
+        saveStatus.setAttribute('aria-label', label);
+        saveStatus.classList.toggle('show', !!(text || icon));
+        if ((text || icon) && autoHideMs) {
             saveStatusTimer = setTimeout(function () {
                 saveStatusTimer = null;
                 if (saveStatus.dataset.state === 'saved') {
                     saveStatus.classList.remove('show');
                     saveStatus.textContent = '';
                     saveStatus.dataset.state = 'idle';
+                    saveStatus.removeAttribute('data-icon');
+                    saveStatus.title = '';
+                    saveStatus.setAttribute('aria-label', '');
                 }
             }, autoHideMs);
-        }
+}
     }
 
     /* UTF-8 字节数（中文按 3 字节计） */
     function byteLength(text) {
         try {
             return new TextEncoder().encode(text).length;
-} catch (e) {
+        } catch (e) {
             try {
                 return new Blob([text]).size;
             } catch (e2) {
@@ -1920,11 +1989,11 @@ busyLabel = on ? (label || '同步中…') : '';
     }
 
     function renderCloudMeta() {
-        if (cloudHasContent === false) {
+if (cloudHasContent === false) {
             cloudMeta.textContent = '云端暂无内容';
         } else if (cloudUpdatedAt) {
             cloudMeta.textContent = '云端更新于 ' + fmtTime(cloudUpdatedAt) + ' · ' + fmtRelativeUpdate(cloudUpdatedAt);
-} else if (cloudHasContent) {
+        } else if (cloudHasContent) {
             cloudMeta.textContent = '云端有内容 · 时间未知';
         } else {
             cloudMeta.textContent = '';
@@ -1945,7 +2014,7 @@ busyLabel = on ? (label || '同步中…') : '';
             return b + '/' + a + '(↑' + pct + '%)';
         }
         return b + '/' + a + '(0%)';
-    }
+}
 
     /* ============================================================
        纯文本 Org 风格大纲
@@ -1953,7 +2022,7 @@ busyLabel = on ? (label || '同步中…') : '';
        下一个同级或更高级标题之前。目录只是 fullText 的解析视图，
        不新增任何存储字段，也不改变云端记录格式。
        ============================================================ */
-function getDocText() {
+    function getDocText() {
         return fullText;
     }
 
@@ -1980,12 +2049,12 @@ function getDocText() {
             if (m) {
                 const level = m[1].length;
                 const title = m[2].trim() || '未命名';
-                while (stack.length && stack[stack.length - 1].level >= level) {
+while (stack.length && stack[stack.length - 1].level >= level) {
                     stack.pop().end = lineStart;
                 }
                 const parent = stack.length ? stack[stack.length - 1] : null;
                 const node = {
-level: level,
+                    level: level,
                     title: title,
                     line: i,
                     start: lineStart,
@@ -2008,7 +2077,7 @@ level: level,
             for (let i = 0; i < list.length; i++) {
                 const n = list[i];
                 n.depth = depth;
-                n.path = prefix ? prefix + '.' + i : String(i);
+n.path = prefix ? prefix + '.' + i : String(i);
                 walk(n.children, depth + 1, n.path);
             }
         })(roots, 0, '');
@@ -2017,7 +2086,7 @@ level: level,
     }
 
     function outlineBreadcrumbText(node) {
-const parts = [];
+        const parts = [];
         let cur = node;
         while (cur) {
             parts.unshift(cur.title);
@@ -2038,12 +2107,12 @@ const parts = [];
 
         let label = '全文';
         if (inSection) {
-            const node = outlineState.flat.find(function (n) { return n.line === selectedHeadingLine; });
+const node = outlineState.flat.find(function (n) { return n.line === selectedHeadingLine; });
             label = node ? outlineBreadcrumbText(node) : '当前章节';
             outlineBreadcrumb.title = label;
         } else {
             label = hasNodes ? '全文 · ' + outlineState.flat.length + ' 个条目' : '全文';
-outlineBreadcrumb.title = '正在编辑完整纯文本';
+            outlineBreadcrumb.title = '正在编辑完整纯文本';
         }
         outlineBreadcrumb.textContent = label;
     }
@@ -2061,13 +2130,12 @@ outlineBreadcrumb.title = '正在编辑完整纯文本';
                 const hasChildren = node.children.length > 0;
                 const collapsed = outlineCollapsed.has(node.path);
                 const isActive = viewMode === 'section' && selectedHeadingLine === node.line;
-
-                const row = document.createElement('div');
+const row = document.createElement('div');
                 row.className = 'outline-row';
                 row.style.paddingLeft = (node.depth * 12) + 'px';
                 row.setAttribute('role', 'treeitem');
                 row.setAttribute('aria-level', String(node.depth + 1));
-if (hasChildren) row.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                if (hasChildren) row.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
 
                 const caret = document.createElement('button');
                 caret.type = 'button';
@@ -2079,14 +2147,15 @@ if (hasChildren) row.setAttribute('aria-expanded', collapsed ? 'false' : 'true')
                         e.stopPropagation();
                         if (outlineCollapsed.has(node.path)) outlineCollapsed.delete(node.path);
                         else outlineCollapsed.add(node.path);
-                        renderOutline();
+renderOutline();
                     });
                 } else {
                     caret.tabIndex = -1;
                     caret.setAttribute('aria-hidden', 'true');
                 }
                 row.appendChild(caret);
-const btn = document.createElement('button');
+
+                const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'outline-node' + (isActive ? ' active' : '');
                 btn.title = node.title;
@@ -2102,11 +2171,11 @@ const btn = document.createElement('button');
                 container.appendChild(row);
 
                 if (hasChildren && !collapsed) {
-                    const childWrap = document.createElement('div');
+const childWrap = document.createElement('div');
                     childWrap.setAttribute('role', 'group');
                     appendNodes(node.children, childWrap);
                     container.appendChild(childWrap);
-}
+                }
             });
         }
 
@@ -2131,12 +2200,12 @@ const btn = document.createElement('button');
         /* 以当前 fullText 重新解析，避免 120ms 统计防抖期间点到旧范围 */
         const fresh = parseOutlineTree(fullText);
         const target = fresh.flat.find(function (n) {
-            return n.line === node.line && n.level === node.level;
+return n.line === node.line && n.level === node.level;
         }) || fresh.flat.find(function (n) { return n.line === node.line; });
         if (!target) {
             renderOutline();
             return;
-}
+        }
         selectedHeadingLine = target.line;
         viewMode = 'section';
         sectionRange = { start: target.start, end: target.end };
@@ -2163,12 +2232,12 @@ const btn = document.createElement('button');
                 return;
             }
             const current = parseOutlineTree(fullText);
-            parent = current.flat.find(function (n) { return n.line === selectedHeadingLine; }) || null;
+parent = current.flat.find(function (n) { return n.line === selectedHeadingLine; }) || null;
             if (!parent) {
                 toast('请先在左侧目录中选择一个母项');
                 return;
             }
-}
+        }
 
         const level = parent ? Math.min(parent.level + 1, 12) : 1;
         const title = addChild ? '新建子项' : '新建母项';
@@ -2188,14 +2257,14 @@ const btn = document.createElement('button');
             if (fullText.length) {
                 if (!/\n$/.test(fullText)) sep = '\n\n';
                 else if (!/\n\n$/.test(fullText)) sep = '\n';
-            }
+}
             insertPos = fullText.length + sep.length;
             fullText += sep + '* ' + title + '\n';
         }
 
         const tree = parseOutlineTree(fullText);
         const target = tree.flat.find(function (n) { return n.start === insertPos; });
-if (!target) {
+        if (!target) {
             refreshMetaNow();
             return;
         }
@@ -2218,14 +2287,14 @@ if (!target) {
         scheduleMeta();
         scheduleRealtimeSave();
         scheduleLocalDraftSave();
-        closeOutlineDrawer();
+closeOutlineDrawer();
 
         /* 选中占位标题文字，直接输入即可改名 */
         try {
             const titleStart = target.level + 1;
             editor.focus();
             editor.setSelectionRange(titleStart, titleStart + target.title.length);
-} catch (e) { /* 忽略 */ }
+        } catch (e) { /* 忽略 */ }
     }
 
     /* 文本插入光标的位置（不是鼠标指针）；若有选区则取当前活动端 */
@@ -2246,7 +2315,7 @@ if (!target) {
             target = node;
         }
         return target;
-    }
+}
 
     function handleViewSectionClick() {
         if (viewMode === 'section' && sectionRange) return;
@@ -2254,7 +2323,7 @@ if (!target) {
         if (!tree.flat.length) {
             toast('请先在正文中用“* 标题”添加目录');
             return;
-}
+        }
         const caret = Math.max(0, Math.min(getEditorCaretIndex(), fullText.length));
         const target = findSectionAtCaret(tree, caret);
         if (!target) {
@@ -2275,11 +2344,11 @@ if (!target) {
             metaText.title = '原始文本总大小/云端完整记录大小';
         } else if (!compressionStatsFresh(v)) {
             line += ' · 正在计算…';
-            metaText.title = '正在计算完整记录大小';
+metaText.title = '正在计算完整记录大小';
         } else if (!compressionStats.supported) {
             line += ' · ' + compressionSummary(compressionStats.before, compressionStats.after, false);
             metaText.title = '未使用压缩，显示原始文本总大小/云端完整记录大小';
-} else {
+        } else {
             line += ' · ' + compressionSummary(compressionStats.before, compressionStats.after, true);
             metaText.title = '原始文本总大小/云端完整记录大小（含全部历史版本、压缩、Base64 与元数据；↓ 节省比例，↑ 增大比例）';
         }
@@ -2301,12 +2370,12 @@ if (!target) {
 
     function compressionStatsFresh(text) {
         const s = compressionStats;
-        if (!s || s.text !== text) return false;
+if (!s || s.text !== text) return false;
         if (s.cloudBytes !== knownCloudBytes ||
             s.cloudHistoryAt !== knownCloudHistoryAt ||
             s.cloudManual !== knownCloudManual ||
             s.cloudCompressed !== knownCloudCompressed) return false;
-const a = s.cloudVersions || [];
+        const a = s.cloudVersions || [];
         const b = knownCloudVersions;
         if (a.length !== b.length) return false;
         for (let i = 0; i < b.length; i++) {
@@ -2324,7 +2393,7 @@ const a = s.cloudVersions || [];
             updatedAt: source.cloudVersions[0].updatedAt || 0,
             history: source.cloudVersions.slice(1).map(function (v) {
                 return { text: v.text, updatedAt: v.updatedAt || 0 };
-            }),
+}),
             historyAt: source.cloudHistoryAt || source.cloudVersions[0].updatedAt || 0,
             manual: source.cloudManual
         };
@@ -2333,7 +2402,7 @@ const a = s.cloudVersions || [];
     /* 统计口径：
        before = 当前内容 + 历史版本（去重后完整版本包）的 UTF-8 原始文本总字节数
        after  = 云端完整记录 JSON 的实际 UTF-8 字节数
-（含合并压缩后的 Base64、updatedAt / historyAt / manual 与版本时间戳）
+                （含合并压缩后的 Base64、updatedAt / historyAt / manual 与版本时间戳）
        若当前内容与云端最新版本一致，直接采用最近一次真实云端记录的大小，
        连旧版 v2 分版本压缩记录的元数据与 Base64 开销也会如实计入。 */
     async function measureCompression(text, source) {
@@ -2349,13 +2418,13 @@ const a = s.cloudVersions || [];
                 before: before,
                 after: source.cloudBytes,
                 supported: source.cloudCompressed,
-                cloudVersions: cloudVersions,
+cloudVersions: cloudVersions,
                 cloudHistoryAt: source.cloudHistoryAt,
                 cloudManual: source.cloudManual,
                 cloudBytes: source.cloudBytes,
                 cloudCompressed: source.cloudCompressed
             };
-}
+        }
 
         const data = await buildRecordData(text, previousFromCompressionSource(source));
         const before = data.versions.reduce(function (sum, item) {
@@ -2376,13 +2445,13 @@ const a = s.cloudVersions || [];
     }
 
     async function refreshCompression(text) {
-        const seq = ++compressionSeq;
+const seq = ++compressionSeq;
         const source = snapshotCompressionSource();
         const hasData = text !== '' || source.cloudVersions.length > 0 || source.cloudBytes > 0;
         if (!hasData) {
             compressionStats = {
                 text: '',
-before: 0,
+                before: 0,
                 after: 0,
                 supported: !!COMPRESSION_FORMAT,
                 cloudVersions: source.cloudVersions,
@@ -2402,13 +2471,13 @@ before: 0,
             const stats = await measureCompression(text, source);
             if (seq !== compressionSeq) return;
             compressionStats = stats;
-        } catch (e) {
+} catch (e) {
             if (seq !== compressionSeq) return;
             let rawTotal = byteLength(text);
             source.cloudVersions.forEach(function (v) {
                 if (v.text !== text) rawTotal += byteLength(v.text);
             });
-compressionStats = {
+            compressionStats = {
                 text: text,
                 before: rawTotal,
                 after: rawTotal,
@@ -2431,7 +2500,7 @@ compressionStats = {
             metaTimer = null;
             refreshCompression(getDocText());
         }, 120);
-    }
+}
 
     function refreshMetaNow() {
         if (metaTimer) { clearTimeout(metaTimer); metaTimer = null; }
@@ -2441,7 +2510,7 @@ compressionStats = {
     function previewText(t) {
         const MAX = 420;
         if (t.length <= MAX) return t || '（空）';
-return t.slice(0, MAX) + '\n…（共 ' + t.length + ' 字符）';
+        return t.slice(0, MAX) + '\n…（共 ' + t.length + ' 字符）';
     }
 
     /* ============================================================
@@ -2463,7 +2532,7 @@ return t.slice(0, MAX) + '\n…（共 ' + t.length + ' 字符）';
         const v = clampHeight(h);
         editor.style.height = v + 'px';
         if (persist) {
-            try { localStorage.setItem(HEIGHT_KEY, String(v)); } catch (e) { /* 忽略 */ }
+try { localStorage.setItem(HEIGHT_KEY, String(v)); } catch (e) { /* 忽略 */ }
         }
     }
 
@@ -2472,7 +2541,7 @@ return t.slice(0, MAX) + '\n…（共 ' + t.length + ' 字符）';
         try {
             const raw = localStorage.getItem(HEIGHT_KEY);
             if (raw) {
-const n = parseInt(raw, 10);
+                const n = parseInt(raw, 10);
                 if (isFinite(n)) saved = n;
             }
         } catch (e) { /* 忽略 */ }
@@ -2494,7 +2563,7 @@ const n = parseInt(raw, 10);
     });
 
     resizeHandle.addEventListener('pointermove', function (e) {
-        if (!dragging) return;
+if (!dragging) return;
         applyHeight(dragStartH + (e.clientY - dragStartY), false);
     });
 
@@ -2502,7 +2571,7 @@ const n = parseInt(raw, 10);
         if (!dragging) return;
         dragging = false;
         document.body.classList.remove('is-resizing');
-try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
+        try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略 */ }
         applyHeight(editor.offsetHeight, true);
     }
     resizeHandle.addEventListener('pointerup', endDrag);
@@ -2524,14 +2593,14 @@ try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略
 
     /* 窗口尺寸变化时仅做钳制，不覆盖用户的记忆值 */
     window.addEventListener('resize', function () {
-        if (dragging) return;
+if (dragging) return;
         applyHeight(editor.offsetHeight, false);
     });
 
     /* ============================================================
        压缩层
        ------------------------------------------------------------
-浏览器原生 CompressionStream 目前只支持编码 gzip / deflate /
+       浏览器原生 CompressionStream 目前只支持编码 gzip / deflate /
        deflate-raw，不支持 brotli。这里优先尝试 brotli（为将来预留，
        若浏览器某天支持会自动升级），否则退到 deflate-raw —— 同样
        零依赖、CSP 兼容。
@@ -2551,12 +2620,12 @@ try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略
          { text: '<明文>', updatedAt }
        ============================================================ */
     const HAS_STREAM_CODEC =
-        (typeof CompressionStream !== 'undefined') &&
+(typeof CompressionStream !== 'undefined') &&
         (typeof DecompressionStream !== 'undefined') &&
         (typeof TextEncoder !== 'undefined') &&
         (typeof TextDecoder !== 'undefined') &&
         (typeof Blob !== 'undefined') &&
-(typeof Response !== 'undefined');
+        (typeof Response !== 'undefined');
 
     function pickCompressionFormat() {
         if (!HAS_STREAM_CODEC) return null;
@@ -2573,13 +2642,13 @@ try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略
                            : null;
 
     async function compressBytes(format, bytes) {
-        const stream = new Blob([bytes]).stream()
+const stream = new Blob([bytes]).stream()
             .pipeThrough(new CompressionStream(format));
         return new Uint8Array(await new Response(stream).arrayBuffer());
     }
 
     async function decompressBytes(format, bytes) {
-const stream = new Blob([bytes]).stream()
+        const stream = new Blob([bytes]).stream()
             .pipeThrough(new DecompressionStream(format));
         return new Uint8Array(await new Response(stream).arrayBuffer());
     }
@@ -2602,7 +2671,7 @@ const stream = new Blob([bytes]).stream()
 
     function formatFromCode(code) {
         if (code === 'br') return 'brotli';
-        if (code === 'df') return 'deflate-raw';
+if (code === 'df') return 'deflate-raw';
         if (code === 'dl') return 'deflate';
         return null;
     }
@@ -2610,7 +2679,7 @@ const stream = new Blob([bytes]).stream()
     function decodeError(msg) {
         const e = new Error(msg || '云端内容解压失败');
         e.code = 'decode';
-return e;
+        return e;
     }
 
     /* 把当前版 + 历史版本打成一个包，只压缩一次 */
@@ -2634,12 +2703,12 @@ return e;
         let rawItems;
         if (typeof record.d === 'string' && record.c) {
             const format = formatFromCode(record.c);
-            if (!format) throw decodeError('未知压缩格式');
+if (!format) throw decodeError('未知压缩格式');
             let raw;
             try {
                 raw = await decompressBytes(format, base64ToBytes(record.d));
             } catch (e) {
-throw decodeError('云端内容解压失败');
+                throw decodeError('云端内容解压失败');
             }
             try {
                 rawItems = JSON.parse(new TextDecoder().decode(raw));
@@ -2661,14 +2730,14 @@ throw decodeError('云端内容解压失败');
             if (seen.has(item.t)) continue;
             seen.add(item.t);
             out.push({ text: item.t, updatedAt: Number(item.u) || 0 });
-        }
+}
         return out;
     }
 
     /* 将单版本记录片段解码为 { text, updatedAt }（仅用于兼容旧 v2 与明文） */
     async function decodeVersion(record) {
         if (!record || typeof record !== 'object') return null;
-const updatedAt = Number(record.updatedAt) || 0;
+        const updatedAt = Number(record.updatedAt) || 0;
 
         if (typeof record.d === 'string' && record.c) {
             const format = formatFromCode(record.c);
@@ -2691,11 +2760,11 @@ const updatedAt = Number(record.updatedAt) || 0;
     /* 选出本次要保存的完整版本包：当前版本在 [0]，后面是最多 4 个旧版本。
        opts.autoHistory = true 时：自动保存（实时 / 10 秒）在最近一次历史
        记录不足 10 分钟内不新增历史版本；手动保存不受限制。 */
-    function selectRecordVersions(text, previous, opts) {
+function selectRecordVersions(text, previous, opts) {
         const updatedAt = (opts && Number(opts.updatedAt)) || Date.now();
         const autoHistory = !!(opts && opts.autoHistory);
         const hasPrevious = !!(previous &&
-typeof previous.text === 'string' && previous.text.trim() !== '');
+            typeof previous.text === 'string' && previous.text.trim() !== '');
         const lastHistoryAt = previous
             ? (Number(previous.historyAt) || Number(previous.updatedAt) || 0)
             : 0;
@@ -2712,13 +2781,13 @@ typeof previous.text === 'string' && previous.text.trim() !== '');
         const candidates = [];
         if (previous) {
             if (allowHistory && hasPrevious) {
-                candidates.push({
+candidates.push({
                     text: previous.text,
                     updatedAt: Number(previous.updatedAt) || updatedAt
                 });
             }
             (Array.isArray(previous.history) ? previous.history : []).forEach(function (h) {
-if (!h || typeof h.text !== 'string' || h.text.trim() === '') return;
+                if (!h || typeof h.text !== 'string' || h.text.trim() === '') return;
                 /* 节流时 previous.history[0] 是即将被覆盖的当前版本，不写入历史 */
                 if (!allowHistory && h.text === previous.text) return;
                 candidates.push({ text: h.text, updatedAt: Number(h.updatedAt) || 0 });
@@ -2736,7 +2805,7 @@ if (!h || typeof h.text !== 'string' || h.text.trim() === '') return;
 
         const versions = [{ text: text, updatedAt: updatedAt }];
         kept.forEach(function (item) {
-            versions.push({ text: item.text, updatedAt: item.updatedAt || updatedAt });
+versions.push({ text: item.text, updatedAt: item.updatedAt || updatedAt });
         });
         return {
             updatedAt: updatedAt,
@@ -2745,7 +2814,8 @@ if (!h || typeof h.text !== 'string' || h.text.trim() === '') return;
             versions: versions
         };
     }
-async function buildRecordData(text, previous, opts) {
+
+    async function buildRecordData(text, previous, opts) {
         const selected = selectRecordVersions(text, previous, opts);
         const encoded = await encodeBundle(selected.versions);
         const record = {
@@ -2765,7 +2835,7 @@ async function buildRecordData(text, previous, opts) {
 
     async function buildRecordObject(text, previous, opts) {
         return (await buildRecordData(text, previous, opts)).record;
-    }
+}
 
     /* 解析云端记录 —— 兼容 v3 合并压缩、旧 v2 分版本压缩与明文 */
     async function parseRecord(record) {
@@ -2773,7 +2843,8 @@ async function buildRecordData(text, previous, opts) {
 
         let versions = [];
         let updatedAt = Number(record.updatedAt) || 0;
-if (record.v === 3 &&
+
+        if (record.v === 3 &&
             ((typeof record.d === 'string' && record.c) || Array.isArray(record.items))) {
             const decoded = await decodeBundle(record);
             if (!decoded || !decoded.length) return null;
@@ -2788,11 +2859,11 @@ if (record.v === 3 &&
 
             if (Array.isArray(record.history)) {
                 for (let i = 0; i < record.history.length && versions.length < HISTORY_LIMIT; i++) {
-                    try {
+try {
                         const h = await decodeVersion(record.history[i]);
                         if (!h) continue;
                         if (versions.some(function (v) { return v.text === h.text; })) continue;
-versions.push({ text: h.text, updatedAt: h.updatedAt || 0 });
+                        versions.push({ text: h.text, updatedAt: h.updatedAt || 0 });
                     } catch (ignore) { /* 单个历史版本损坏时跳过，不影响当前内容 */ }
                 }
             }
@@ -2815,11 +2886,11 @@ versions.push({ text: h.text, updatedAt: h.updatedAt || 0 });
             .slice(0, HISTORY_LIMIT)
             .map(function (v) {
                 return { text: v.text, updatedAt: Number(v.updatedAt) || 0 };
-            });
+});
         knownCloudVersions = versions;
         knownCloudHistoryAt = Number(parsed.historyAt) || Number(parsed.updatedAt) || 0;
         knownCloudManual = parsed.manual === true;
-knownCloudBytes = Number(rawBytes) || 0;
+        knownCloudBytes = Number(rawBytes) || 0;
         knownCloudCompressed = !!compressed;
         compressionSeq++;
         scheduleMeta();
@@ -2842,10 +2913,10 @@ knownCloudBytes = Number(rawBytes) || 0;
 
             if (externalSignal) {
                 if (externalSignal.aborted) {
-                    try { ctl.abort(); } catch (e) { /* 忽略 */ }
+try { ctl.abort(); } catch (e) { /* 忽略 */ }
                 } else if (typeof externalSignal.addEventListener === 'function') {
                     externalSignal.addEventListener('abort', function () {
-try { ctl.abort(); } catch (e) { /* 忽略 */ }
+                        try { ctl.abort(); } catch (e) { /* 忽略 */ }
                     });
                 }
             }
@@ -2878,13 +2949,12 @@ try { ctl.abort(); } catch (e) { /* 忽略 */ }
 
     function describeError(err) {
         if (!err) return '未知错误';
-
-        if (err.code === 'too_large') {
+if (err.code === 'too_large') {
             return '内容约 ' + formatSize(err.bytes) + '，超过云端单次上限 ' +
                 formatSize(CLOUD_LIMIT) + '，请删减后再同步';
         }
         if (err.code === 'decode') {
-return '云端内容无法解析，可能已损坏';
+            return '云端内容无法解析，可能已损坏';
         }
         if (err.code === 'timeout') {
             return '请求超时（' + Math.round(REQUEST_TIMEOUT / 1000) + ' 秒），请检查网络后重试';
@@ -2903,11 +2973,12 @@ return '云端内容无法解析，可能已损坏';
         const s = err.status;
         if (s === 401 || s === 403) return '访问密钥无效或已失效（HTTP ' + s + '）';
         if (s === 404) return '云端记录不存在或已被删除（HTTP 404）';
-        if (s === 413) return '内容超过云端容量上限（HTTP 413）';
+if (s === 413) return '内容超过云端容量上限（HTTP 413）';
         if (s === 429) return '请求过于频繁，请稍后重试（HTTP 429）';
         if (s >= 500) return '云端服务异常（HTTP ' + s + '），请稍后重试';
         if (s) return '同步失败（HTTP ' + s + '）';
-return '网络不可用，请检查连接后重试';
+
+        return '网络不可用，请检查连接后重试';
     }
 
     /* ============================================================
@@ -2931,13 +3002,13 @@ return '网络不可用，请检查连接后重试';
             if (info && typeof info === 'object') {
                 e.sbCode = typeof info.code === 'string' ? info.code : '';
                 e.sbMessage = typeof info.message === 'string' ? info.message : '';
-            }
+}
         } catch (ignore) { /* 非 JSON 错误体 */ }
         return e;
     }
 
     /* Supabase PostgREST：单行记录（id = main），payload 为压缩后的 JSON 对象 */
-async function pullSupabase(signal) {
+    async function pullSupabase(signal) {
         const url = SUPABASE_API + '?id=eq.' + encodeURIComponent(SUPABASE_ROW_ID) +
             '&select=payload,updated_at&limit=1';
         const r = await timedFetch(url, {
@@ -2960,12 +3031,12 @@ async function pullSupabase(signal) {
                 err.code = 'decode';
                 throw err;
             }
-        }
+}
         if (!record || typeof record !== 'object') return null;
 
         if (!record.updatedAt && row.updated_at) {
             const ts = Date.parse(row.updated_at);
-if (!isNaN(ts)) record = Object.assign({}, record, { updatedAt: ts });
+            if (!isNaN(ts)) record = Object.assign({}, record, { updatedAt: ts });
         }
 
         const recordBytes = byteLength(JSON.stringify(record));
@@ -2990,13 +3061,13 @@ if (!isNaN(ts)) record = Object.assign({}, record, { updatedAt: ts });
         }
 
         const body = JSON.stringify({
-            id: SUPABASE_ROW_ID,
+id: SUPABASE_ROW_ID,
             payload: record,
             updated_at: new Date(record.updatedAt).toISOString()
         });
 
         const r = await timedFetch(SUPABASE_API + '?on_conflict=id', {
-method: 'POST',
+            method: 'POST',
             headers: supabaseHeaders({
                 'Content-Type': 'application/json',
                 'Prefer': 'resolution=merge-duplicates,return=representation'
@@ -3019,12 +3090,12 @@ method: 'POST',
     /* 压缩后的大小检查（异步：需要先压缩） */
     async function capacityError(text, previous) {
         const body = JSON.stringify(await buildRecordObject(text, previous));
-        const bytes = byteLength(body);
+const bytes = byteLength(body);
         if (bytes <= CLOUD_LIMIT) return null;
         const e = new Error('内容过大');
         e.code = 'too_large';
         e.bytes = bytes;
-return e;
+        return e;
     }
 
     /* 推送成功后的统一收尾 */
@@ -3050,12 +3121,12 @@ return e;
         dirty = false;
         cloudHasContent = text.trim() !== '';
         cloudUpdatedAt = cloudHasContent ? (Number(ts) || 0) : 0;
-        undoSnapshot = null;
+undoSnapshot = null;
         editor.scrollTop = 0;
         clearLocalDraft();
         setSaveStatus('idle', '');
         refreshMetaNow();
-setState('ok', '已同步');
+        setState('ok', '已同步');
 
         if (prev && prev !== text) {
             undoSnapshot = { text: prev };
@@ -3082,11 +3153,11 @@ setState('ok', '已同步');
     /* ============================================================
        中断就绪请求并作废其缓存（正式同步前调用）
        ============================================================ */
-    function cancelReady() {
+function cancelReady() {
         readyCloud = null;
         readyReqId++;
         if (readyAbort) {
-try { readyAbort.abort(); } catch (e) { /* 忽略 */ }
+            try { readyAbort.abort(); } catch (e) { /* 忽略 */ }
             readyAbort = null;
         }
     }
@@ -3117,11 +3188,11 @@ try { readyAbort.abort(); } catch (e) { /* 忽略 */ }
 
         /* 快路径：就绪态缓存可用 → 先用缓存数据与文本框比对，
            省去一次网络请求；仅「云端为空且本地有内容」必须上传时，
-           才落入完整逻辑发起请求 */
+才落入完整逻辑发起请求 */
         if (readyCloud !== null) {
             const rc = readyCloud;
             const local = getDocText();
-const localEmpty = local.trim() === '';
+            const localEmpty = local.trim() === '';
             const cloudEmpty = rc.text.trim() === '';
 
             if (local === rc.text) {
@@ -3145,10 +3216,10 @@ const localEmpty = local.trim() === '';
                 readyCloud = null;
                 pendingCloud = {
                     text: rc.text,
-                    time: rc.time,
+time: rc.time,
                     history: rc.history || null,
                     historyAt: rc.historyAt || rc.time,
-manual: !!rc.manual
+                    manual: !!rc.manual
                 };
                 openConflict(rc.text, local, rc.time, 'sync');
                 setState('off', '待选择');
@@ -3176,13 +3247,12 @@ manual: !!rc.manual
 
         /* 完整同步逻辑：中断就绪请求，丢弃可能已过期的就绪数据 */
         cancelReady();
-
-        busy = true;
+busy = true;
         setBusy(true, opts.auto ? '自动同步中…' : '同步中…');
         setState('busy', opts.auto ? '自动同步中…' : '同步中…');
 
         try {
-const local     = getDocText();
+            const local     = getDocText();
             const remote    = await pullSupabase();
             const cloudText = (remote && typeof remote.text === 'string') ? remote.text : '';
             const cloudTime = (remote && Number(remote.updatedAt)) || 0;
@@ -3199,11 +3269,11 @@ const local     = getDocText();
             /* ① 两边完全一致 —— 无事可做，只刷新基线 */
             if (local === cloudText) {
                 baseline = local;
-                dirty = false;
+dirty = false;
                 readyCloud = null;
                 renderCloudMeta();
                 setState('ok', '已同步');
-clearLocalDraft();
+                clearLocalDraft();
                 setSaveStatus('idle', '');
                 resetSyncFailures();
                 toast(cloudEmpty ? '云端与本地均无内容' : '内容已一致，无需同步');
@@ -3228,10 +3298,11 @@ clearLocalDraft();
             }
 
             /* ③ 本地刚打开（空白）或自上次同步后未改动 —— 以云端为准 */
-            const localUntouched =
+const localUntouched =
                 (localEmpty && !dirty) ||
                 (baseline !== null && local === baseline);
-if (localUntouched) {
+
+            if (localUntouched) {
                 applyRemote(cloudText, cloudTime);
                 resetSyncFailures();
                 return true;
@@ -3256,12 +3327,12 @@ if (localUntouched) {
             };
             openConflict(cloudText, local, cloudTime, 'sync');
             setState('off', '待选择');
-            resetSyncFailures();
+resetSyncFailures();
             return true;
 
         } catch (err) {
             setState('err', '同步失败');
-lastSyncError = describeError(err);
+            lastSyncError = describeError(err);
             const nonRetryable = !!(err && (err.code === 'too_large' || err.code === 'decode'));
 
             if (opts.auto) {
@@ -3288,13 +3359,13 @@ lastSyncError = describeError(err);
             }
             return false;
         } finally {
-            busy = false;
+busy = false;
             setBusy(false);
         }
     }
 
     /* ============================================================
-手动上传 / 下载：强制先核对云端，不一致时交由用户确认
+       手动上传 / 下载：强制先核对云端，不一致时交由用户确认
        ============================================================ */
     async function doTransfer(intent) {
         if (busy) return;
@@ -3319,10 +3390,10 @@ lastSyncError = describeError(err);
             const cloudTime = (remote && Number(remote.updatedAt)) || 0;
             const cloudHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
             const cloudHistoryAt = (remote && Number(remote.historyAt)) || cloudTime;
-            const cloudManual = !!(remote && remote.manual);
+const cloudManual = !!(remote && remote.manual);
 
             const localEmpty = local.trim() === '';
-const cloudEmpty = cloudText.trim() === '';
+            const cloudEmpty = cloudText.trim() === '';
 
             cloudHasContent = !cloudEmpty;
             cloudUpdatedAt = cloudEmpty ? 0 : cloudTime;
@@ -3348,10 +3419,10 @@ const cloudEmpty = cloudText.trim() === '';
             if (isUpload && cloudEmpty) {
                 const pushed = await pushSupabase(local, remote);
                 markSynced(local, pushed && pushed.updatedAt);
-                resetSyncFailures();
+resetSyncFailures();
                 toast('已上传到云端');
                 return;
-}
+            }
 
             /* ③ 下载：云端为空，无可下载内容，不做任何改动 */
             if (!isUpload && cloudEmpty) {
@@ -3380,11 +3451,11 @@ const cloudEmpty = cloudText.trim() === '';
                 manual: cloudManual
             };
             openConflict(cloudText, local, cloudTime, intent);
-            setState('off', '待选择');
+setState('off', '待选择');
 
         } catch (err) {
             setState('err', '同步失败');
-toast(describeError(err));
+            toast(describeError(err));
         } finally {
             busy = false;
             setBusy(false);
@@ -3411,9 +3482,9 @@ toast(describeError(err));
     }
 
     function closeOverlay(overlay, keepFocus) {
-        overlay.classList.remove('open');
+overlay.classList.remove('open');
         const stillOpen = anyModalOpen();
-if (!stillOpen && appEl) appEl.removeAttribute('aria-hidden');
+        if (!stillOpen && appEl) appEl.removeAttribute('aria-hidden');
         if (keepFocus || stillOpen) return;
 
         const t = modalReturnFocus;
@@ -3438,9 +3509,9 @@ if (!stillOpen && appEl) appEl.removeAttribute('aria-hidden');
     }
 
     function waitForBackgroundSave() {
-        if (!backgroundSavePromise) return Promise.resolve();
+if (!backgroundSavePromise) return Promise.resolve();
         return backgroundSavePromise.catch(function () { /* 已由内部处理 */ });
-}
+    }
 
     function scheduleRealtimeSave(delay) {
         if (realtimeTimer) {
@@ -3462,18 +3533,22 @@ if (!stillOpen && appEl) appEl.removeAttribute('aria-hidden');
     function runBackgroundSave(source) {
         if (backgroundSavePromise) return backgroundSavePromise;
         if (busy || autoRetry.active || anyModalOpen() || dragging) return Promise.resolve(false);
-        if (!hasPendingLocalChanges()) return Promise.resolve(false);
+if (!hasPendingLocalChanges()) return Promise.resolve(false);
 
         /* 后台保存接管网络请求：作废仍在进行的启动/就绪拉取，避免旧响应回写状态 */
         cancelReady();
-const task = (async function () {
-            setSaveStatus('saving', source === 'realtime' ? '保存中…' : '自动保存中…');
+
+        const task = (async function () {
+            setSaveStatus('saving', '', 0);
             try {
                 const remote = await pullSupabase();
                 const remoteText = (remote && typeof remote.text === 'string') ? remote.text : '';
                 const remoteTime = (remote && Number(remote.updatedAt)) || 0;
                 const latest = getDocText();
-                if (latest.trim() === '') return false;
+                if (latest.trim() === '') {
+                    setSaveStatus('idle', '');
+                    return false;
+                }
 
                 /* 云端内容已与当前文本框一致 */
                 if (latest === remoteText) {
@@ -3482,12 +3557,12 @@ const task = (async function () {
                     cloudHasContent = remoteText.trim() !== '';
                     cloudUpdatedAt = cloudHasContent ? remoteTime : 0;
                     readyCloud = null;
-                    renderCloudMeta();
+renderCloudMeta();
                     setState('ok', '已同步');
                     updateLocalDraftNow();
                     resetSyncFailures();
-                    setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 3200);
-return true;
+                    setSaveStatus('saved', '', 3200);
+                    return true;
                 }
 
                 const remoteEmpty = remoteText.trim() === '';
@@ -3506,14 +3581,14 @@ return true;
 
                 baseline = latest;
                 dirty = getDocText() !== latest;
-                cloudHasContent = true;
+cloudHasContent = true;
                 cloudUpdatedAt = (pushed && Number(pushed.updatedAt)) || Date.now();
                 readyCloud = null;
                 renderCloudMeta();
                 setState(dirty ? 'off' : 'ok', dirty ? '待同步' : '已同步');
-updateLocalDraftNow();
+                updateLocalDraftNow();
                 resetSyncFailures();
-                setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 3200);
+                setSaveStatus('saved', '', 3200);
                 return true;
             } catch (err) {
                 setSaveStatus('err', err && err.code === 'too_large' ? '内容过大，未自动保存' : '保存失败，稍后重试');
@@ -3533,12 +3608,12 @@ updateLocalDraftNow();
     }
 
     /* ============================================================
-       Ctrl / Cmd + S：手动保存当前文本框到云端
+Ctrl / Cmd + S：手动保存当前文本框到云端
        ============================================================ */
     async function manualSave() {
         if (busy) return;
         if (autoRetry.active) {
-toast('正在自动重试同步，请稍候');
+            toast('正在自动重试同步，请稍候');
             return;
         }
         if (anyModalOpen()) return;
@@ -3566,10 +3641,11 @@ toast('正在自动重试同步，请稍候');
             const remote = await pullSupabase();
             const remoteText = (remote && typeof remote.text === 'string') ? remote.text : '';
             const remoteTime = (remote && Number(remote.updatedAt)) || 0;
-            const remoteHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
+const remoteHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
             const remoteHistoryAt = (remote && Number(remote.historyAt)) || remoteTime;
             const remoteManual = !!(remote && remote.manual);
-cloudHasContent = remoteText.trim() !== '';
+
+            cloudHasContent = remoteText.trim() !== '';
             cloudUpdatedAt = cloudHasContent ? remoteTime : 0;
             renderCloudMeta();
 
@@ -3588,16 +3664,15 @@ cloudHasContent = remoteText.trim() !== '';
                 setState('ok', '已同步');
                 clearLocalDraft();
                 resetSyncFailures();
-                setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 5000);
+                setSaveStatus('saved', '', 5000);
                 toast('内容已是最新，无需重复保存');
                 return;
             }
-
-            const remoteEmpty = remoteText.trim() === '';
+const remoteEmpty = remoteText.trim() === '';
             const safeToPush = remoteEmpty || (baseline !== null && remoteText === baseline);
             if (!safeToPush) {
                 pendingCloud = {
-text: remoteText,
+                    text: remoteText,
                     time: remoteTime,
                     history: remoteHistory,
                     historyAt: remoteHistoryAt,
@@ -3617,13 +3692,13 @@ text: remoteText,
             renderCloudMeta();
             setState(dirty ? 'off' : 'ok', dirty ? '待同步' : '已同步');
             updateLocalDraftNow();
-            resetSyncFailures();
-            setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 5000);
+resetSyncFailures();
+            setSaveStatus('saved', '', 5000);
             toast('已保存到云端');
         } catch (err) {
             setState('err', '保存失败');
             toast(describeError(err));
-} finally {
+        } finally {
             busy = false;
             setBusy(false);
         }
@@ -3645,14 +3720,14 @@ text: remoteText,
         body.appendChild(p2);
         openOverlay(retryOverlay);
         setTimeout(function () {
-            if (retryOverlay.classList.contains('open')) {
+if (retryOverlay.classList.contains('open')) {
                 try { $('retryAcceptBtn').focus(); } catch (e) { /* 忽略 */ }
             }
         }, 0);
     }
 
     function closeRetryPrompt() {
-closeOverlay(retryOverlay);
+        closeOverlay(retryOverlay);
     }
 
     async function runAutoRetryAttempt() {
@@ -3676,14 +3751,14 @@ closeOverlay(retryOverlay);
         autoRetryText.textContent = '最近一次失败：' + (lastSyncError || '同步失败') +
             '，将在 ' + Math.round(AUTO_RETRY_DELAY / 1000) + ' 秒后自动重试…';
         autoRetry.timer = setTimeout(runAutoRetryAttempt, AUTO_RETRY_DELAY);
-    }
+}
 
     function startAutoRetry() {
         if (autoRetry.active || busy) return;
         autoRetry.active = true;
         autoRetry.attempt = 0;
         if (autoRetry.timer) {
-clearTimeout(autoRetry.timer);
+            clearTimeout(autoRetry.timer);
             autoRetry.timer = null;
         }
         resetSyncFailures();
@@ -3710,13 +3785,13 @@ clearTimeout(autoRetry.timer);
             setState('err', '同步失败');
             toast('已停止自动重试');
         }
-        scheduleRealtimeSave();
+scheduleRealtimeSave();
     }
 
     /* ============================================================
        下拉菜单
        ============================================================ */
-function openMenu() {
+    function openMenu() {
         if (syncMenu.classList.contains('open')) return;
         syncMenu.classList.add('open');
         syncCaret.setAttribute('aria-expanded', 'true');
@@ -3737,14 +3812,14 @@ function openMenu() {
     }
 
     syncCaret.addEventListener('click', function (e) {
-        e.stopPropagation();
+e.stopPropagation();
         if (syncMenu.classList.contains('open')) closeMenu();
         else openMenu();
     });
 
     syncCaret.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-e.preventDefault();
+            e.preventDefault();
             openMenu();
         }
     });
@@ -3768,13 +3843,12 @@ e.preventDefault();
 
         const items = [uploadBtn, downloadBtn].filter(function (b) { return !b.disabled; });
         if (!items.length) return;
-
-        e.preventDefault();
+e.preventDefault();
         const i = items.indexOf(document.activeElement);
         let next;
         if (e.key === 'ArrowDown') next = items[(i + 1 + items.length) % items.length];
         else next = items[(i - 1 + items.length) % items.length];
-try { next.focus(); } catch (err) { /* 忽略 */ }
+        try { next.focus(); } catch (err) { /* 忽略 */ }
     });
 
     uploadBtn.addEventListener('click', function () { doTransfer('upload'); });
@@ -3794,14 +3868,14 @@ try { next.focus(); } catch (err) { /* 忽略 */ }
     function updateLocalDraftNow() {
         if (draftSaveTimer) {
             clearTimeout(draftSaveTimer);
-            draftSaveTimer = null;
+draftSaveTimer = null;
         }
         try {
             if (hasUnsavedContent()) {
                 localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
                     text: getDocText(),
                     savedAt: Date.now()
-}));
+                }));
             } else {
                 localStorage.removeItem(LOCAL_DRAFT_KEY);
             }
@@ -3828,11 +3902,11 @@ try { next.focus(); } catch (err) { /* 忽略 */ }
         if (!raw) return false;
 
         let draft = null;
-        try { draft = JSON.parse(raw); } catch (e) { clearLocalDraft(); return false; }
+try { draft = JSON.parse(raw); } catch (e) { clearLocalDraft(); return false; }
         if (!draft || typeof draft.text !== 'string' || !draft.text.trim()) return false;
         /* 兼容旧版 Supabase 草稿；其他来源的旧草稿直接丢弃，避免误灌入当前存储 */
         if (draft.backend && draft.backend !== 'supabase') {
-clearLocalDraft();
+            clearLocalDraft();
             return false;
         }
 
@@ -3858,7 +3932,7 @@ clearLocalDraft();
     /* ============================================================
        冲突弹窗
        ============================================================ */
-    function showConflictError(msg) {
+function showConflictError(msg) {
         conflictError.textContent = msg;
         conflictError.hidden = false;
     }
@@ -3870,7 +3944,7 @@ clearLocalDraft();
 
     function setConflictBusy(on) {
         $('conflictCancel').disabled = on;
-$('useCloudBtn').disabled = on;
+        $('useCloudBtn').disabled = on;
         $('useLocalBtn').disabled = on;
         $('useLocalBtn').textContent = on ? '上传中…' : '用本地覆盖云端';
     }
@@ -3885,7 +3959,7 @@ $('useCloudBtn').disabled = on;
         if (n * m > 1200000) {
             return a.map(function (text) { return { type: 'del', text: text }; })
                 .concat(b.map(function (text) { return { type: 'ins', text: text }; }));
-        }
+}
 
         const dp = new Array(n + 1);
         for (let i = 0; i <= n; i++) dp[i] = new Uint32Array(m + 1);
@@ -3894,7 +3968,7 @@ $('useCloudBtn').disabled = on;
             for (let j = m - 1; j >= 0; j--) {
                 row[j] = a[i] === b[j]
                     ? next[j + 1] + 1
-: Math.max(next[j], row[j + 1]);
+                    : Math.max(next[j], row[j + 1]);
             }
         }
 
@@ -3915,7 +3989,7 @@ $('useCloudBtn').disabled = on;
         while (i < n) ops.push({ type: 'del', text: a[i++] });
         while (j < m) ops.push({ type: 'ins', text: b[j++] });
         return ops;
-    }
+}
 
     function buildLineDiff(leftText, rightText) {
         const a = leftText === '' ? [] : leftText.split('\n');
@@ -3924,7 +3998,7 @@ $('useCloudBtn').disabled = on;
         let start = 0;
         while (start < a.length && start < b.length && a[start] === b[start]) start++;
         let endA = a.length, endB = b.length;
-while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
+        while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
             endA--; endB--;
         }
 
@@ -3944,14 +4018,14 @@ while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
 
         function flushChange() {
             if (!pendingDel.length && !pendingIns.length) return;
-            changes++;
+changes++;
             const n = Math.max(pendingDel.length, pendingIns.length);
             for (let i = 0; i < n; i++) {
                 const l = pendingDel[i], r = pendingIns[i];
                 rows.push({
                     equal: false,
                     left: l !== undefined ? { no: leftNo++, text: l } : null,
-right: r !== undefined ? { no: rightNo++, text: r } : null
+                    right: r !== undefined ? { no: rightNo++, text: r } : null
                 });
             }
             pendingDel = [];
@@ -3972,7 +4046,7 @@ right: r !== undefined ? { no: rightNo++, text: r } : null
             } else {
                 pendingIns.push(op.text);
                 added++;
-            }
+}
         });
         flushChange();
 
@@ -3983,7 +4057,7 @@ right: r !== undefined ? { no: rightNo++, text: r } : null
                 left: { no: leftNo++, text: a[endA + k] },
                 right: { no: rightNo++, text: b[endB + k] }
             });
-}
+        }
         return { rows: rows, stats: { changes: changes, added: added, removed: removed } };
     }
 
@@ -4001,14 +4075,14 @@ right: r !== undefined ? { no: rightNo++, text: r } : null
         no.className = 'diff-no';
         no.textContent = cell ? String(cell.no) : '';
         const sign = document.createElement('span');
-        sign.className = 'diff-sign';
+sign.className = 'diff-sign';
         sign.textContent = row.equal ? ' ' : (cell ? (side === 'left' ? '−' : '+') : '');
         const text = document.createElement('span');
         text.className = 'diff-text';
         text.textContent = cell ? cell.text : '';
         el.appendChild(no);
         el.appendChild(sign);
-el.appendChild(text);
+        el.appendChild(text);
         return el;
     }
 
@@ -4031,7 +4105,7 @@ el.appendChild(text);
         function flushHidden() {
             if (hiddenEqual <= 0) return;
             const text = '… 相同内容 ' + hiddenEqual + ' 行已隐藏 …';
-            fragL.appendChild(createDiffGapRow(text));
+fragL.appendChild(createDiffGapRow(text));
             fragR.appendChild(createDiffGapRow(text));
             hiddenEqual = 0;
         }
@@ -4039,7 +4113,7 @@ el.appendChild(text);
         conflictDiffRows.forEach(function (row) {
             if (conflictDiffMode === 'diff' && row.equal) {
                 hiddenEqual++;
-return;
+                return;
             }
             if (conflictDiffMode === 'diff') flushHidden();
             fragL.appendChild(createDiffRow('left', row));
@@ -4059,14 +4133,14 @@ return;
         const isAll = conflictDiffMode === 'all';
         allBtn.classList.toggle('active', isAll);
         allBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
-        onlyBtn.classList.toggle('active', !isAll);
+onlyBtn.classList.toggle('active', !isAll);
         onlyBtn.setAttribute('aria-pressed', isAll ? 'false' : 'true');
     }
 
     $('diffAllBtn').addEventListener('click', function () {
         if (conflictDiffMode === 'all') return;
         conflictDiffMode = 'all';
-renderConflictDiff();
+        renderConflictDiff();
     });
     $('diffOnlyBtn').addEventListener('click', function () {
         if (conflictDiffMode === 'diff') return;
@@ -4087,14 +4161,14 @@ renderConflictDiff();
     $('localPreview').addEventListener('scroll', function () {
         syncDiffScroll(this, $('cloudPreview'));
     });
-
-    /* intent: 'sync' | 'upload' | 'download' | 'save'
+/* intent: 'sync' | 'upload' | 'download' | 'save'
        —— 只影响弹窗里的说明文字与主按钮高亮，不限制用户的最终选择 */
     function openConflict(cloudText, localText, ts, intent) {
         const useCloudBtn = $('useCloudBtn');
         const useLocalBtn = $('useLocalBtn');
         const subEl = $('conflictSub');
-if (intent === 'download') {
+
+        if (intent === 'download') {
             subEl.textContent = '下载前核对发现云端与本地内容不同。选择「用云端覆盖本地」将按你的意图下载，另一份会被覆盖。';
             useCloudBtn.classList.add('primary');
             useLocalBtn.classList.remove('primary');
@@ -4108,14 +4182,14 @@ if (intent === 'download') {
             useCloudBtn.classList.remove('primary');
         } else {
             subEl.textContent = '云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。';
-            useLocalBtn.classList.add('primary');
+useLocalBtn.classList.add('primary');
             useCloudBtn.classList.remove('primary');
         }
 
         $('cloudTime').textContent = ts
             ? '云端更新于 ' + fmtTime(ts) + '（' + fmtRelative(ts) + '）'
             : '';
-const diff = buildLineDiff(cloudText, localText);
+        const diff = buildLineDiff(cloudText, localText);
         conflictDiffRows = diff.rows;
         conflictDiffStats = diff.stats;
         conflictDiffMode = 'all';
@@ -4132,14 +4206,14 @@ const diff = buildLineDiff(cloudText, localText);
         openOverlay(conflictOverlay);
         if (intent === 'save') {
             setTimeout(function () {
-                if (conflictOverlay.classList.contains('open')) {
+if (conflictOverlay.classList.contains('open')) {
                     try { useLocalBtn.focus(); } catch (e) { /* 忽略 */ }
                 }
             }, 0);
         }
 
         /* 弹窗停留期间每秒刷新相对时间，保持“多久之前”准确 */
-clearInterval(conflictTimer);
+        clearInterval(conflictTimer);
         if (ts) {
             conflictTimer = setInterval(function () {
                 $('cloudTime').textContent =
@@ -4165,7 +4239,7 @@ clearInterval(conflictTimer);
 
     $('useCloudBtn').addEventListener('click', function () {
         if (!pendingCloud) { closeConflict(); return; }
-        const c = pendingCloud;
+const c = pendingCloud;
         pendingCloud = null;
         closeConflict();
         applyRemote(c.text, c.time, '已用云端内容覆盖本地');
@@ -4173,7 +4247,7 @@ clearInterval(conflictTimer);
     });
 
     $('useLocalBtn').addEventListener('click', async function () {
-if (!pendingCloud) { closeConflict(); return; }
+        if (!pendingCloud) { closeConflict(); return; }
         const baseRemote = {
             text: pendingCloud.text,
             updatedAt: pendingCloud.time,
@@ -4197,13 +4271,13 @@ if (!pendingCloud) { closeConflict(); return; }
 
         try {
             const pushed = await pushSupabase(local, baseRemote);
-            pendingCloud = null;
+pendingCloud = null;
             closeConflict();
             markSynced(local, pushed && pushed.updatedAt);
             resetSyncFailures();
-            setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 5000);
+            setSaveStatus('saved', '', 5000);
             toast('已用本地内容覆盖云端');
-} catch (err) {
+        } catch (err) {
             /* 失败不关闭弹窗：用户的选择还在，改完后可直接重试 */
             showConflictError(describeError(err));
             setState('err', '同步失败');
@@ -4224,14 +4298,14 @@ if (!pendingCloud) { closeConflict(); return; }
 
         const candidates = overlay.querySelectorAll(
             'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
+);
         const items = Array.prototype.filter.call(candidates, function (el) {
             return el.offsetParent !== null;
         });
         if (!items.length) return;
 
         const first = items[0];
-const last = items[items.length - 1];
+        const last = items[items.length - 1];
         const inside = overlay.contains(document.activeElement);
 
         if (!inside) {
@@ -4254,12 +4328,12 @@ const last = items[items.length - 1];
 
     /* ============================================================
        历史记录：展示最近 5 个云端版本；可查看、复制或确认后恢复
-       ============================================================ */
+============================================================ */
     function showHistoryState(text, canRetry) {
         $('historyBody').hidden = true;
         const stateEl = $('historyState');
         stateEl.hidden = false;
-$('historyStateText').textContent = text;
+        $('historyStateText').textContent = text;
         $('historyRetryBtn').hidden = !canRetry;
         $('historyCopyBtn').disabled = true;
         $('historyRestoreBtn').disabled = true;
@@ -4274,7 +4348,7 @@ $('historyStateText').textContent = text;
         $('historyDiffViewBtn').classList.remove('active');
         $('historyDiffViewBtn').setAttribute('aria-pressed', 'false');
         historyViewMode = 'text';
-        historyDiffRows = [];
+historyDiffRows = [];
         historyDiffMode = 'all';
     }
 
@@ -4282,7 +4356,7 @@ $('historyStateText').textContent = text;
         const btn = $('historyRestoreBtn');
         const v = historyVersions[historySelected];
         if (!v) {
-btn.disabled = true;
+            btn.disabled = true;
             btn.textContent = '恢复此版本';
             return;
         }
@@ -4305,12 +4379,11 @@ btn.disabled = true;
             btn.dataset.index = String(idx);
             btn.setAttribute('role', 'option');
             btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-
-            const top = document.createElement('span');
+const top = document.createElement('span');
             top.className = 'history-item-top';
             const badge = document.createElement('span');
             badge.className = 'history-badge';
-badge.textContent = idx === 0 ? '当前版本' : '历史版本';
+            badge.textContent = idx === 0 ? '当前版本' : '历史版本';
             const rel = document.createElement('span');
             rel.className = 'history-rel';
             rel.textContent = v.updatedAt ? fmtRelative(v.updatedAt) : '';
@@ -4328,7 +4401,7 @@ badge.textContent = idx === 0 ? '当前版本' : '历史版本';
             btn.appendChild(top);
             btn.appendChild(time);
             btn.appendChild(meta);
-            btn.addEventListener('click', function () {
+btn.addEventListener('click', function () {
                 selectHistoryVersion(idx);
             });
             list.appendChild(btn);
@@ -4337,7 +4410,7 @@ badge.textContent = idx === 0 ? '当前版本' : '历史版本';
 
     function renderHistoryDiff() {
         const leftEl = $('historyDiffLeft');
-const rightEl = $('historyDiffRight');
+        const rightEl = $('historyDiffRight');
         leftEl.textContent = '';
         rightEl.textContent = '';
         const fragL = document.createDocumentFragment();
@@ -4357,13 +4430,13 @@ const rightEl = $('historyDiffRight');
             fragR.appendChild(createDiffGapRow('没有差异，内容完全一致'));
         } else {
             historyDiffRows.forEach(function (row) {
-                if (historyDiffMode === 'diff' && row.equal) {
+if (historyDiffMode === 'diff' && row.equal) {
                     hiddenEqual++;
                     return;
                 }
                 if (historyDiffMode === 'diff') flushHidden();
                 fragL.appendChild(createDiffRow('left', row));
-fragR.appendChild(createDiffRow('right', row));
+                fragR.appendChild(createDiffRow('right', row));
             });
             if (historyDiffMode === 'diff') flushHidden();
         }
@@ -4382,7 +4455,7 @@ fragR.appendChild(createDiffRow('right', row));
         allBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
         onlyBtn.classList.toggle('active', !isAll);
         onlyBtn.setAttribute('aria-pressed', isAll ? 'false' : 'true');
-    }
+}
 
     function renderHistoryDetail() {
         const v = historyVersions[historySelected];
@@ -4390,7 +4463,7 @@ fragR.appendChild(createDiffRow('right', row));
         const isCurrent = historySelected === 0;
         const current = historyVersions[0] || { text: '', updatedAt: 0 };
         const vText = v.text || '';
-const currentText = current.text || '';
+        const currentText = current.text || '';
 
         $('historyDetailTitle').textContent = isCurrent ? '当前版本详情' : '历史版本详情';
         const timePart = v.updatedAt ? fmtTime(v.updatedAt) + ' · ' + fmtRelative(v.updatedAt) : '时间未知';
@@ -4404,12 +4477,12 @@ const currentText = current.text || '';
         diffBtn.title = isCurrent ? '当前版本无需对比' : '与当前版本逐行对比';
         textBtn.classList.toggle('active', !showDiff);
         textBtn.setAttribute('aria-pressed', !showDiff ? 'true' : 'false');
-        diffBtn.classList.toggle('active', showDiff);
+diffBtn.classList.toggle('active', showDiff);
         diffBtn.setAttribute('aria-pressed', showDiff ? 'true' : 'false');
 
         const contentEl = $('historyContent');
         contentEl.hidden = showDiff;
-$('historyDiff').hidden = !showDiff;
+        $('historyDiff').hidden = !showDiff;
         $('historyDiffControls').hidden = !showDiff;
 
         if (!showDiff) {
@@ -4427,11 +4500,11 @@ $('historyDiff').hidden = !showDiff;
         $('historyDiffRightStat').textContent = currentText.length + ' 字符 · ' + countLines(currentText) + ' 行';
         if (diff.stats.changes) {
             $('historyDiffSummary').textContent = '差异 ' + diff.stats.changes + ' 处 · 当前版本 +' +
-                diff.stats.added + ' 行 / 所选版本 -' + diff.stats.removed + ' 行';
+diff.stats.added + ' 行 / 所选版本 -' + diff.stats.removed + ' 行';
         } else if (vText === currentText) {
             $('historyDiffSummary').textContent = '与当前版本内容完全一致';
         } else {
-$('historyDiffSummary').textContent = '内容存在细微差异';
+            $('historyDiffSummary').textContent = '内容存在细微差异';
         }
         renderHistoryDiff();
         $('historyCopyBtn').disabled = false;
@@ -4456,12 +4529,12 @@ $('historyDiffSummary').textContent = '内容存在细微差异';
         if (historyDiffScrollSync) return;
         historyDiffScrollSync = true;
         dst.scrollTop = src.scrollTop;
-        dst.scrollLeft = src.scrollLeft;
+dst.scrollLeft = src.scrollLeft;
         requestAnimationFrame(function () { historyDiffScrollSync = false; });
     }
 
     $('historyDiffLeft').addEventListener('scroll', function () {
-syncHistoryDiffScroll(this, $('historyDiffRight'));
+        syncHistoryDiffScroll(this, $('historyDiffRight'));
     });
     $('historyDiffRight').addEventListener('scroll', function () {
         syncHistoryDiffScroll(this, $('historyDiffLeft'));
@@ -4482,12 +4555,12 @@ syncHistoryDiffScroll(this, $('historyDiffRight'));
         if (historyDiffMode === 'all') return;
         historyDiffMode = 'all';
         renderHistoryDiff();
-    });
+});
     $('historyDiffOnlyBtn').addEventListener('click', function () {
         if (historyDiffMode === 'diff') return;
         historyDiffMode = 'diff';
         renderHistoryDiff();
-});
+    });
 
     async function loadHistory() {
         const seq = ++historyReqSeq;
@@ -4511,13 +4584,13 @@ syncHistoryDiffScroll(this, $('historyDiffRight'));
             if (remote.text.trim() !== '') {
                 cloudHasContent = true;
                 cloudUpdatedAt = Number(remote.updatedAt) || cloudUpdatedAt;
-                renderCloudMeta();
+renderCloudMeta();
             }
 
             $('historyBody').hidden = false;
             $('historyState').hidden = true;
             $('historySub').textContent = '云端最近保留 ' + versions.length + ' 个版本 · 恢复需确认';
-renderHistoryList();
+            renderHistoryList();
             selectHistoryVersion(0);
         } catch (err) {
             if (seq !== historyReqSeq) return;
@@ -4545,14 +4618,14 @@ renderHistoryList();
     function closeHistory() {
         historyReqSeq++;
         restoreReqSeq++;
-        historyVersions = [];
+historyVersions = [];
         historySelected = 0;
         historyViewMode = 'text';
         historyDiffMode = 'all';
         historyDiffRows = [];
         pendingRestore = null;
         closeOverlay(historyOverlay);
-}
+    }
 
     /* ---------- 恢复历史版本（二次确认 + 覆盖前先核对云端） ---------- */
     function openRestoreConfirm() {
@@ -4572,12 +4645,12 @@ renderHistoryList();
         if (hasUnsavedContent()) {
             const warn = document.createElement('strong');
             warn.textContent = '当前文本框有尚未保存的内容，恢复后会丢失。';
-            p2.appendChild(warn);
+p2.appendChild(warn);
         } else {
             const keep = document.createElement('strong');
             keep.textContent = '恢复前云端当前版本会保留在历史记录中。';
             p2.appendChild(keep);
-}
+        }
         body.appendChild(p2);
 
         if (hasUnsavedContent()) {
@@ -4601,14 +4674,14 @@ renderHistoryList();
         if (historyOverlay.classList.contains('open')) {
             setTimeout(function () {
                 if (historyOverlay.classList.contains('open') && !restoreOverlay.classList.contains('open')) {
-                    try { $('historyRestoreBtn').focus(); } catch (e) { /* 忽略 */ }
+try { $('historyRestoreBtn').focus(); } catch (e) { /* 忽略 */ }
                 }
             }, 0);
         }
     }
 
     async function performHistoryRestore(target, seq) {
-closeMenu();
+        closeMenu();
         cancelReady();
         busy = true;
         setBusy(true, '恢复中…');
@@ -4629,11 +4702,11 @@ closeMenu();
                     text: remoteText,
                     updatedAt: remoteTime,
                     history: remoteHistory,
-                    historyAt: remoteHistoryAt,
+historyAt: remoteHistoryAt,
                     manual: !!(remote && remote.manual)
                 };
                 const capErr = await capacityError(text, baseRemote);
-if (capErr) {
+                if (capErr) {
                     setState('err', '恢复失败');
                     toast(describeError(capErr));
                     return;
@@ -4654,12 +4727,12 @@ if (capErr) {
             undoSnapshot = null;
             readyCloud = null;
             clearLocalDraft();
-            refreshMetaNow();
+refreshMetaNow();
             renderCloudMeta();
             setState('ok', '已同步');
             resetSyncFailures();
             setSaveStatus('saved', '已恢复 ' + fmtClock(Date.now()), 5000);
-toast(remoteText === text ? '该版本已是云端当前内容' : '已恢复所选历史版本');
+            toast(remoteText === text ? '该版本已是云端当前内容' : '已恢复所选历史版本');
         } catch (err) {
             setState('err', '恢复失败');
             toast(describeError(err));
@@ -4681,13 +4754,14 @@ toast(remoteText === text ? '该版本已是云端当前内容' : '已恢复所�
         }
         const target = pendingRestore;
         pendingRestore = null;
-        closeOverlay(restoreOverlay, true);
+closeOverlay(restoreOverlay, true);
         modalReturnFocus = editor;
         closeHistory();
         const seq = restoreReqSeq;
         performHistoryRestore(target, seq);
     });
-function legacyCopyText(text) {
+
+    function legacyCopyText(text) {
         try {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -4712,13 +4786,13 @@ function legacyCopyText(text) {
             }, function () {
                 return legacyCopyText(text);
             });
-        }
+}
         return Promise.resolve(legacyCopyText(text));
     }
 
     $('historyBtn').addEventListener('click', openHistory);
     $('historyCloseBtn').addEventListener('click', closeHistory);
-$('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
+    $('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
     $('historyCopyBtn').addEventListener('click', function () {
         const v = historyVersions[historySelected];
         if (!v) return;
@@ -4734,11 +4808,11 @@ $('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
         const next = (historySelected + dir + historyVersions.length) % historyVersions.length;
         selectHistoryVersion(next);
         const btn = $('historyList').querySelector('.history-item[data-index="' + next + '"]');
-        if (btn) { try { btn.focus(); } catch (err) { /* 忽略 */ } }
+if (btn) { try { btn.focus(); } catch (err) { /* 忽略 */ } }
     });
     historyOverlay.addEventListener('click', function (e) {
         if (e.target === historyOverlay) closeHistory();
-});
+    });
 
     /* ---------- 关于（低干扰小弹窗） ---------- */
     function openAbout() {
@@ -4766,11 +4840,11 @@ $('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
     });
 
     /* ============================================================
-       事件绑定
+事件绑定
        ============================================================ */
     editor.addEventListener('input', function () {
         if (viewMode === 'section' && sectionRange) {
-/* 章节视图：把编辑后的章节内容写回完整纯文本的对应范围 */
+            /* 章节视图：把编辑后的章节内容写回完整纯文本的对应范围 */
             const nextSection = editor.value;
             fullText = fullText.slice(0, sectionRange.start) + nextSection + fullText.slice(sectionRange.end);
             sectionRange.end = sectionRange.start + nextSection.length;
@@ -4791,11 +4865,11 @@ $('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
     /* 左侧目录与视图切换 */
     outlineAddRootBtn.addEventListener('click', function () { insertOutlineHeading(false); });
     outlineAddChildBtn.addEventListener('click', function () { insertOutlineHeading(true); });
-    viewFullBtn.addEventListener('click', function () {
+viewFullBtn.addEventListener('click', function () {
         if (viewMode !== 'full') showFullView();
     });
     viewSectionBtn.addEventListener('click', handleViewSectionClick);
-outlineMobileBtn.addEventListener('click', function () {
+    outlineMobileBtn.addEventListener('click', function () {
         if (outlinePanel.classList.contains('open')) closeOutlineDrawer();
         else openOutlineDrawer();
     });
@@ -4812,8 +4886,9 @@ outlineMobileBtn.addEventListener('click', function () {
             if (hasPendingLocalChanges()) {
                 scheduleRealtimeSave();
             } else {
-                setSaveStatus('saved', '实时保存已开启', 2200);
-            }
+                var realtimeMsg = window.matchMedia && window.matchMedia('(max-width: 340px)').matches ? '' : '实时保存已开启';
+                setSaveStatus('saved', realtimeMsg, 2200);
+}
         } else {
             if (realtimeTimer) {
                 clearTimeout(realtimeTimer);
@@ -4825,7 +4900,7 @@ outlineMobileBtn.addEventListener('click', function () {
 
     /* Ctrl / Cmd + Enter 直接同步 */
     editor.addEventListener('keydown', function (e) {
-if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
             doSync();
         }
@@ -4847,7 +4922,7 @@ if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         if (syncMenu.classList.contains('open')) {
             closeMenu();
             try { syncCaret.focus(); } catch (err) { /* 忽略 */ }
-            return;
+return;
         }
 
         if (restoreOverlay.classList.contains('open')) {
@@ -4859,7 +4934,7 @@ if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             return;
         }
         if (historyOverlay.classList.contains('open')) {
-closeHistory();
+            closeHistory();
             return;
         }
         if (retryOverlay.classList.contains('open')) {
@@ -4881,7 +4956,7 @@ closeHistory();
         if (!getDocText().trim()) return;
         if (getDocText() === baseline) return;
         e.preventDefault();
-        e.returnValue = '';
+e.returnValue = '';
         return '';
     });
     window.addEventListener('pagehide', updateLocalDraftNow);
@@ -4891,7 +4966,7 @@ closeHistory();
 
     /* 底栏「云端更新于」相对时间每 30 秒刷新一次，跨分钟及时更新 */
     setInterval(function () {
-if (cloudUpdatedAt) renderCloudMeta();
+        if (cloudUpdatedAt) renderCloudMeta();
     }, 30000);
 
     /* 每 10 秒自动保存一次（仅在有未保存改动时触发，静默进行） */
@@ -4910,8 +4985,7 @@ if (cloudUpdatedAt) renderCloudMeta();
     try {
         if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) editor.focus();
     } catch (e) { /* 忽略 */ }
-
-    /* ============================================================
+/* ============================================================
        启动加载
        打开页面立即拉取 Supabase 当前内容；若用户还没有输入，成功后
        直接把内容填入文本框并设为「已同步」；若用户在拉取期间已开始
@@ -4920,7 +4994,7 @@ if (cloudUpdatedAt) renderCloudMeta();
        就绪期间点击云同步会中断就绪请求并重新发起完整同步；若期间
        发生过正式同步、后台保存或再次加载，则通过请求编号丢弃过期结果。
        ============================================================ */
-function startReady() {
+    function startReady() {
         cancelReady();
 
         const reqId = readyReqId;
@@ -4939,13 +5013,14 @@ function startReady() {
                 const cloudText = (remote && typeof remote.text === 'string') ? remote.text : '';
                 const cloudTime = (remote && Number(remote.updatedAt)) || 0;
                 const cloudHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
-                const cloudHistoryAt = (remote && Number(remote.historyAt)) || cloudTime;
+const cloudHistoryAt = (remote && Number(remote.historyAt)) || cloudTime;
                 const cloudManual = !!(remote && remote.manual);
 
                 readyAbort = null;
                 cloudHasContent = cloudText.trim() !== '';
                 cloudUpdatedAt = cloudHasContent ? cloudTime : 0;
-const userHasContent = dirty || getDocText() !== '';
+
+                const userHasContent = dirty || getDocText() !== '';
                 if (!userHasContent) {
                     /* 用户尚未输入：展示云端最新内容，不弹 Toast，不覆盖任何本地草稿 */
                     readyCloud = null;
@@ -4963,14 +5038,14 @@ const userHasContent = dirty || getDocText() !== '';
                 }
 
                 /* 恢复的本地草稿 / 拉取期间输入的内容与云端一致：直接对齐基线并清除草稿 */
-                if (cloudText === getDocText()) {
+if (cloudText === getDocText()) {
                     readyCloud = null;
                     baseline = cloudText;
                     dirty = false;
                     undoSnapshot = null;
                     clearLocalDraft();
                     setSaveStatus('idle', '');
-renderCloudMeta();
+                    renderCloudMeta();
                     setState('ok', '已同步');
                     resetSyncFailures();
                     return;
@@ -4990,7 +5065,7 @@ renderCloudMeta();
                 setState('off', '待同步');
                 if (cloudHasContent) {
                     toast('云端有更新，点击云同步核对');
-                }
+}
             })
             .catch(function (err) {
                 if (reqId !== readyReqId) return;
@@ -4999,7 +5074,7 @@ renderCloudMeta();
                 if (err && err.name === 'AbortError') return;
 
                 /* 首次配置类错误直接体现在状态徽标上，便于排查 */
-if (err && (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
+                if (err && (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
                     (err.sbMessage && /Could not find the table/i.test(err.sbMessage)))) {
                     setState('err', '数据表未就绪');
                     toast('读取失败，点击云同步重试');
@@ -5028,7 +5103,8 @@ function applyTheme(theme, persist) {
     var isDark = normalized === 'dark';
     var btn = document.getElementById('themeToggle');
     if (btn) {
-        btn.textContent = isDark ? '☀ 浅色模式' : '🌙 深色模式';
+        btn.textContent = isDark ? '☀' : '🌙';
+        btn.title = isDark ? '切换到浅色模式' : '切换到深色模式';
         btn.setAttribute('aria-pressed', String(isDark));
         btn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
     }
