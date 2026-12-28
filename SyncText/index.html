@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://vfpukyfdtxexxrqhprpb.supabase.co https://api.jsonbin.io; base-uri 'none'; form-action 'none'">
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://vfpukyfdtxexxrqhprpb.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SyncText</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M 6 2 C 5.4777778 2 4.9453899 2.1913289 4.5683594 2.5683594 C 4.1913289 2.9453899 4 3.4777778 4 4 L 4 20 C 4 20.522222 4.1913289 21.05461 4.5683594 21.431641 C 4.9453899 21.808671 5.4777778 22 6 22 L 18 22 C 18.522222 22 19.05461 21.808671 19.431641 21.431641 C 19.808671 21.05461 20 20.522222 20 20 L 20 7.9863281 L 14.013672 2 L 6 2 z M 6 4 L 13 4 L 13 9 L 18 9 L 18 20 L 6 20 L 6 4 z M 8 12 L 8 14 L 16 14 L 16 12 L 8 12 z M 8 16 L 8 18 L 16 18 L 16 16 L 8 16 z'></path></svg>">
@@ -61,7 +61,7 @@
 
     .app {
         width: 100%;
-        max-width: 920px;
+        max-width: 1120px;
         min-width: 0;
         display: flex;
         flex-direction: column;
@@ -163,47 +163,6 @@ height: 1px;
     .save-status[data-state="warn"] { color: var(--warn); }
     .save-status[data-state="err"] { color: var(--danger); }
 
-    /* ---------- 传输方式下拉框 ---------- */
-    .backend-picker {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        font-size: 11px;
-        color: var(--text-tertiary);
-        white-space: nowrap;
-    }
-    .backend-picker-label { letter-spacing: .04em; }
-.select-wrap { position: relative; display: inline-flex; align-items: center; }
-    .backend-select {
-        -webkit-appearance: none;
-        appearance: none;
-        height: 29px;
-        padding: 0 27px 0 10px;
-        font-family: var(--font-sans);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: .02em;
-        color: var(--text);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        cursor: pointer;
-        outline: none;
-        transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
-    }
-    .backend-select:hover { border-color: #c0c0c0; background: #f4f4f4; }
-    .backend-select:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(26,26,26,.12); }
-    .backend-select:disabled { opacity: .42; cursor: not-allowed; }
-    .backend-select option { color: var(--text); background: var(--surface); }
-    .select-wrap svg {
-position: absolute;
-        right: 9px;
-        width: 10px;
-        height: 10px;
-        color: var(--text-tertiary);
-        pointer-events: none;
-    }
-
     /* ---------- 同步状态徽标 ---------- */
     .sync-state {
         display: inline-flex;
@@ -214,7 +173,7 @@ position: absolute;
         letter-spacing: .03em;
         padding: 3px 11px;
         border-radius: 999px;
-        border: 1px solid var(--border);
+border: 1px solid var(--border);
         color: var(--text-tertiary);
         background: var(--surface);
         white-space: nowrap;
@@ -233,7 +192,7 @@ position: absolute;
     }
 
     /* 已同步：柔和渐变底 + 呼吸圆点 + 外圈光晕 */
-.sync-state[data-state="ok"] {
+    .sync-state[data-state="ok"] {
         color: var(--ok);
         border-color: rgba(35, 122, 56, .30);
         background: linear-gradient(180deg, rgba(35, 122, 56, .11), rgba(35, 122, 56, .055));
@@ -246,7 +205,7 @@ position: absolute;
 
     /* 同步中：圆点闪烁 */
     .sync-state[data-state="busy"] {
-        color: var(--text-secondary);
+color: var(--text-secondary);
         border-color: var(--border);
         background: var(--surface);
     }
@@ -265,7 +224,7 @@ position: absolute;
 
     @keyframes syncPulse {
         0%   { box-shadow: 0 0 0 0 rgba(35, 122, 56, .45); }
-70%  { box-shadow: 0 0 0 5px rgba(35, 122, 56, 0); }
+        70%  { box-shadow: 0 0 0 5px rgba(35, 122, 56, 0); }
         100% { box-shadow: 0 0 0 0 rgba(35, 122, 56, 0); }
     }
     @keyframes syncBlink {
@@ -277,7 +236,7 @@ position: absolute;
         color: var(--ok);
         border-color: rgba(123, 216, 143, .34);
         background: linear-gradient(180deg, rgba(123, 216, 143, .14), rgba(123, 216, 143, .07));
-        box-shadow: 0 0 0 3px rgba(123, 216, 143, .07);
+box-shadow: 0 0 0 3px rgba(123, 216, 143, .07);
     }
     [data-theme="dark"] .sync-state[data-state="ok"]::before {
         animation-name: syncPulseDark;
@@ -291,7 +250,8 @@ position: absolute;
         border-color: rgba(229, 72, 77, .34);
         background: rgba(229, 72, 77, .10);
     }
-/* ---------- 按钮 ---------- */
+
+    /* ---------- 按钮 ---------- */
     .btn {
         display: inline-flex;
         align-items: center;
@@ -307,7 +267,7 @@ position: absolute;
         background: var(--surface);
         color: var(--text);
         transition: all var(--transition);
-        font-family: var(--font-sans);
+font-family: var(--font-sans);
         white-space: nowrap;
         outline: none;
         user-select: none;
@@ -317,7 +277,7 @@ position: absolute;
     .btn.small { padding: 5px 10px; font-size: 11px; }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn:disabled { opacity: .42; cursor: not-allowed; }
+    .btn:disabled { opacity: .42; cursor: not-allowed; }
     .btn:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
     .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
@@ -329,7 +289,7 @@ position: absolute;
         padding: 16px 18px;
         font-family: var(--font-editor);
         font-size: 13.5px;
-        line-height: 1.8;
+line-height: 1.8;
         color: var(--text);
         background: var(--surface);
         border: 1px solid var(--border);
@@ -345,7 +305,7 @@ position: absolute;
     .editor::placeholder { color: var(--text-tertiary); }
 
     /* ---------- 拖拽手柄 ---------- */
-.resize-handle {
+    .resize-handle {
         height: 16px;
         margin-top: -4px;
         display: flex;
@@ -363,7 +323,7 @@ position: absolute;
         width: 44px;
         height: 3px;
         border-radius: 2px;
-        background: var(--border);
+background: var(--border);
         transition: background var(--transition), width var(--transition);
     }
     .resize-handle:hover::before,
@@ -375,7 +335,261 @@ position: absolute;
     body.is-resizing { cursor: ns-resize; }
     body.is-resizing * { user-select: none !important; }
     body.is-resizing .resize-handle::before { background: var(--accent); width: 62px; }
-[data-theme="dark"] body.is-resizing .resize-handle::before { background: var(--accent); }
+    [data-theme="dark"] body.is-resizing .resize-handle::before { background: var(--accent); }
+
+    /* ---------- 大纲工作区（左侧目录 + 右侧编辑区） ---------- */
+    .workspace {
+        display: flex;
+        align-items: stretch;
+        gap: 12px;
+        min-width: 0;
+    }
+    .editor-area {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .editor-area .resize-handle { margin-top: 10px; }
+
+    .outline-panel {
+        flex: 0 0 224px;
+width: 224px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+    .outline-head {
+        flex: 0 0 auto;
+        min-height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 8px 6px 10px;
+        border-bottom: 1px solid var(--border-light);
+    }
+    .outline-title {
+        flex: 0 0 auto;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        color: var(--text-secondary);
+    }
+    .outline-count {
+        flex: 0 1 auto;
+        margin-right: auto;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        color: var(--text-tertiary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .outline-add-btn {
+        flex: 0 0 auto;
+        border: 1px solid var(--border);
+background: var(--surface);
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 10px;
+        line-height: 1;
+        padding: 4px 5px;
+        border-radius: 3px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background var(--transition), color var(--transition);
+    }
+    .outline-add-btn:hover { background: rgba(0, 0, 0, .045); color: var(--text); }
+    .outline-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: auto;
+        padding: 5px;
+    }
+    .outline-tree[hidden] { display: none; }
+    .outline-row {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+        min-height: 26px;
+    }
+    .outline-caret {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 3px;
+        background: transparent;
+        color: var(--text-tertiary);
+        font-family: var(--font-sans);
+        font-size: 9px;
+line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .outline-caret:hover { background: rgba(0, 0, 0, .05); color: var(--text); }
+    .outline-caret.is-empty { visibility: hidden; pointer-events: none; }
+    .outline-node {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        border: 0;
+        background: transparent;
+        padding: 4px 6px;
+        border-radius: 3px;
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 11.5px;
+        line-height: 1.45;
+        text-align: left;
+        cursor: pointer;
+        transition: background var(--transition), color var(--transition);
+    }
+    .outline-node:hover { background: rgba(0, 0, 0, .045); color: var(--text); }
+    .outline-node.active { background: rgba(0, 0, 0, .08); color: var(--text); font-weight: 600; }
+    .outline-node-title {
+        min-width: 0;
+overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .outline-empty {
+        padding: 10px 6px;
+        font-size: 11px;
+        line-height: 1.75;
+        color: var(--text-tertiary);
+    }
+    .outline-empty[hidden] { display: none; }
+    .outline-empty-title { color: var(--text-secondary); font-weight: 600; margin-bottom: 3px; }
+    .outline-empty code {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--text-secondary);
+        background: rgba(0, 0, 0, .05);
+        padding: 1px 4px;
+        border-radius: 2px;
+    }
+    .outline-hint {
+        flex: 0 0 auto;
+        padding: 6px 10px;
+        border-top: 1px solid var(--border-light);
+        font-size: 10px;
+        line-height: 1.55;
+        color: var(--text-tertiary);
+    }
+    .outline-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        min-height: 26px;
+        margin-bottom: 6px;
+    }
+    .outline-breadcrumb {
+flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: var(--text-secondary);
+    }
+    .view-tabs {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+    }
+    .view-tab {
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-tertiary);
+        font-family: var(--font-sans);
+        font-size: 11px;
+        line-height: 1;
+        padding: 5px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+    .view-tab:hover:not(:disabled) { color: var(--text); background: rgba(0, 0, 0, .045); }
+    .view-tab.active { color: var(--text); background: var(--surface); border-color: var(--border); font-weight: 600; }
+    .view-tab:disabled { opacity: .42; cursor: default; }
+.view-tab:focus-visible,
+    .outline-add-btn:focus-visible,
+    .outline-caret:focus-visible,
+    .outline-node:focus-visible,
+    .outline-mobile-btn:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--accent); }
+    .outline-mobile-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 11px;
+        line-height: 1;
+        padding: 5px 8px;
+        border-radius: 3px;
+        cursor: pointer;
+    }
+    .outline-mobile-btn:hover { color: var(--text); }
+    .outline-backdrop { display: none; }
+
+    [data-theme="dark"] .outline-add-btn:hover,
+    [data-theme="dark"] .outline-node:hover,
+    [data-theme="dark"] .outline-caret:hover,
+    [data-theme="dark"] .view-tab:hover:not(:disabled) { background: rgba(255, 255, 255, .07); }
+    [data-theme="dark"] .outline-node.active { background: rgba(255, 255, 255, .11); }
+[data-theme="dark"] .outline-empty code { background: rgba(255, 255, 255, .10); }
+
+    @media (max-width: 820px) {
+        .app { max-width: 920px; }
+        .workspace { display: block; }
+        .outline-panel {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: min(82vw, 300px);
+            height: auto;
+            z-index: 96;
+            border-radius: 0;
+            border-top: 0;
+            border-bottom: 0;
+            border-left: 0;
+            box-shadow: var(--shadow);
+            visibility: hidden;
+            transform: translateX(-102%);
+            transition: transform 180ms ease, visibility 0s linear 180ms;
+        }
+        .outline-panel.open {
+            visibility: visible;
+            transform: translateX(0);
+            transition: transform 180ms ease;
+        }
+        .outline-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            background: rgba(0, 0, 0, .36);
+}
+        .outline-backdrop[hidden] { display: none; }
+        .outline-mobile-btn { display: inline-flex; }
+    }
 
     /* ---------- 底栏 ---------- */
     .footer {
@@ -406,8 +620,8 @@ position: absolute;
         letter-spacing: .02em;
         color: var(--text-tertiary);
         opacity: .78;
-        cursor: pointer;
-white-space: nowrap;
+cursor: pointer;
+        white-space: nowrap;
         transition: color var(--transition), opacity var(--transition);
     }
     .about-link:hover { color: var(--text-secondary); opacity: 1; text-decoration: underline; }
@@ -438,8 +652,8 @@ white-space: nowrap;
         color: var(--text-secondary);
         background: rgba(192, 57, 43, .06);
         border: 1px solid rgba(192, 57, 43, .26);
-        border-radius: var(--radius);
-}
+border-radius: var(--radius);
+    }
     .auto-retry-bar[hidden] { display: none; }
     .auto-retry-text {
         display: inline-flex;
@@ -475,10 +689,10 @@ white-space: nowrap;
         padding: 11px 11px;
         border-radius: 0 var(--radius) var(--radius) 0;
         border-left-color: rgba(127, 127, 127, .45);
-        font-size: 13px;
+font-size: 13px;
     }
     .btn-sync-caret svg {
-display: block;
+        display: block;
         transition: transform 160ms ease;
     }
     .btn-sync-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -510,9 +724,9 @@ display: block;
         align-items: flex-start;
         gap: 1px;
         width: 100%;
-        padding: 8px 10px;
+padding: 8px 10px;
         border: none;
-border-radius: 4px;
+        border-radius: 4px;
         background: transparent;
         color: var(--text);
         font-family: var(--font-sans);
@@ -544,9 +758,9 @@ border-radius: 4px;
         inset: 0;
         z-index: 100;
         display: flex;
-        align-items: center;
+align-items: center;
         justify-content: center;
-padding: 18px;
+        padding: 18px;
         background: rgba(0, 0, 0, .34);
         -webkit-backdrop-filter: blur(2px);
         backdrop-filter: blur(2px);
@@ -916,11 +1130,51 @@ gap: 10px;
         outline: none;
     }
     .history-content:focus { border-color: var(--accent); }
+    .history-content[hidden], .history-diff[hidden], .history-diff-controls[hidden] { display: none; }
+.history-view-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 12px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+    }
+    .history-diff-controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px 12px;
+        flex-wrap: wrap;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .history-diff {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .history-diff .diff-grid {
+        flex: 1;
+        min-height: 0;
+        margin-top: 0;
+        grid-template-rows: minmax(0, 1fr);
+    }
+    .history-diff .diff-pane {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+    .history-diff .diff-pane-body {
+        flex: 1;
+        height: auto;
+        min-height: 140px;
+    }
     .history-detail-foot {
         display: flex;
         align-items: center;
-justify-content: space-between;
-        gap: 10px;
+        justify-content: space-between;
+gap: 10px;
         flex-wrap: wrap;
         flex-shrink: 0;
     }
@@ -959,8 +1213,8 @@ justify-content: space-between;
         color: var(--surface);
         background: var(--text);
         border-radius: var(--radius);
-opacity: 0;
-        pointer-events: none;
+        opacity: 0;
+pointer-events: none;
         transform: translate(-50%, 12px);
         transition: opacity 180ms ease, transform 180ms ease;
         max-width: calc(100vw - 32px);
@@ -990,8 +1244,8 @@ opacity: 0;
     [data-theme="dark"] {
         color-scheme: dark;
         --bg: #0d0d0f;
---surface: #17171a;
-        --text: #e9e9ec;
+        --surface: #17171a;
+--text: #e9e9ec;
         --text-secondary: #a1a1a8;
         --text-tertiary: #71717a;
         --border: #2c2c31;
@@ -1004,16 +1258,15 @@ opacity: 0;
         --shadow: 0 14px 44px rgba(0, 0, 0, .62);
     }
     [data-theme="dark"] .btn:hover { background: #232328; border-color: #45454d; }
-    [data-theme="dark"] .backend-select:hover { background: #232328; border-color: #45454d; }
-    [data-theme="dark"] .backend-select:focus-visible { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+    
     [data-theme="dark"] .btn:focus-visible { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
     [data-theme="dark"] .btn.primary { color: #101013; }
     [data-theme="dark"] .btn.primary:hover { background: #ffffff; border-color: #ffffff; }
     [data-theme="dark"] .btn:disabled:hover { background: var(--surface); border-color: var(--border); color: var(--text); }
-[data-theme="dark"] .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #101013; }
+    [data-theme="dark"] .btn.primary:disabled:hover { background: var(--accent); border-color: var(--accent); color: #101013; }
     [data-theme="dark"] .editor:hover { border-color: #45454d; }
     [data-theme="dark"] .resize-handle:hover::before,
-    [data-theme="dark"] .resize-handle:focus-visible::before { background: var(--text-secondary); }
+[data-theme="dark"] .resize-handle:focus-visible::before { background: var(--text-secondary); }
     [data-theme="dark"] .overlay { background: rgba(0, 0, 0, .58); }
     [data-theme="dark"] .modal-error {
         background: rgba(229, 72, 77, .10);
@@ -1024,12 +1277,12 @@ opacity: 0;
     [data-theme="dark"] .sync-menu-item:focus-visible { background: rgba(255, 255, 255, .08); }
     [data-theme="dark"] .realtime-toggle input:focus-visible + .realtime-box { box-shadow: 0 0 0 2px rgba(255, 255, 255, .22); }
     [data-theme="dark"] .auto-retry-bar {
-background: rgba(229, 72, 77, .09);
+        background: rgba(229, 72, 77, .09);
         border-color: rgba(229, 72, 77, .32);
     }
     [data-theme="dark"] .history-item:hover { background: rgba(255, 255, 255, .06); }
     [data-theme="dark"] .history-item.active { background: rgba(255, 255, 255, .09); }
-    [data-theme="dark"] .diff-mode-btn.active { color: #101013; }
+[data-theme="dark"] .diff-mode-btn.active { color: #101013; }
     [data-theme="dark"] .diff-row.del { background: rgba(229, 72, 77, .16); }
     [data-theme="dark"] .diff-row.ins { background: rgba(123, 216, 143, .12); }
     [data-theme="dark"] .diff-row.empty { background: rgba(255, 255, 255, .04); }
@@ -1044,7 +1297,7 @@ background: rgba(229, 72, 77, .09);
         }
         .sync-state[data-state="ok"]::before,
         .sync-state[data-state="busy"]::before { animation: none; }
-}
+    }
 
     /* ---------- 响应式 ---------- */
     @media (max-width: 640px) {
@@ -1052,7 +1305,7 @@ background: rgba(229, 72, 77, .09);
         .header { gap: 8px; }
         .header-tools { gap: 6px 8px; }
         .save-status { max-width: 132px; }
-        /* iOS 在输入框字号小于 16px 时聚焦会自动放大页面，移动端必须保持 16px */
+/* iOS 在输入框字号小于 16px 时聚焦会自动放大页面，移动端必须保持 16px */
         .editor { font-size: 16px; padding: 12px 13px; line-height: 1.7; }
         .footer { gap: 10px; }
         .footer-left { flex-basis: 100%; }
@@ -1072,12 +1325,12 @@ background: rgba(229, 72, 77, .09);
         .diff-pane-head { padding: 5px 8px; font-size: 10.5px; }
         .diff-no { flex-basis: 28px; font-size: 9.5px; }
         .diff-sign { flex-basis: 13px; }
-.diff-pane-stat { display: none; }
+        .diff-pane-stat { display: none; }
         .diff-mode-btn { padding: 6px 11px; }
         .modal { padding: 16px; }
         .modal.history-modal { padding: 0; height: min(86vh, 760px); }
         .history-head { padding: 16px 16px 12px; }
-        .history-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+.history-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
         .history-list {
             flex-direction: row;
             overflow-x: auto;
@@ -1099,34 +1352,52 @@ background: rgba(229, 72, 77, .09);
 <div class="app">
     <div class="header">
         <span class="header-title">SyncText</span>
-<span class="sync-state" id="syncState" data-state="off">未同步</span>
+        <span class="sync-state" id="syncState" data-state="off">未同步</span>
         <span class="save-status" id="saveStatus" data-state="idle" aria-live="polite"></span>
         <div class="header-tools">
             <label class="realtime-toggle" title="勾选后，文本框内容停止变化 1 秒后自动保存到云端">
-                <input type="checkbox" id="realtimeSave">
+<input type="checkbox" id="realtimeSave">
                 <span class="realtime-box" aria-hidden="true"></span>
                 <span>实时保存</span>
-            </label>
-            <label class="backend-picker" title="选择数据传输方式">
-                <span class="backend-picker-label">数据源</span>
-                <span class="select-wrap">
-                    <select class="backend-select" id="backendSelect" aria-label="数据传输方式"
-                            autocomplete="off">
-                        <option value="supabase" selected>Supabase</option>
-                        <option value="jsonbin">JSONBin</option>
-                    </select>
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
-                         aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
-                </span>
             </label>
             <button class="btn dtp-theme-toggle" id="themeToggle" type="button"
                     title="切换深色 / 浅色模式" aria-label="切换深色或浅色模式" aria-pressed="false">深色模式</button>
         </div>
     </div>
 
-    <textarea class="editor" id="editor" spellcheck="false" autocomplete="off"
-              autocapitalize="off" autocorrect="off"
+    <div class="workspace">
+        <aside class="outline-panel" id="outlinePanel" aria-label="文档目录">
+            <div class="outline-head">
+                <span class="outline-title">目录</span>
+                <span class="outline-count" id="outlineCount"></span>
+                <button class="outline-add-btn" id="outlineAddRootBtn" type="button" title="在文末新增母项">+ 母项</button>
+                <button class="outline-add-btn" id="outlineAddChildBtn" type="button" title="在当前选中的母项下新增子项">+ 子项</button>
+            </div>
+            <div class="outline-body">
+                <div class="outline-tree" id="outlineTree" role="tree" aria-label="标题大纲"></div>
+<div class="outline-empty" id="outlineEmpty">
+                    <div class="outline-empty-title">还没有目录</div>
+                    <div>在正文行首使用：<br><code>* 母项</code>　<code>** 子项</code><br>目录会自动生成。</div>
+                </div>
+            </div>
+            <div class="outline-hint">点击目录项查看并编辑当前章节；数据仍是同一份纯文本。</div>
+        </aside>
+        <div class="outline-backdrop" id="outlineBackdrop" hidden></div>
+
+        <div class="editor-area">
+            <div class="outline-bar">
+                <button class="outline-mobile-btn" id="outlineMobileBtn" type="button"
+                        aria-controls="outlinePanel" aria-expanded="false">目录</button>
+                <span class="outline-breadcrumb" id="outlineBreadcrumb">全文</span>
+                <div class="view-tabs" role="group" aria-label="编辑视图">
+                    <button class="view-tab active" id="viewFullBtn" type="button" aria-pressed="true">全文</button>
+                    <button class="view-tab" id="viewSectionBtn" type="button" aria-pressed="false" disabled
+title="定位到文本插入光标所在的章节；不在标题处时向上归属到最近的标题">当前章节</button>
+                </div>
+            </div>
+
+            <textarea class="editor" id="editor" spellcheck="false" autocomplete="off"
+                      autocapitalize="off" autocorrect="off"
 placeholder="在这里输入临时内容……
 
 点击「云同步」时：
@@ -1137,22 +1408,27 @@ placeholder="在这里输入临时内容……
 
 右侧下拉箭头提供「上传 / 下载」：
 · 上传 → 先核对云端，不一致时弹窗确认再覆盖
-· 下载 → 先核对云端，不一致时弹窗确认再覆盖"></textarea>
+· 下载 → 先核对云端，不一致时弹窗确认再覆盖
 
-    <div class="resize-handle" id="resizeHandle" role="separator" aria-orientation="horizontal"
-         tabindex="0" title="拖拽调整高度，双击恢复默认" aria-label="拖拽调整文本框高度"></div>
+用标题整理目录（左侧自动生成）：
+· * 母项　· ** 子项　· *** 下一级"></textarea>
+
+            <div class="resize-handle" id="resizeHandle" role="separator" aria-orientation="horizontal"
+                 tabindex="0" title="拖拽调整高度，双击恢复默认" aria-label="拖拽调整文本框高度"></div>
+        </div>
+    </div>
 
     <div class="auto-retry-bar" id="autoRetryBar" hidden>
         <span class="auto-retry-text" id="autoRetryText"></span>
-<button class="btn small" id="autoRetryStop" type="button">停止自动重试</button>
+        <button class="btn small" id="autoRetryStop" type="button">停止自动重试</button>
     </div>
 
     <div class="footer">
         <div class="footer-left">
-            <span class="meta" id="metaText">0 字符 · 0 行</span>
+<span class="meta" id="metaText">0 字符 · 0 行</span>
             <div class="footer-subline">
                 <span class="meta" id="cloudMeta"></span>
-                <button class="about-link" id="aboutBtn" type="button" title="关于 SyncText">关于 · v26.12.15</button>
+                <button class="about-link" id="aboutBtn" type="button" title="关于 SyncText">关于 · v26.12.28</button>
             </div>
         </div>
 
@@ -1164,9 +1440,9 @@ placeholder="在这里输入临时内容……
                 <button class="btn primary btn-sync-caret" id="syncCaret" type="button"
                         aria-haspopup="menu" aria-expanded="false" aria-controls="syncMenu"
                         title="更多同步方式：上传 / 下载" aria-label="更多同步方式">
-<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                          stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
-                         aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
 
                 <div class="sync-menu" id="syncMenu" role="menu" aria-label="更多同步方式">
@@ -1186,11 +1462,11 @@ placeholder="在这里输入临时内容……
 
 <!-- 冲突选择弹窗：并排 diff 对比 -->
 <div class="overlay" id="conflictOverlay">
-<div class="modal conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflictTitle">
+    <div class="modal conflict-modal" role="dialog" aria-modal="true" aria-labelledby="conflictTitle">
         <div class="modal-head">
             <div>
                 <div class="modal-title" id="conflictTitle">内容不一致</div>
-                <div class="modal-sub" id="conflictSub">云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。</div>
+<div class="modal-sub" id="conflictSub">云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。</div>
             </div>
         </div>
 
@@ -1206,13 +1482,13 @@ placeholder="在这里输入临时内容……
         </div>
         <div class="conflict-actions">
             <button class="btn small" id="useLocalBtn" type="button">用本地覆盖云端</button>
-<button class="btn small" id="useCloudBtn" type="button">用云端覆盖本地</button>
+            <button class="btn small" id="useCloudBtn" type="button">用云端覆盖本地</button>
         </div>
 
         <div class="diff-grid">
             <div class="diff-pane">
                 <div class="diff-pane-head">
-                    <span>云端</span>
+<span>云端</span>
                     <span class="diff-pane-stat" id="cloudStat"></span>
                 </div>
                 <div class="diff-pane-body" id="cloudPreview"></div>
@@ -1234,33 +1510,16 @@ placeholder="在这里输入临时内容……
     </div>
 </div>
 
-<!-- 切换数据源确认弹窗 -->
-<div class="overlay" id="switchOverlay">
-<div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="switchTitle">
-        <div class="modal-head">
-            <div>
-                <div class="modal-title" id="switchTitle">切换数据源</div>
-                <div class="modal-sub" id="switchSub"></div>
-            </div>
-        </div>
-        <div class="confirm-copy" id="switchBody"></div>
-        <div class="modal-foot">
-            <button class="btn small" id="switchCancelBtn" type="button">取消</button>
-            <button class="btn small primary" id="switchConfirmBtn" type="button">清空并切换</button>
-        </div>
-    </div>
-</div>
-
 <!-- 连续同步失败：自动重试确认弹窗 -->
 <div class="overlay" id="retryOverlay">
     <div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="retryTitle">
         <div class="modal-head">
             <div>
                 <div class="modal-title" id="retryTitle">云端同步连续失败</div>
-                <div class="modal-sub" id="retrySub"></div>
+<div class="modal-sub" id="retrySub"></div>
             </div>
         </div>
-<div class="confirm-copy" id="retryBody"></div>
+        <div class="confirm-copy" id="retryBody"></div>
         <div class="modal-foot">
             <button class="btn small" id="retryCancelBtn" type="button">暂不</button>
             <button class="btn small primary" id="retryAcceptBtn" type="button">自动重试直到成功</button>
@@ -1280,16 +1539,48 @@ placeholder="在这里输入临时内容……
         </div>
         <div class="history-body" id="historyBody">
             <div class="history-list" id="historyList" role="listbox" aria-label="历史版本列表"></div>
-            <div class="history-detail">
+<div class="history-detail">
                 <div class="history-detail-head">
-<div class="history-detail-title" id="historyDetailTitle">版本详情</div>
+                    <div class="history-detail-title" id="historyDetailTitle">版本详情</div>
                     <div class="history-detail-time" id="historyDetailTime"></div>
                 </div>
+                <div class="history-view-bar">
+                    <div class="diff-modes" role="group" aria-label="历史版本查看方式">
+                        <button class="diff-mode-btn active" id="historyTextViewBtn" type="button" aria-pressed="true">文本</button>
+                        <button class="diff-mode-btn" id="historyDiffViewBtn" type="button" aria-pressed="false"
+                                disabled title="与当前版本逐行对比">对比当前</button>
+                    </div>
+                    <div class="history-diff-controls" id="historyDiffControls" hidden>
+                        <div class="diff-modes" role="group" aria-label="差异显示方式">
+                            <button class="diff-mode-btn active" id="historyDiffAllBtn" type="button" aria-pressed="true">全部显示</button>
+<button class="diff-mode-btn" id="historyDiffOnlyBtn" type="button" aria-pressed="false">仅看差异</button>
+                        </div>
+                        <span class="diff-summary" id="historyDiffSummary"></span>
+                    </div>
+                </div>
                 <div class="history-content" id="historyContent" tabindex="0"></div>
+                <div class="history-diff" id="historyDiff" hidden>
+                    <div class="diff-grid">
+                        <div class="diff-pane">
+                            <div class="diff-pane-head">
+                                <span>所选历史版本</span>
+                                <span class="diff-pane-stat" id="historyDiffLeftStat"></span>
+                            </div>
+                            <div class="diff-pane-body" id="historyDiffLeft"></div>
+                        </div>
+                        <div class="diff-pane">
+                            <div class="diff-pane-head">
+                                <span>当前版本</span>
+<span class="diff-pane-stat" id="historyDiffRightStat"></span>
+                            </div>
+                            <div class="diff-pane-body" id="historyDiffRight"></div>
+                        </div>
+                    </div>
+                </div>
                 <div class="history-detail-foot">
                     <span class="history-readonly">只读预览；恢复前会二次确认</span>
                     <div class="history-detail-actions">
-                        <button class="btn small" id="historyCopyBtn" type="button">复制此版本</button>
+                        <button class="btn small" id="historyCopyBtn" type="button" title="复制所选版本的完整文本">复制此版本</button>
                         <button class="btn small primary" id="historyRestoreBtn" type="button" disabled>当前版本</button>
                     </div>
                 </div>
@@ -1299,7 +1590,7 @@ placeholder="在这里输入临时内容……
             <div id="historyStateText"></div>
             <button class="btn small" id="historyRetryBtn" type="button">重新加载</button>
         </div>
-    </div>
+</div>
 </div>
 
 <!-- 恢复历史版本确认弹窗 -->
@@ -1325,11 +1616,11 @@ placeholder="在这里输入临时内容……
         <div class="modal-head">
             <div>
                 <div class="modal-title" id="aboutTitle">关于 SyncText</div>
-                <div class="modal-sub">版本 v26.12.15</div>
-</div>
+<div class="modal-sub">版本 v26.12.28</div>
+            </div>
         </div>
         <div class="about-body">
-            <p>轻量临时文本同步工具，支持 Supabase / JSONBin 双数据源。</p>
+            <p>轻量纯文本同步工具，数据存储于 Supabase。</p>
             <p class="about-github"><span>GitHub 主页</span><a href="https://github.com/ThemanRonin/themanronin.github.io" id="aboutGithubLink" target="_blank" rel="noopener noreferrer">ThemanRonin/themanronin.github.io</a></p>
             <p class="about-keys"><span>Ctrl / Cmd + S</span> 保存当前内容<br><span>Ctrl / Cmd + Enter</span> 云同步</p>
         </div>
@@ -1351,28 +1642,17 @@ placeholder="在这里输入临时内容……
     const $ = function (id) { return document.getElementById(id); };
 
     /* ============================================================
-       传输方式配置（密钥按需求硬编码，仅用于临时文本传输）
-============================================================ */
-    const BACKEND_SUPABASE = 'supabase';
-    const BACKEND_JSONBIN  = 'jsonbin';
-    const BACKEND_LABELS   = { supabase: 'Supabase', jsonbin: 'JSONBin' };
-
-    /* Supabase：Publishable Key 可放在前端；数据表与 RLS 策略见交付说明 */
+Supabase 配置
+       ============================================================ */
     const SUPABASE_URL    = 'https://vfpukyfdtxexxrqhprpb.supabase.co';
     const SUPABASE_KEY    = 'sb_publishable_1fUL7uS-5uyoe3DJ5FQZhA_yfNF5FBR';
     const SUPABASE_TABLE  = 'synctext';
     const SUPABASE_ROW_ID = 'main';
     const SUPABASE_API    = SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE;
 
-    /* JSONBin：原有传输配置保持不变 */
-    const BIN_ID      = '6ad3130dac6210605a392fc1';
-    const ACCESS_KEY  = '$2a$10$OH.5eWnz3mflLI45mtYKouNkL9nrKIaAveu37K.KKpThlGhjaHdCG';
-    const JSONBIN_API = 'https://api.jsonbin.io/v3/b/' + BIN_ID;
-
     const REQUEST_TIMEOUT = 5000;               // 单次请求超时（毫秒）
     const READY_MAX_AGE   = 30000;              // 就绪缓存有效期（毫秒）
-    const CLOUD_LIMIT_SUPABASE = 1024 * 1024;   // Supabase 单次同步记录上限（按压缩后的记录计）
-const CLOUD_LIMIT_JSONBIN  = 100 * 1024;    // JSONBin 单次同步记录上限
+    const CLOUD_LIMIT     = 1024 * 1024;        // 单条同步记录上限（按压缩后的记录计）
     const AUTO_SAVE_INTERVAL = 10000;           // 自动保存间隔：10 秒
     const REALTIME_SAVE_DELAY = 1000;           // 实时保存防抖：1000 毫秒
     const AUTO_RETRY_DELAY = 3000;              // 自动重试间隔
@@ -1380,25 +1660,18 @@ const CLOUD_LIMIT_JSONBIN  = 100 * 1024;    // JSONBin 单次同步记录上限
     const HISTORY_LIMIT = 5;                    // 历史记录最多保留 5 个版本
     const HISTORY_THROTTLE_MS = 10 * 60 * 1000; // 自动保存至少间隔 10 分钟才写入历史版本
     const REALTIME_PREF_KEY = 'synctext_realtime_save_v1';
-    const LOCAL_DRAFT_KEY = 'synctext_local_draft_v1';
-
-    let currentBackend = BACKEND_SUPABASE;      // 默认使用 Supabase，不做本地持久化
-
-    function cloudLimit() {
-        return currentBackend === BACKEND_SUPABASE ? CLOUD_LIMIT_SUPABASE : CLOUD_LIMIT_JSONBIN;
-    }
+const LOCAL_DRAFT_KEY = 'synctext_local_draft_v1';
 
     /* ============================================================
        DOM
        ============================================================ */
     const editor          = $('editor');
     const resizeHandle    = $('resizeHandle');
-const syncBtn         = $('syncBtn');
+    const syncBtn         = $('syncBtn');
     const syncCaret       = $('syncCaret');
     const syncMenu        = $('syncMenu');
     const uploadBtn       = $('uploadBtn');
     const downloadBtn     = $('downloadBtn');
-    const backendSelect   = $('backendSelect');
     const realtimeSave    = $('realtimeSave');
     const saveStatus      = $('saveStatus');
     const historyBtn      = $('historyBtn');
@@ -1407,43 +1680,55 @@ const syncBtn         = $('syncBtn');
     const syncState       = $('syncState');
     const conflictOverlay = $('conflictOverlay');
     const conflictError   = $('conflictError');
-    const switchOverlay   = $('switchOverlay');
     const retryOverlay    = $('retryOverlay');
     const historyOverlay  = $('historyOverlay');
     const restoreOverlay  = $('restoreOverlay');
-    const aboutOverlay    = $('aboutOverlay');
+const aboutOverlay    = $('aboutOverlay');
     const autoRetryBar    = $('autoRetryBar');
     const autoRetryText   = $('autoRetryText');
     const autoRetryStop   = $('autoRetryStop');
-const appEl           = document.querySelector('.app');
+    const appEl           = document.querySelector('.app');
+    const outlinePanel    = $('outlinePanel');
+    const outlineBackdrop = $('outlineBackdrop');
+    const outlineTree     = $('outlineTree');
+    const outlineEmpty    = $('outlineEmpty');
+    const outlineCount    = $('outlineCount');
+    const outlineBreadcrumb = $('outlineBreadcrumb');
+    const viewFullBtn     = $('viewFullBtn');
+    const viewSectionBtn  = $('viewSectionBtn');
+    const outlineMobileBtn = $('outlineMobileBtn');
+    const outlineAddRootBtn = $('outlineAddRootBtn');
+    const outlineAddChildBtn = $('outlineAddChildBtn');
 
     /* ============================================================
        会话内状态 —— 文本内容只存在内存，刷新即失效；仅实时保存开关与高度做本地记忆
        ============================================================ */
     let baseline        = null;   // 最近一次与云端达成一致时的内容
-    let dirty           = false;  // 自最近一次同步后用户是否改动过
+let dirty           = false;  // 自最近一次同步后用户是否改动过
     let busy            = false;  // 是否有前台同步 / 保存 / 上传操作进行中
     let busyLabel       = '';     // 前台操作期间按钮文字
     let cloudUpdatedAt  = 0;      // 云端记录的最后更新时间戳
     let cloudHasContent = null;   // 云端是否有内容（null = 尚未拉取）
     let pendingCloud    = null;   // 冲突待决时暂存的云端内容（含 history）
-    let readyCloud      = null;   // 后台拉取的云端内容（含 history / fetchedAt / backend）
+    let readyCloud      = null;   // 后台拉取的云端内容（含 history / fetchedAt）
     let readyReqId      = 0;      // 就绪请求编号，用于丢弃过期响应
     let readyAbort      = null;   // 就绪请求的 AbortController，正式同步 / 切换时中断
     let conflictTimer   = null;   // 冲突弹窗打开时刷新相对时间的定时器
     let undoSnapshot    = null;   // 覆盖本地前的内容，供 Toast 撤销
     let modalReturnFocus = null;  // 弹窗打开前的焦点，关闭时归还
     let focusSeq        = 0;      // 弹窗焦点归还编号
-let syncFailCount   = 0;      // 云同步连续失败次数
+    let syncFailCount   = 0;      // 云同步连续失败次数
     let lastSyncError   = '';     // 最近一次同步失败原因
     let autoRetry       = { active: false, attempt: 0, timer: null };
     let backgroundSavePromise = null; // 后台保存（实时 / 自动）Promise
     let realtimeTimer   = null;   // 实时保存防抖定时器
-    let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
-    let pendingSwitch   = null;   // 待确认的数据源切换目标
-    let switchReqSeq    = 0;      // 数据源切换请求编号
+let saveStatusTimer = null;   // 保存状态提示自动隐藏定时器
     let historyVersions = [];     // 历史记录弹窗中的版本列表
     let historySelected = 0;      // 当前选中的历史版本
+    let historyViewMode = 'text'; // 历史版本查看方式：'text' | 'diff'
+    let historyDiffRows = [];     // 历史版本与当前版本的逐行 diff
+    let historyDiffMode = 'all';  // 历史对比显示方式：'all' | 'diff'
+    let historyDiffScrollSync = false; // 防止历史对比左右窗格滚动互相触发
     let historyReqSeq   = 0;      // 历史记录读取编号
     let pendingRestore  = null;   // 待确认恢复的历史版本
     let restoreReqSeq   = 0;      // 历史恢复请求编号
@@ -1454,7 +1739,22 @@ let syncFailCount   = 0;      // 云同步连续失败次数
     let conflictDiffStats = { changes: 0, added: 0, removed: 0 };
     let diffScrollSync = false;   // 防止左右差异窗格滚动事件互相触发
     let compressionStats = { text: null, before: 0, after: 0, supported: true };
-let compressionSeq  = 0;
+    let compressionSeq  = 0;
+    /* 最近一次从云端读取 / 写入后已知的完整版本列表（当前版在 [0]），
+供底栏按“当前内容 + 全部历史版本”的完整记录计算实际大小 */
+    let knownCloudVersions = [];
+    let knownCloudHistoryAt = 0;
+    let knownCloudManual = false;
+    let knownCloudBytes = 0;
+    let knownCloudCompressed = false;
+
+    /* 纯文本 Org 风格大纲：fullText 始终是唯一完整数据源，章节视图只是它的一个切片 */
+    let fullText = '';                 // 完整纯文本（同步 / 草稿 / 历史 / Diff 都只读写它）
+    let viewMode = 'full';             // 'full' | 'section'
+    let selectedHeadingLine = null;    // 当前选中的标题行号（0 起）
+    let sectionRange = null;           // 当前章节视图在 fullText 中的范围 { start, end }
+    let outlineState = { flat: [], roots: [] };
+    const outlineCollapsed = new Set();
 
     /* ============================================================
        小工具
@@ -1467,7 +1767,7 @@ let compressionSeq  = 0;
     function hideToast() {
         toastEl.classList.remove('show');
         clearTimeout(toastTimer);
-        toastTimer = null;
+toastTimer = null;
     }
 
     /* action 可选：{ label, run }，用于「覆盖后可撤销」这类一次性操作 */
@@ -1485,7 +1785,7 @@ let compressionSeq  = 0;
             toastEl.classList.add('has-action');
         } else {
             toastActionEl.hidden = true;
-toastActionEl.onclick = null;
+            toastActionEl.onclick = null;
             toastEl.classList.remove('has-action');
         }
 
@@ -1500,7 +1800,7 @@ toastActionEl.onclick = null;
     function fmtTime(ts) {
         if (!ts) return '';
         const d = new Date(ts);
-        if (isNaN(d.getTime())) return '';
+if (isNaN(d.getTime())) return '';
         return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
                ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
     }
@@ -1515,7 +1815,7 @@ toastActionEl.onclick = null;
     /* 相对时间分段：1 分钟内返回 null（显示「刚刚」） */
     function relativeParts(ts) {
         const diff = Math.max(0, Date.now() - Number(ts));
-if (diff < 60000) return null;
+        if (diff < 60000) return null;
         const totalMin = Math.floor(diff / 60000);
         const days = Math.floor(totalMin / 1440);
         const hours = Math.floor((totalMin % 1440) / 60);
@@ -1525,7 +1825,7 @@ if (diff < 60000) return null;
         if (days > 0 || hours > 0) parts.push(hours + '小时');
         parts.push(mins + '分钟');
         return parts;
-    }
+}
 
     /* 相对时间（用于弹窗）：刚刚 / X分钟前 / X小时X分钟前 / X天X小时X分钟前 */
     function fmtRelative(ts) {
@@ -1547,19 +1847,18 @@ if (diff < 60000) return null;
     }
 
     /* 按钮禁用态与文字统一由 busy / 自动重试状态决定 */
-function refreshBusyUI() {
+    function refreshBusyUI() {
         const locked = busy || autoRetry.active;
         syncBtn.disabled = locked;
         syncBtn.textContent = busy ? (busyLabel || '同步中…') : (autoRetry.active ? '自动重试中…' : '云同步');
         uploadBtn.disabled = locked;
         downloadBtn.disabled = locked;
         syncCaret.disabled = locked;
-        backendSelect.disabled = locked;
         historyBtn.disabled = locked;
     }
 
     function setBusy(on, label) {
-        busyLabel = on ? (label || '同步中…') : '';
+busyLabel = on ? (label || '同步中…') : '';
         refreshBusyUI();
         if (!on) scheduleRealtimeSave();
     }
@@ -1574,7 +1873,7 @@ function refreshBusyUI() {
         saveStatus.classList.toggle('show', !!text);
         if (text && autoHideMs) {
             saveStatusTimer = setTimeout(function () {
-saveStatusTimer = null;
+                saveStatusTimer = null;
                 if (saveStatus.dataset.state === 'saved') {
                     saveStatus.classList.remove('show');
                     saveStatus.textContent = '';
@@ -1588,7 +1887,7 @@ saveStatusTimer = null;
     function byteLength(text) {
         try {
             return new TextEncoder().encode(text).length;
-        } catch (e) {
+} catch (e) {
             try {
                 return new Blob([text]).size;
             } catch (e2) {
@@ -1609,7 +1908,7 @@ saveStatusTimer = null;
             unit = ' MB';
         }
         return num.replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1') + unit;
-}
+    }
 
     function countLines(text) {
         if (!text) return 0;
@@ -1625,7 +1924,7 @@ saveStatusTimer = null;
             cloudMeta.textContent = '云端暂无内容';
         } else if (cloudUpdatedAt) {
             cloudMeta.textContent = '云端更新于 ' + fmtTime(cloudUpdatedAt) + ' · ' + fmtRelativeUpdate(cloudUpdatedAt);
-        } else if (cloudHasContent) {
+} else if (cloudHasContent) {
             cloudMeta.textContent = '云端有内容 · 时间未知';
         } else {
             cloudMeta.textContent = '';
@@ -1640,7 +1939,7 @@ saveStatusTimer = null;
         if (after < before) {
             const pct = Math.max(1, Math.round((1 - after / before) * 100));
             return b + '/' + a + '(↓' + pct + '%)';
-}
+        }
         if (after > before) {
             const pct = Math.max(1, Math.round((after / before - 1) * 100));
             return b + '/' + a + '(↑' + pct + '%)';
@@ -1648,61 +1947,478 @@ saveStatusTimer = null;
         return b + '/' + a + '(0%)';
     }
 
-    function renderMeta() {
-        const v = editor.value;
-        let line = v.length + ' 字符 · ' + countLines(v) + ' 行';
+    /* ============================================================
+       纯文本 Org 风格大纲
+       行首连续 * 数量即层级（* 母项、** 子项），标题范围持续到
+       下一个同级或更高级标题之前。目录只是 fullText 的解析视图，
+       不新增任何存储字段，也不改变云端记录格式。
+       ============================================================ */
+function getDocText() {
+        return fullText;
+    }
 
-        if (!v) {
+    function setDocText(text) {
+        fullText = text == null ? '' : String(text);
+        viewMode = 'full';
+        selectedHeadingLine = null;
+        sectionRange = null;
+        editor.value = fullText;
+        renderOutline();
+    }
+
+    function parseOutlineTree(text) {
+        const lines = text.split('\n');
+        const flat = [];
+        const roots = [];
+        const stack = [];
+        let pos = 0;
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            const lineStart = pos;
+            const m = /^(\*+)[ \t]+(.*)$/.exec(line);
+            if (m) {
+                const level = m[1].length;
+                const title = m[2].trim() || '未命名';
+                while (stack.length && stack[stack.length - 1].level >= level) {
+                    stack.pop().end = lineStart;
+                }
+                const parent = stack.length ? stack[stack.length - 1] : null;
+                const node = {
+level: level,
+                    title: title,
+                    line: i,
+                    start: lineStart,
+                    headingEnd: lineStart + line.length,
+                    end: text.length,
+                    parent: parent,
+                    children: [],
+                    depth: 0,
+                    path: ''
+                };
+                if (parent) parent.children.push(node);
+                else roots.push(node);
+                flat.push(node);
+                stack.push(node);
+            }
+            pos += line.length + 1;
+        }
+
+        (function walk(list, depth, prefix) {
+            for (let i = 0; i < list.length; i++) {
+                const n = list[i];
+                n.depth = depth;
+                n.path = prefix ? prefix + '.' + i : String(i);
+                walk(n.children, depth + 1, n.path);
+            }
+        })(roots, 0, '');
+
+        return { flat: flat, roots: roots };
+    }
+
+    function outlineBreadcrumbText(node) {
+const parts = [];
+        let cur = node;
+        while (cur) {
+            parts.unshift(cur.title);
+            cur = cur.parent;
+        }
+        return parts.join(' / ');
+    }
+
+    function updateViewBar() {
+        const hasNodes = outlineState.flat.length > 0;
+        const inSection = viewMode === 'section' && selectedHeadingLine !== null;
+
+        viewFullBtn.classList.toggle('active', !inSection);
+        viewFullBtn.setAttribute('aria-pressed', !inSection ? 'true' : 'false');
+        viewSectionBtn.classList.toggle('active', inSection);
+        viewSectionBtn.setAttribute('aria-pressed', inSection ? 'true' : 'false');
+        viewSectionBtn.disabled = !inSection && !hasNodes;
+
+        let label = '全文';
+        if (inSection) {
+            const node = outlineState.flat.find(function (n) { return n.line === selectedHeadingLine; });
+            label = node ? outlineBreadcrumbText(node) : '当前章节';
+            outlineBreadcrumb.title = label;
+        } else {
+            label = hasNodes ? '全文 · ' + outlineState.flat.length + ' 个条目' : '全文';
+outlineBreadcrumb.title = '正在编辑完整纯文本';
+        }
+        outlineBreadcrumb.textContent = label;
+    }
+
+    function renderOutline() {
+        outlineState = parseOutlineTree(fullText);
+        const hasNodes = outlineState.flat.length > 0;
+        outlineCount.textContent = hasNodes ? outlineState.flat.length + ' 项' : '';
+        outlineEmpty.hidden = hasNodes;
+        outlineTree.hidden = !hasNodes;
+        outlineTree.textContent = '';
+
+        function appendNodes(nodes, container) {
+            nodes.forEach(function (node) {
+                const hasChildren = node.children.length > 0;
+                const collapsed = outlineCollapsed.has(node.path);
+                const isActive = viewMode === 'section' && selectedHeadingLine === node.line;
+
+                const row = document.createElement('div');
+                row.className = 'outline-row';
+                row.style.paddingLeft = (node.depth * 12) + 'px';
+                row.setAttribute('role', 'treeitem');
+                row.setAttribute('aria-level', String(node.depth + 1));
+if (hasChildren) row.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+
+                const caret = document.createElement('button');
+                caret.type = 'button';
+                caret.className = 'outline-caret' + (hasChildren ? '' : ' is-empty');
+                caret.textContent = hasChildren ? (collapsed ? '▸' : '▾') : '•';
+                if (hasChildren) {
+                    caret.setAttribute('aria-label', collapsed ? '展开子项' : '收起子项');
+                    caret.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        if (outlineCollapsed.has(node.path)) outlineCollapsed.delete(node.path);
+                        else outlineCollapsed.add(node.path);
+                        renderOutline();
+                    });
+                } else {
+                    caret.tabIndex = -1;
+                    caret.setAttribute('aria-hidden', 'true');
+                }
+                row.appendChild(caret);
+const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'outline-node' + (isActive ? ' active' : '');
+                btn.title = node.title;
+                btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'outline-node-title';
+                titleSpan.textContent = node.title;
+                btn.appendChild(titleSpan);
+                btn.addEventListener('click', function () {
+                    openOutlineTarget(node);
+                });
+                row.appendChild(btn);
+                container.appendChild(row);
+
+                if (hasChildren && !collapsed) {
+                    const childWrap = document.createElement('div');
+                    childWrap.setAttribute('role', 'group');
+                    appendNodes(node.children, childWrap);
+                    container.appendChild(childWrap);
+}
+            });
+        }
+
+        if (hasNodes) appendNodes(outlineState.roots, outlineTree);
+        updateViewBar();
+    }
+
+    function openOutlineDrawer() {
+        outlinePanel.classList.add('open');
+        outlineBackdrop.hidden = false;
+        outlineMobileBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeOutlineDrawer() {
+        if (!outlinePanel.classList.contains('open')) return;
+        outlinePanel.classList.remove('open');
+        outlineBackdrop.hidden = true;
+        outlineMobileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function openOutlineTarget(node) {
+        /* 以当前 fullText 重新解析，避免 120ms 统计防抖期间点到旧范围 */
+        const fresh = parseOutlineTree(fullText);
+        const target = fresh.flat.find(function (n) {
+            return n.line === node.line && n.level === node.level;
+        }) || fresh.flat.find(function (n) { return n.line === node.line; });
+        if (!target) {
+            renderOutline();
+            return;
+}
+        selectedHeadingLine = target.line;
+        viewMode = 'section';
+        sectionRange = { start: target.start, end: target.end };
+        editor.value = fullText.slice(target.start, target.end);
+        editor.scrollTop = 0;
+        renderOutline();
+        closeOutlineDrawer();
+    }
+
+    function showFullView() {
+        viewMode = 'full';
+        selectedHeadingLine = null;
+        sectionRange = null;
+        editor.value = fullText;
+        editor.scrollTop = 0;
+        renderOutline();
+    }
+
+    function insertOutlineHeading(addChild) {
+        let parent = null;
+        if (addChild) {
+            if (selectedHeadingLine === null) {
+                toast('请先在左侧目录中选择一个母项');
+                return;
+            }
+            const current = parseOutlineTree(fullText);
+            parent = current.flat.find(function (n) { return n.line === selectedHeadingLine; }) || null;
+            if (!parent) {
+                toast('请先在左侧目录中选择一个母项');
+                return;
+            }
+}
+
+        const level = parent ? Math.min(parent.level + 1, 12) : 1;
+        const title = addChild ? '新建子项' : '新建母项';
+        let insertPos;
+        let prefix = '';
+        let suffix = '';
+
+        if (parent) {
+            insertPos = parent.end;
+            if (insertPos > 0 && fullText.charAt(insertPos - 1) !== '\n') prefix = '\n';
+            if (insertPos < fullText.length) suffix = '\n';
+            const block = prefix + '*'.repeat(level) + ' ' + title + '\n' + suffix;
+            fullText = fullText.slice(0, insertPos) + block + fullText.slice(insertPos);
+            insertPos += prefix.length;
+        } else {
+            let sep = '';
+            if (fullText.length) {
+                if (!/\n$/.test(fullText)) sep = '\n\n';
+                else if (!/\n\n$/.test(fullText)) sep = '\n';
+            }
+            insertPos = fullText.length + sep.length;
+            fullText += sep + '* ' + title + '\n';
+        }
+
+        const tree = parseOutlineTree(fullText);
+        const target = tree.flat.find(function (n) { return n.start === insertPos; });
+if (!target) {
+            refreshMetaNow();
+            return;
+        }
+
+        /* 确保新条目及其所有祖先都处于展开状态 */
+        tree.flat.forEach(function (n) {
+            if (n.start <= target.start && n.end >= target.start) outlineCollapsed.delete(n.path);
+        });
+
+        selectedHeadingLine = target.line;
+        viewMode = 'section';
+        sectionRange = { start: target.start, end: target.end };
+        editor.value = fullText.slice(target.start, target.end);
+        editor.scrollTop = 0;
+        outlineState = tree;
+        dirty = true;
+        undoSnapshot = null;
+        if (toastEl.classList.contains('has-action')) hideToast();
+        renderOutline();
+        scheduleMeta();
+        scheduleRealtimeSave();
+        scheduleLocalDraftSave();
+        closeOutlineDrawer();
+
+        /* 选中占位标题文字，直接输入即可改名 */
+        try {
+            const titleStart = target.level + 1;
+            editor.focus();
+            editor.setSelectionRange(titleStart, titleStart + target.title.length);
+} catch (e) { /* 忽略 */ }
+    }
+
+    /* 文本插入光标的位置（不是鼠标指针）；若有选区则取当前活动端 */
+    function getEditorCaretIndex() {
+        const start = typeof editor.selectionStart === 'number' ? editor.selectionStart : fullText.length;
+        const end = typeof editor.selectionEnd === 'number' ? editor.selectionEnd : start;
+        if (start !== end && editor.selectionDirection === 'backward') return start;
+        return end;
+    }
+
+    /* 取光标之前（含光标处）最近的标题作为当前章节；
+       标题下的正文、空行和更深层的子项都归属于这个最近的标题 */
+    function findSectionAtCaret(tree, caret) {
+        let target = null;
+        for (let i = 0; i < tree.flat.length; i++) {
+            const node = tree.flat[i];
+            if (node.start > caret) break;
+            target = node;
+        }
+        return target;
+    }
+
+    function handleViewSectionClick() {
+        if (viewMode === 'section' && sectionRange) return;
+        const tree = parseOutlineTree(fullText);
+        if (!tree.flat.length) {
+            toast('请先在正文中用“* 标题”添加目录');
+            return;
+}
+        const caret = Math.max(0, Math.min(getEditorCaretIndex(), fullText.length));
+        const target = findSectionAtCaret(tree, caret);
+        if (!target) {
+            toast('光标前没有章节，请把光标放到章节内容中');
+            return;
+        }
+        openOutlineTarget(target);
+    }
+
+    function renderMeta() {
+        renderOutline();
+        const v = getDocText();
+        let line = v.length + ' 字符 · ' + countLines(v) + ' 行';
+        const hasStatsData = v !== '' || knownCloudVersions.length > 0 || knownCloudBytes > 0;
+
+        if (!hasStatsData) {
             line += ' · ' + compressionSummary(0, 0, !!COMPRESSION_FORMAT);
-            metaText.title = '压缩前大小/压缩后大小';
-        } else if (compressionStats.text !== v) {
+            metaText.title = '原始文本总大小/云端完整记录大小';
+        } else if (!compressionStatsFresh(v)) {
             line += ' · 正在计算…';
-            metaText.title = '正在计算压缩前后大小';
+            metaText.title = '正在计算完整记录大小';
         } else if (!compressionStats.supported) {
             line += ' · ' + compressionSummary(compressionStats.before, compressionStats.after, false);
-            metaText.title = '当前浏览器不支持压缩，显示原始大小/压缩后大小';
-        } else {
+            metaText.title = '未使用压缩，显示原始文本总大小/云端完整记录大小';
+} else {
             line += ' · ' + compressionSummary(compressionStats.before, compressionStats.after, true);
-            metaText.title = '压缩前大小/压缩后大小（↓ 节省比例，↑ 增大比例）';
+            metaText.title = '原始文本总大小/云端完整记录大小（含全部历史版本、压缩、Base64 与元数据；↓ 节省比例，↑ 增大比例）';
         }
-metaText.textContent = line;
+        metaText.textContent = line;
         renderCloudMeta();
     }
 
-    async function measureCompression(text) {
-        const raw = new TextEncoder().encode(text);
-        if (!COMPRESSION_FORMAT) {
-            return { text: text, before: raw.length, after: raw.length, supported: false };
+    function snapshotCompressionSource() {
+        return {
+            cloudVersions: knownCloudVersions.map(function (v) {
+                return { text: v.text, updatedAt: v.updatedAt || 0 };
+            }),
+            cloudHistoryAt: knownCloudHistoryAt,
+            cloudManual: knownCloudManual,
+            cloudBytes: knownCloudBytes,
+            cloudCompressed: knownCloudCompressed
+        };
+    }
+
+    function compressionStatsFresh(text) {
+        const s = compressionStats;
+        if (!s || s.text !== text) return false;
+        if (s.cloudBytes !== knownCloudBytes ||
+            s.cloudHistoryAt !== knownCloudHistoryAt ||
+            s.cloudManual !== knownCloudManual ||
+            s.cloudCompressed !== knownCloudCompressed) return false;
+const a = s.cloudVersions || [];
+        const b = knownCloudVersions;
+        if (a.length !== b.length) return false;
+        for (let i = 0; i < b.length; i++) {
+            if (a[i].text !== b[i].text ||
+                (a[i].updatedAt || 0) !== (b[i].updatedAt || 0)) return false;
         }
-        const compressed = await compressBytes(COMPRESSION_FORMAT, raw);
-        return { text: text, before: raw.length, after: compressed.length, supported: true };
+        return true;
+    }
+
+    /* 云端已知状态 → buildRecordData 需要的 previous 结构 */
+    function previousFromCompressionSource(source) {
+        if (!source.cloudVersions.length) return null;
+        return {
+            text: source.cloudVersions[0].text,
+            updatedAt: source.cloudVersions[0].updatedAt || 0,
+            history: source.cloudVersions.slice(1).map(function (v) {
+                return { text: v.text, updatedAt: v.updatedAt || 0 };
+            }),
+            historyAt: source.cloudHistoryAt || source.cloudVersions[0].updatedAt || 0,
+            manual: source.cloudManual
+        };
+    }
+
+    /* 统计口径：
+       before = 当前内容 + 历史版本（去重后完整版本包）的 UTF-8 原始文本总字节数
+       after  = 云端完整记录 JSON 的实际 UTF-8 字节数
+（含合并压缩后的 Base64、updatedAt / historyAt / manual 与版本时间戳）
+       若当前内容与云端最新版本一致，直接采用最近一次真实云端记录的大小，
+       连旧版 v2 分版本压缩记录的元数据与 Base64 开销也会如实计入。 */
+    async function measureCompression(text, source) {
+        source = source || snapshotCompressionSource();
+        const cloudVersions = source.cloudVersions;
+
+        if (cloudVersions.length && text === cloudVersions[0].text && source.cloudBytes > 0) {
+            const before = cloudVersions.reduce(function (sum, item) {
+                return sum + byteLength(item.text);
+            }, 0);
+            return {
+                text: text,
+                before: before,
+                after: source.cloudBytes,
+                supported: source.cloudCompressed,
+                cloudVersions: cloudVersions,
+                cloudHistoryAt: source.cloudHistoryAt,
+                cloudManual: source.cloudManual,
+                cloudBytes: source.cloudBytes,
+                cloudCompressed: source.cloudCompressed
+            };
+}
+
+        const data = await buildRecordData(text, previousFromCompressionSource(source));
+        const before = data.versions.reduce(function (sum, item) {
+            return sum + byteLength(item.text);
+        }, 0);
+        const after = byteLength(JSON.stringify(data.record));
+        return {
+            text: text,
+            before: before,
+            after: after,
+            supported: !!(data.record.c && data.record.d),
+            cloudVersions: cloudVersions,
+            cloudHistoryAt: source.cloudHistoryAt,
+            cloudManual: source.cloudManual,
+            cloudBytes: source.cloudBytes,
+            cloudCompressed: source.cloudCompressed
+        };
     }
 
     async function refreshCompression(text) {
         const seq = ++compressionSeq;
-        if (!text) {
-            compressionStats = { text: '', before: 0, after: 0, supported: !!COMPRESSION_FORMAT };
+        const source = snapshotCompressionSource();
+        const hasData = text !== '' || source.cloudVersions.length > 0 || source.cloudBytes > 0;
+        if (!hasData) {
+            compressionStats = {
+                text: '',
+before: 0,
+                after: 0,
+                supported: !!COMPRESSION_FORMAT,
+                cloudVersions: source.cloudVersions,
+                cloudHistoryAt: source.cloudHistoryAt,
+                cloudManual: source.cloudManual,
+                cloudBytes: source.cloudBytes,
+                cloudCompressed: source.cloudCompressed
+            };
             renderMeta();
             return;
         }
-        if (!COMPRESSION_FORMAT) {
-            const b = byteLength(text);
-            compressionStats = { text: text, before: b, after: b, supported: false };
-            renderMeta();
-            return;
-        }
-        if (compressionStats.text !== text) {
-compressionStats = { text: null, before: 0, after: 0, supported: true };
+        if (!compressionStatsFresh(text)) {
+            compressionStats = Object.assign({}, compressionStats, { text: null });
         }
         renderMeta();
         try {
-            const stats = await measureCompression(text);
+            const stats = await measureCompression(text, source);
             if (seq !== compressionSeq) return;
             compressionStats = stats;
         } catch (e) {
             if (seq !== compressionSeq) return;
-            const b = byteLength(text);
-            compressionStats = { text: text, before: b, after: b, supported: false };
+            let rawTotal = byteLength(text);
+            source.cloudVersions.forEach(function (v) {
+                if (v.text !== text) rawTotal += byteLength(v.text);
+            });
+compressionStats = {
+                text: text,
+                before: rawTotal,
+                after: rawTotal,
+                supported: false,
+                cloudVersions: source.cloudVersions,
+                cloudHistoryAt: source.cloudHistoryAt,
+                cloudManual: source.cloudManual,
+                cloudBytes: source.cloudBytes,
+                cloudCompressed: source.cloudCompressed
+            };
         }
         renderMeta();
     }
@@ -1713,19 +2429,19 @@ compressionStats = { text: null, before: 0, after: 0, supported: true };
         if (metaTimer) clearTimeout(metaTimer);
         metaTimer = setTimeout(function () {
             metaTimer = null;
-            refreshCompression(editor.value);
+            refreshCompression(getDocText());
         }, 120);
     }
 
     function refreshMetaNow() {
         if (metaTimer) { clearTimeout(metaTimer); metaTimer = null; }
-        refreshCompression(editor.value);
+        refreshCompression(getDocText());
     }
 
     function previewText(t) {
         const MAX = 420;
-if (t.length <= MAX) return t || '（空）';
-        return t.slice(0, MAX) + '\n…（共 ' + t.length + ' 字符）';
+        if (t.length <= MAX) return t || '（空）';
+return t.slice(0, MAX) + '\n…（共 ' + t.length + ' 字符）';
     }
 
     /* ============================================================
@@ -1755,8 +2471,8 @@ if (t.length <= MAX) return t || '（空）';
         let saved = null;
         try {
             const raw = localStorage.getItem(HEIGHT_KEY);
-if (raw) {
-                const n = parseInt(raw, 10);
+            if (raw) {
+const n = parseInt(raw, 10);
                 if (isFinite(n)) saved = n;
             }
         } catch (e) { /* 忽略 */ }
@@ -1818,14 +2534,20 @@ try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略
 浏览器原生 CompressionStream 目前只支持编码 gzip / deflate /
        deflate-raw，不支持 brotli。这里优先尝试 brotli（为将来预留，
        若浏览器某天支持会自动升级），否则退到 deflate-raw —— 同样
-       零依赖、CSP 兼容，对文本的压缩率接近 brotli q9。
+       零依赖、CSP 兼容。
 
-       存储格式（v2 + history，向后兼容旧版）：
+       存储格式（v3 合并压缩，向后兼容旧版）：
          {
-           v: 2, c: 'br' | 'df' | 'dl', d: '<base64>', updatedAt,
-           history: [ 之前最多 4 个旧版本，格式同上；加当前版本共 5 个 ]
+           v: 3, c: 'br' | 'df' | 'dl', d: '<base64>', updatedAt, historyAt,
+           manual?: true
          }
-       同时兼容旧明文格式：
+       d 解码后是一个 JSON 版本包：
+         [{ t: 当前版本文本, u: 时间戳 }, { t: 历史版本文本, u: 时间戳 }, ...]
+       当前版 + 最多 4 个旧版本只做一次压缩，重复文本只在压缩流里存一份。
+       浏览器没有 CompressionStream 时退回不压缩的 items 字段。
+
+       同时兼容读取旧版 v2（分版本压缩 + history）与明文格式：
+         { v: 2, c: 'br' | 'df' | 'dl', d: '<base64>', updatedAt, history: [...] }
          { text: '<明文>', updatedAt }
        ============================================================ */
     const HAS_STREAM_CODEC =
@@ -1834,13 +2556,13 @@ try { resizeHandle.releasePointerCapture(e.pointerId); } catch (err) { /* 忽略
         (typeof TextEncoder !== 'undefined') &&
         (typeof TextDecoder !== 'undefined') &&
         (typeof Blob !== 'undefined') &&
-        (typeof Response !== 'undefined');
+(typeof Response !== 'undefined');
 
     function pickCompressionFormat() {
         if (!HAS_STREAM_CODEC) return null;
         try { new CompressionStream('brotli'); return 'brotli'; } catch (e) { /* 不支持 */ }
         try { new CompressionStream('deflate-raw'); return 'deflate-raw'; } catch (e) { /* 不支持 */ }
-try { new CompressionStream('deflate'); return 'deflate'; } catch (e) { /* 不支持 */ }
+        try { new CompressionStream('deflate'); return 'deflate'; } catch (e) { /* 不支持 */ }
         return null;
     }
 
@@ -1857,7 +2579,7 @@ try { new CompressionStream('deflate'); return 'deflate'; } catch (e) { /* 不�
     }
 
     async function decompressBytes(format, bytes) {
-        const stream = new Blob([bytes]).stream()
+const stream = new Blob([bytes]).stream()
             .pipeThrough(new DecompressionStream(format));
         return new Uint8Array(await new Response(stream).arrayBuffer());
     }
@@ -1866,7 +2588,7 @@ try { new CompressionStream('deflate'); return 'deflate'; } catch (e) { /* 不�
         let binary = '';
         const chunk = 0x8000;
         for (let i = 0; i < bytes.length; i += chunk) {
-binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
         }
         return btoa(binary);
     }
@@ -1878,43 +2600,84 @@ binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
         return bytes;
     }
 
-    /* 将单个版本文本编码为云端记录片段 */
-    async function encodeVersion(text, updatedAt) {
+    function formatFromCode(code) {
+        if (code === 'br') return 'brotli';
+        if (code === 'df') return 'deflate-raw';
+        if (code === 'dl') return 'deflate';
+        return null;
+    }
+
+    function decodeError(msg) {
+        const e = new Error(msg || '云端内容解压失败');
+        e.code = 'decode';
+return e;
+    }
+
+    /* 把当前版 + 历史版本打成一个包，只压缩一次 */
+    async function encodeBundle(versions) {
+        const items = versions.map(function (v) {
+            return { t: v.text, u: Number(v.updatedAt) || 0 };
+        });
         if (COMPRESSION_FORMAT && COMPRESSION_CODE) {
-            const input = new TextEncoder().encode(text);
+            const json = JSON.stringify(items);
+            const input = new TextEncoder().encode(json);
             const compressed = await compressBytes(COMPRESSION_FORMAT, input);
             return {
                 c: COMPRESSION_CODE,
-                d: bytesToBase64(compressed),
-                updatedAt: updatedAt
+                d: bytesToBase64(compressed)
             };
         }
-        return { text: text, updatedAt: updatedAt };
+        return { items: items };
     }
 
-    /* 将云端记录片段解码为 { text, updatedAt } */
+    async function decodeBundle(record) {
+        let rawItems;
+        if (typeof record.d === 'string' && record.c) {
+            const format = formatFromCode(record.c);
+            if (!format) throw decodeError('未知压缩格式');
+            let raw;
+            try {
+                raw = await decompressBytes(format, base64ToBytes(record.d));
+            } catch (e) {
+throw decodeError('云端内容解压失败');
+            }
+            try {
+                rawItems = JSON.parse(new TextDecoder().decode(raw));
+            } catch (e) {
+                throw decodeError('云端内容格式损坏');
+            }
+        } else if (Array.isArray(record.items)) {
+            rawItems = record.items;
+        } else {
+            return null;
+        }
+        if (!Array.isArray(rawItems)) throw decodeError('云端内容格式损坏');
+
+        const out = [];
+        const seen = new Set();
+        for (let i = 0; i < rawItems.length && out.length < HISTORY_LIMIT; i++) {
+            const item = rawItems[i];
+            if (!item || typeof item.t !== 'string') continue;
+            if (seen.has(item.t)) continue;
+            seen.add(item.t);
+            out.push({ text: item.t, updatedAt: Number(item.u) || 0 });
+        }
+        return out;
+    }
+
+    /* 将单版本记录片段解码为 { text, updatedAt }（仅用于兼容旧 v2 与明文） */
     async function decodeVersion(record) {
         if (!record || typeof record !== 'object') return null;
 const updatedAt = Number(record.updatedAt) || 0;
 
         if (typeof record.d === 'string' && record.c) {
-            let format;
-            if (record.c === 'br') format = 'brotli';
-            else if (record.c === 'df') format = 'deflate-raw';
-            else if (record.c === 'dl') format = 'deflate';
-            else {
-                const e = new Error('未知压缩格式');
-                e.code = 'decode';
-                throw e;
-            }
-
+            const format = formatFromCode(record.c);
+            if (!format) throw decodeError('未知压缩格式');
             let raw;
             try {
                 raw = await decompressBytes(format, base64ToBytes(record.d));
             } catch (e) {
-                const err = new Error('云端内容解压失败');
-                err.code = 'decode';
-                throw err;
+                throw decodeError('云端内容解压失败');
             }
             return { text: new TextDecoder().decode(raw), updatedAt: updatedAt };
         }
@@ -1925,23 +2688,14 @@ const updatedAt = Number(record.updatedAt) || 0;
         return null;
     }
 
-    /* 构建待上传的 JSON 记录：当前版本 + 之前最近 4 个版本（共 5 个）
-opts.autoHistory = true 时：自动保存（实时 / 10 秒）在最近一次历史
+    /* 选出本次要保存的完整版本包：当前版本在 [0]，后面是最多 4 个旧版本。
+       opts.autoHistory = true 时：自动保存（实时 / 10 秒）在最近一次历史
        记录不足 10 分钟内不新增历史版本；手动保存不受限制。 */
-    async function buildRecordObject(text, previous, opts) {
-        const updatedAt = Date.now();
+    function selectRecordVersions(text, previous, opts) {
+        const updatedAt = (opts && Number(opts.updatedAt)) || Date.now();
         const autoHistory = !!(opts && opts.autoHistory);
-        const current = await encodeVersion(text, updatedAt);
-        const record = {
-            v: 2,
-            c: current.c,
-            d: current.d,
-            updatedAt: updatedAt
-        };
-        if (current.c === undefined) record.text = current.text;
-
         const hasPrevious = !!(previous &&
-            typeof previous.text === 'string' && previous.text.trim() !== '');
+typeof previous.text === 'string' && previous.text.trim() !== '');
         const lastHistoryAt = previous
             ? (Number(previous.historyAt) || Number(previous.updatedAt) || 0)
             : 0;
@@ -1949,19 +2703,22 @@ opts.autoHistory = true 时：自动保存（实时 / 10 秒）在最近一次�
            也必须把这一版压入历史，不能被节流吞掉 */
         const preserveManual = autoHistory && hasPrevious && previous.manual === true;
         const allowHistory = !autoHistory || !hasPrevious ||
-(updatedAt - lastHistoryAt >= HISTORY_THROTTLE_MS) || preserveManual;
-        record.historyAt = (autoHistory && hasPrevious && !allowHistory)
+            (updatedAt - lastHistoryAt >= HISTORY_THROTTLE_MS) || preserveManual;
+        const historyAt = (autoHistory && hasPrevious && !allowHistory)
             ? (lastHistoryAt || updatedAt)
             : updatedAt;
-        if (!autoHistory) record.manual = true;
+        const manual = !autoHistory;
 
         const candidates = [];
         if (previous) {
             if (allowHistory && hasPrevious) {
-                candidates.push({ text: previous.text, updatedAt: Number(previous.updatedAt) || updatedAt });
+                candidates.push({
+                    text: previous.text,
+                    updatedAt: Number(previous.updatedAt) || updatedAt
+                });
             }
             (Array.isArray(previous.history) ? previous.history : []).forEach(function (h) {
-                if (!h || typeof h.text !== 'string' || h.text.trim() === '') return;
+if (!h || typeof h.text !== 'string' || h.text.trim() === '') return;
                 /* 节流时 previous.history[0] 是即将被覆盖的当前版本，不写入历史 */
                 if (!allowHistory && h.text === previous.text) return;
                 candidates.push({ text: h.text, updatedAt: Number(h.updatedAt) || 0 });
@@ -1971,49 +2728,79 @@ opts.autoHistory = true 时：自动保存（实时 / 10 秒）在最近一次�
         const kept = [];
         const seen = [text];
         for (let i = 0; i < candidates.length && kept.length < HISTORY_LIMIT - 1; i++) {
-const c = candidates[i];
+            const c = candidates[i];
             if (seen.indexOf(c.text) !== -1) continue;
             seen.push(c.text);
             kept.push(c);
         }
 
-        if (kept.length) {
-            const encoded = await Promise.all(kept.map(async function (item) {
-                const ver = await encodeVersion(item.text, item.updatedAt || updatedAt);
-                return Object.assign({}, ver, { updatedAt: item.updatedAt || updatedAt });
-            }));
-            record.history = encoded;
+        const versions = [{ text: text, updatedAt: updatedAt }];
+        kept.forEach(function (item) {
+            versions.push({ text: item.text, updatedAt: item.updatedAt || updatedAt });
+        });
+        return {
+            updatedAt: updatedAt,
+            historyAt: historyAt,
+            manual: manual,
+            versions: versions
+        };
+    }
+async function buildRecordData(text, previous, opts) {
+        const selected = selectRecordVersions(text, previous, opts);
+        const encoded = await encodeBundle(selected.versions);
+        const record = {
+            v: 3,
+            updatedAt: selected.updatedAt,
+            historyAt: selected.historyAt
+        };
+        if (encoded.c && encoded.d !== undefined) {
+            record.c = encoded.c;
+            record.d = encoded.d;
+        } else {
+            record.items = encoded.items || [];
         }
-        return record;
+        if (selected.manual) record.manual = true;
+        return { record: record, versions: selected.versions };
     }
 
-    async function buildRecord(text, previous) {
-        return JSON.stringify(await buildRecordObject(text, previous));
+    async function buildRecordObject(text, previous, opts) {
+        return (await buildRecordData(text, previous, opts)).record;
     }
 
-    /* 解析云端记录 —— 同时兼容旧明文、新版压缩与历史版本 */
+    /* 解析云端记录 —— 兼容 v3 合并压缩、旧 v2 分版本压缩与明文 */
     async function parseRecord(record) {
         if (!record || typeof record !== 'object') return null;
 
-        const main = await decodeVersion(record);
-        if (!main) return null;
+        let versions = [];
+        let updatedAt = Number(record.updatedAt) || 0;
+if (record.v === 3 &&
+            ((typeof record.d === 'string' && record.c) || Array.isArray(record.items))) {
+            const decoded = await decodeBundle(record);
+            if (!decoded || !decoded.length) return null;
+            versions = decoded.slice(0, HISTORY_LIMIT);
+            if (!updatedAt) updatedAt = versions[0].updatedAt || 0;
+            versions[0].updatedAt = updatedAt;
+        } else {
+            const main = await decodeVersion(record);
+            if (!main) return null;
+            if (!updatedAt) updatedAt = main.updatedAt || 0;
+            versions = [{ text: main.text, updatedAt: updatedAt }];
 
-        const updatedAt = Number(record.updatedAt) || main.updatedAt || 0;
-        const versions = [{ text: main.text, updatedAt: updatedAt }];
-if (Array.isArray(record.history)) {
-            for (let i = 0; i < record.history.length && versions.length < HISTORY_LIMIT; i++) {
-                try {
-                    const h = await decodeVersion(record.history[i]);
-                    if (!h) continue;
-                    if (versions.some(function (v) { return v.text === h.text; })) continue;
-                    versions.push({ text: h.text, updatedAt: h.updatedAt || 0 });
-                } catch (ignore) { /* 单个历史版本损坏时跳过，不影响当前内容 */ }
+            if (Array.isArray(record.history)) {
+                for (let i = 0; i < record.history.length && versions.length < HISTORY_LIMIT; i++) {
+                    try {
+                        const h = await decodeVersion(record.history[i]);
+                        if (!h) continue;
+                        if (versions.some(function (v) { return v.text === h.text; })) continue;
+versions.push({ text: h.text, updatedAt: h.updatedAt || 0 });
+                    } catch (ignore) { /* 单个历史版本损坏时跳过，不影响当前内容 */ }
+                }
             }
         }
 
         const historyAt = Number(record.historyAt) || updatedAt;
         return {
-            text: main.text,
+            text: versions[0].text,
             updatedAt: updatedAt,
             history: versions,
             historyAt: historyAt,
@@ -2021,11 +2808,28 @@ if (Array.isArray(record.history)) {
         };
     }
 
+    /* 记录最近一次真实云端记录的完整版本集合，供底栏统计使用 */
+    function rememberCloudState(parsed, rawBytes, compressed) {
+        if (!parsed) return;
+        const versions = (Array.isArray(parsed.history) ? parsed.history : [])
+            .slice(0, HISTORY_LIMIT)
+            .map(function (v) {
+                return { text: v.text, updatedAt: Number(v.updatedAt) || 0 };
+            });
+        knownCloudVersions = versions;
+        knownCloudHistoryAt = Number(parsed.historyAt) || Number(parsed.updatedAt) || 0;
+        knownCloudManual = parsed.manual === true;
+knownCloudBytes = Number(rawBytes) || 0;
+        knownCloudCompressed = !!compressed;
+        compressionSeq++;
+        scheduleMeta();
+    }
+
     /* ============================================================
        网络层：统一超时 + 错误归类
        ============================================================ */
     function timedFetch(url, options, timeoutMs, externalSignal) {
-const ms = timeoutMs || REQUEST_TIMEOUT;
+        const ms = timeoutMs || REQUEST_TIMEOUT;
         let timer = null;
         let timedOut = false;
 
@@ -2041,7 +2845,7 @@ const ms = timeoutMs || REQUEST_TIMEOUT;
                     try { ctl.abort(); } catch (e) { /* 忽略 */ }
                 } else if (typeof externalSignal.addEventListener === 'function') {
                     externalSignal.addEventListener('abort', function () {
-                        try { ctl.abort(); } catch (e) { /* 忽略 */ }
+try { ctl.abort(); } catch (e) { /* 忽略 */ }
                     });
                 }
             }
@@ -2054,7 +2858,7 @@ const ms = timeoutMs || REQUEST_TIMEOUT;
 
         return fetch(url, options).then(function (r) {
             done();
-return r;
+            return r;
         }, function (err) {
             done();
             if (timedOut) {
@@ -2077,10 +2881,10 @@ return r;
 
         if (err.code === 'too_large') {
             return '内容约 ' + formatSize(err.bytes) + '，超过云端单次上限 ' +
-                formatSize(cloudLimit()) + '，请删减后再同步';
+                formatSize(CLOUD_LIMIT) + '，请删减后再同步';
         }
         if (err.code === 'decode') {
-            return '云端内容无法解析，可能已损坏';
+return '云端内容无法解析，可能已损坏';
         }
         if (err.code === 'timeout') {
             return '请求超时（' + Math.round(REQUEST_TIMEOUT / 1000) + ' 秒），请检查网络后重试';
@@ -2089,7 +2893,7 @@ return r;
 
         /* Supabase 专属错误：建表与 RLS 是最常见的首次配置问题 */
         if (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
-(err.sbMessage && /Could not find the table/i.test(err.sbMessage))) {
+            (err.sbMessage && /Could not find the table/i.test(err.sbMessage))) {
             return 'Supabase 数据表尚未创建，请先在 SQL Editor 中执行建表语句';
         }
         if (err.sbCode === '42501') {
@@ -2103,18 +2907,17 @@ return r;
         if (s === 429) return '请求过于频繁，请稍后重试（HTTP 429）';
         if (s >= 500) return '云端服务异常（HTTP ' + s + '），请稍后重试';
         if (s) return '同步失败（HTTP ' + s + '）';
-
-        return '网络不可用，请检查连接后重试';
+return '网络不可用，请检查连接后重试';
     }
 
     /* ============================================================
-       数据后端：Supabase / JSONBin
+       Supabase 数据读写
        ============================================================ */
     function supabaseHeaders(extra) {
         const headers = {
             'apikey': SUPABASE_KEY,
             'Authorization': 'Bearer ' + SUPABASE_KEY
-};
+        };
         if (extra) {
             Object.keys(extra).forEach(function (k) { headers[k] = extra[k]; });
         }
@@ -2123,7 +2926,6 @@ return r;
 
     async function supabaseHttpError(r) {
         const e = httpError(r.status);
-        e.backend = BACKEND_SUPABASE;
         try {
             const info = await r.json();
             if (info && typeof info === 'object') {
@@ -2135,13 +2937,13 @@ return r;
     }
 
     /* Supabase PostgREST：单行记录（id = main），payload 为压缩后的 JSON 对象 */
-    async function pullSupabase(signal) {
+async function pullSupabase(signal) {
         const url = SUPABASE_API + '?id=eq.' + encodeURIComponent(SUPABASE_ROW_ID) +
             '&select=payload,updated_at&limit=1';
         const r = await timedFetch(url, {
             method: 'GET',
             headers: supabaseHeaders({ 'Accept': 'application/json' }),
-cache: 'no-store'
+            cache: 'no-store'
         }, REQUEST_TIMEOUT, signal);
 
         if (!r.ok) throw await supabaseHttpError(r);
@@ -2163,18 +2965,24 @@ cache: 'no-store'
 
         if (!record.updatedAt && row.updated_at) {
             const ts = Date.parse(row.updated_at);
-            if (!isNaN(ts)) record = Object.assign({}, record, { updatedAt: ts });
+if (!isNaN(ts)) record = Object.assign({}, record, { updatedAt: ts });
         }
 
-        return await parseRecord(record);
+        const recordBytes = byteLength(JSON.stringify(record));
+        const parsed = await parseRecord(record);
+        if (parsed) {
+            rememberCloudState(parsed, recordBytes, !!(typeof record.d === 'string' && record.c));
+        }
+        return parsed;
     }
 
     async function pushSupabase(text, previous, opts) {
-        const record = await buildRecordObject(text, previous, opts);
+        const built = await buildRecordData(text, previous, opts);
+        const record = built.record;
         const payloadJson = JSON.stringify(record);
-const bytes = byteLength(payloadJson);
+        const bytes = byteLength(payloadJson);
 
-        if (bytes > cloudLimit()) {
+        if (bytes > CLOUD_LIMIT) {
             const e = new Error('内容过大');
             e.code = 'too_large';
             e.bytes = bytes;
@@ -2188,7 +2996,7 @@ const bytes = byteLength(payloadJson);
         });
 
         const r = await timedFetch(SUPABASE_API + '?on_conflict=id', {
-            method: 'POST',
+method: 'POST',
             headers: supabaseHeaders({
                 'Content-Type': 'application/json',
                 'Prefer': 'resolution=merge-duplicates,return=representation'
@@ -2198,81 +3006,31 @@ const bytes = byteLength(payloadJson);
 
         if (!r.ok) throw await supabaseHttpError(r);
         try { await r.json(); } catch (ignore) { /* 响应体仅用于结束请求 */ }
+        rememberCloudState({
+            text: text,
+            updatedAt: record.updatedAt,
+            history: built.versions,
+            historyAt: record.historyAt,
+            manual: record.manual === true
+        }, bytes, !!(record.c && record.d));
         return record;
-    }
-
-    /* JSONBin 读写（原有实现） */
-    async function pullJsonbin(signal) {
-        const r = await timedFetch(JSONBIN_API + '/latest', {
-method: 'GET',
-            headers: { 'X-Access-Key': ACCESS_KEY },
-            cache: 'no-store'
-        }, REQUEST_TIMEOUT, signal);
-
-        /* 无记录时 JSONBin 返回 404，语义上等同于「云端为空」 */
-        if (r.status === 404) return null;
-        if (!r.ok) throw httpError(r.status);
-
-        const j = await r.json();
-        return await parseRecord(j && j.record ? j.record : null);
-    }
-
-    async function pushJsonbin(text, previous, opts) {
-        const record = await buildRecordObject(text, previous, opts);
-        const body = JSON.stringify(record);
-        const bytes = byteLength(body);
-
-        if (bytes > cloudLimit()) {
-            const e = new Error('内容过大');
-            e.code = 'too_large';
-            e.bytes = bytes;
-            throw e;
-        }
-
-        const r = await timedFetch(JSONBIN_API, {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Access-Key': ACCESS_KEY
-            },
-            body: body
-}, REQUEST_TIMEOUT);
-
-        if (!r.ok) throw httpError(r.status);
-        try { await r.json(); } catch (ignore) { /* 响应体仅用于结束请求 */ }
-        return record;
-    }
-
-    function pullRemoteFor(backend, signal) {
-        return backend === BACKEND_SUPABASE
-            ? pullSupabase(signal)
-            : pullJsonbin(signal);
-    }
-
-    function pullRemote(signal) {
-        return pullRemoteFor(currentBackend, signal);
-    }
-
-    function pushRemote(text, previous, opts) {
-        return currentBackend === BACKEND_SUPABASE
-            ? pushSupabase(text, previous, opts)
-            : pushJsonbin(text, previous, opts);
     }
 
     /* 压缩后的大小检查（异步：需要先压缩） */
     async function capacityError(text, previous) {
         const body = JSON.stringify(await buildRecordObject(text, previous));
         const bytes = byteLength(body);
-        if (bytes <= cloudLimit()) return null;
+        if (bytes <= CLOUD_LIMIT) return null;
         const e = new Error('内容过大');
         e.code = 'too_large';
         e.bytes = bytes;
-        return e;
+return e;
     }
-/* 推送成功后的统一收尾 */
+
+    /* 推送成功后的统一收尾 */
     function markSynced(text, updatedAt) {
         baseline = text;
-        dirty = editor.value !== text;
+        dirty = getDocText() !== text;
         cloudHasContent = text.trim() !== '';
         cloudUpdatedAt = cloudHasContent ? (Number(updatedAt) || Date.now()) : 0;
         readyCloud = null;
@@ -2285,9 +3043,9 @@ method: 'GET',
        应用云端内容到编辑区（会覆盖本地，因此保留一份可撤销副本）
        ============================================================ */
     function applyRemote(text, ts, doneMsg) {
-        const prev = editor.value;
+        const prev = getDocText();
 
-        editor.value = text;
+        setDocText(text);
         baseline = text;
         dirty = false;
         cloudHasContent = text.trim() !== '';
@@ -2305,7 +3063,7 @@ setState('ok', '已同步');
                 label: '撤销',
                 run: function () {
                     if (!undoSnapshot) return;
-                    editor.value = undoSnapshot.text;
+                    setDocText(undoSnapshot.text);
                     undoSnapshot = null;
                     dirty = true;
                     refreshMetaNow();
@@ -2351,10 +3109,9 @@ try { readyAbort.abort(); } catch (e) { /* 忽略 */ }
             if (busy) return false;
         }
 
-        /* 就绪缓存超龄或不属于当前后端即作废，避免用过期的快照做判断 */
+        /* 就绪缓存超龄即作废，避免用过期的快照做判断 */
         if (readyCloud !== null &&
-            (readyCloud.backend !== currentBackend ||
-             (Date.now() - readyCloud.fetchedAt) >= READY_MAX_AGE)) {
+            (Date.now() - readyCloud.fetchedAt) >= READY_MAX_AGE) {
             readyCloud = null;
         }
 
@@ -2362,9 +3119,9 @@ try { readyAbort.abort(); } catch (e) { /* 忽略 */ }
            省去一次网络请求；仅「云端为空且本地有内容」必须上传时，
            才落入完整逻辑发起请求 */
         if (readyCloud !== null) {
-const rc = readyCloud;
-            const local = editor.value;
-            const localEmpty = local.trim() === '';
+            const rc = readyCloud;
+            const local = getDocText();
+const localEmpty = local.trim() === '';
             const cloudEmpty = rc.text.trim() === '';
 
             if (local === rc.text) {
@@ -2390,8 +3147,8 @@ const rc = readyCloud;
                     text: rc.text,
                     time: rc.time,
                     history: rc.history || null,
-historyAt: rc.historyAt || rc.time,
-                    manual: !!rc.manual
+                    historyAt: rc.historyAt || rc.time,
+manual: !!rc.manual
                 };
                 openConflict(rc.text, local, rc.time, 'sync');
                 setState('off', '待选择');
@@ -2423,9 +3180,10 @@ historyAt: rc.historyAt || rc.time,
         busy = true;
         setBusy(true, opts.auto ? '自动同步中…' : '同步中…');
         setState('busy', opts.auto ? '自动同步中…' : '同步中…');
-try {
-            const local     = editor.value;
-            const remote    = await pullRemote();
+
+        try {
+const local     = getDocText();
+            const remote    = await pullSupabase();
             const cloudText = (remote && typeof remote.text === 'string') ? remote.text : '';
             const cloudTime = (remote && Number(remote.updatedAt)) || 0;
             const cloudHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
@@ -2462,7 +3220,7 @@ clearLocalDraft();
                     toast('云端暂无内容');
                     return true;
                 }
-                const pushed = await pushRemote(local, remote);
+                const pushed = await pushSupabase(local, remote);
                 markSynced(local, pushed && pushed.updatedAt);
                 resetSyncFailures();
                 toast('已上传到云端');
@@ -2481,7 +3239,7 @@ if (localUntouched) {
 
             /* ④ 云端自上次同步后未改动 —— 以本地为准 */
             if (baseline !== null && cloudText === baseline) {
-                const pushed = await pushRemote(local, remote);
+                const pushed = await pushSupabase(local, remote);
                 markSynced(local, pushed && pushed.updatedAt);
                 resetSyncFailures();
                 toast('已上传到云端');
@@ -2555,8 +3313,8 @@ lastSyncError = describeError(err);
         setState('busy', '核对云端…');
 
         try {
-            const local     = editor.value;
-            const remote    = await pullRemote();
+            const local     = getDocText();
+            const remote    = await pullSupabase();
             const cloudText = (remote && typeof remote.text === 'string') ? remote.text : '';
             const cloudTime = (remote && Number(remote.updatedAt)) || 0;
             const cloudHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
@@ -2588,7 +3346,7 @@ const cloudEmpty = cloudText.trim() === '';
 
             /* ② 上传：云端为空，直接推送 */
             if (isUpload && cloudEmpty) {
-                const pushed = await pushRemote(local, remote);
+                const pushed = await pushSupabase(local, remote);
                 markSynced(local, pushed && pushed.updatedAt);
                 resetSyncFailures();
                 toast('已上传到云端');
@@ -2675,7 +3433,7 @@ if (!stillOpen && appEl) appEl.removeAttribute('aria-hidden');
        才推送，避免自动保存悄悄覆盖其他设备刚写入的内容。
        ============================================================ */
     function hasPendingLocalChanges() {
-        const v = editor.value;
+        const v = getDocText();
         return v.trim() !== '' && v !== baseline;
     }
 
@@ -2708,18 +3466,13 @@ if (!stillOpen && appEl) appEl.removeAttribute('aria-hidden');
 
         /* 后台保存接管网络请求：作废仍在进行的启动/就绪拉取，避免旧响应回写状态 */
         cancelReady();
-const backendAtStart = currentBackend;
-        const task = (async function () {
+const task = (async function () {
             setSaveStatus('saving', source === 'realtime' ? '保存中…' : '自动保存中…');
             try {
-                if (backendAtStart !== currentBackend) return false;
-
-                const remote = await pullRemote();
-                if (backendAtStart !== currentBackend) return false;
-
+                const remote = await pullSupabase();
                 const remoteText = (remote && typeof remote.text === 'string') ? remote.text : '';
                 const remoteTime = (remote && Number(remote.updatedAt)) || 0;
-                const latest = editor.value;
+                const latest = getDocText();
                 if (latest.trim() === '') return false;
 
                 /* 云端内容已与当前文本框一致 */
@@ -2730,11 +3483,11 @@ const backendAtStart = currentBackend;
                     cloudUpdatedAt = cloudHasContent ? remoteTime : 0;
                     readyCloud = null;
                     renderCloudMeta();
-setState('ok', '已同步');
+                    setState('ok', '已同步');
                     updateLocalDraftNow();
                     resetSyncFailures();
                     setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 3200);
-                    return true;
+return true;
                 }
 
                 const remoteEmpty = remoteText.trim() === '';
@@ -2749,24 +3502,21 @@ setState('ok', '已同步');
                     return false;
                 }
 
-                const pushed = await pushRemote(latest, remote, { autoHistory: true });
-                if (backendAtStart !== currentBackend) return false;
+                const pushed = await pushSupabase(latest, remote, { autoHistory: true });
 
                 baseline = latest;
-dirty = editor.value !== latest;
+                dirty = getDocText() !== latest;
                 cloudHasContent = true;
                 cloudUpdatedAt = (pushed && Number(pushed.updatedAt)) || Date.now();
                 readyCloud = null;
                 renderCloudMeta();
                 setState(dirty ? 'off' : 'ok', dirty ? '待同步' : '已同步');
-                updateLocalDraftNow();
+updateLocalDraftNow();
                 resetSyncFailures();
                 setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 3200);
                 return true;
             } catch (err) {
-                if (backendAtStart === currentBackend) {
-                    setSaveStatus('err', err && err.code === 'too_large' ? '内容过大，未自动保存' : '保存失败，稍后重试');
-                }
+                setSaveStatus('err', err && err.code === 'too_large' ? '内容过大，未自动保存' : '保存失败，稍后重试');
                 return false;
             }
         })();
@@ -2774,9 +3524,9 @@ dirty = editor.value !== latest;
         backgroundSavePromise = task;
         task.finally(function () {
             if (backgroundSavePromise === task) backgroundSavePromise = null;
-            if (backendAtStart === currentBackend && realtimeSave.checked &&
+            if (realtimeSave.checked &&
                 hasPendingLocalChanges() && !busy && !autoRetry.active && !anyModalOpen()) {
-scheduleRealtimeSave();
+                scheduleRealtimeSave();
             }
         });
         return task;
@@ -2788,11 +3538,11 @@ scheduleRealtimeSave();
     async function manualSave() {
         if (busy) return;
         if (autoRetry.active) {
-            toast('正在自动重试同步，请稍候');
+toast('正在自动重试同步，请稍候');
             return;
         }
         if (anyModalOpen()) return;
-        if (!editor.value.trim()) {
+        if (!getDocText().trim()) {
             toast('当前没有可保存的内容');
             return;
         }
@@ -2801,7 +3551,7 @@ scheduleRealtimeSave();
             await waitForBackgroundSave();
             if (busy || autoRetry.active) return;
         }
-        if (!editor.value.trim()) {
+        if (!getDocText().trim()) {
             toast('当前没有可保存的内容');
             return;
         }
@@ -2813,18 +3563,17 @@ scheduleRealtimeSave();
         setState('busy', '保存中…');
 
         try {
-            const remote = await pullRemote();
+            const remote = await pullSupabase();
             const remoteText = (remote && typeof remote.text === 'string') ? remote.text : '';
-const remoteTime = (remote && Number(remote.updatedAt)) || 0;
+            const remoteTime = (remote && Number(remote.updatedAt)) || 0;
             const remoteHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
             const remoteHistoryAt = (remote && Number(remote.historyAt)) || remoteTime;
             const remoteManual = !!(remote && remote.manual);
-
-            cloudHasContent = remoteText.trim() !== '';
+cloudHasContent = remoteText.trim() !== '';
             cloudUpdatedAt = cloudHasContent ? remoteTime : 0;
             renderCloudMeta();
 
-            const latest = editor.value;
+            const latest = getDocText();
             if (!latest.trim()) {
                 setState('off', '未保存');
                 toast('当前没有可保存的内容');
@@ -2840,7 +3589,7 @@ const remoteTime = (remote && Number(remote.updatedAt)) || 0;
                 clearLocalDraft();
                 resetSyncFailures();
                 setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 5000);
-toast('内容已是最新，无需重复保存');
+                toast('内容已是最新，无需重复保存');
                 return;
             }
 
@@ -2848,7 +3597,7 @@ toast('内容已是最新，无需重复保存');
             const safeToPush = remoteEmpty || (baseline !== null && remoteText === baseline);
             if (!safeToPush) {
                 pendingCloud = {
-                    text: remoteText,
+text: remoteText,
                     time: remoteTime,
                     history: remoteHistory,
                     historyAt: remoteHistoryAt,
@@ -2859,22 +3608,22 @@ toast('内容已是最新，无需重复保存');
                 return;
             }
 
-            const pushed = await pushRemote(latest, remote);
+            const pushed = await pushSupabase(latest, remote);
             baseline = latest;
-            dirty = editor.value !== latest;
+            dirty = getDocText() !== latest;
             cloudHasContent = true;
             cloudUpdatedAt = (pushed && Number(pushed.updatedAt)) || Date.now();
             readyCloud = null;
             renderCloudMeta();
             setState(dirty ? 'off' : 'ok', dirty ? '待同步' : '已同步');
-updateLocalDraftNow();
+            updateLocalDraftNow();
             resetSyncFailures();
             setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 5000);
             toast('已保存到云端');
         } catch (err) {
             setState('err', '保存失败');
             toast(describeError(err));
-        } finally {
+} finally {
             busy = false;
             setBusy(false);
         }
@@ -2894,7 +3643,7 @@ updateLocalDraftNow();
         p2.textContent = '是否开启自动云同步，由系统持续重试直到拉取成功？自动重试期间可随时停止。';
         body.appendChild(p1);
         body.appendChild(p2);
-openOverlay(retryOverlay);
+        openOverlay(retryOverlay);
         setTimeout(function () {
             if (retryOverlay.classList.contains('open')) {
                 try { $('retryAcceptBtn').focus(); } catch (e) { /* 忽略 */ }
@@ -2903,7 +3652,7 @@ openOverlay(retryOverlay);
     }
 
     function closeRetryPrompt() {
-        closeOverlay(retryOverlay);
+closeOverlay(retryOverlay);
     }
 
     async function runAutoRetryAttempt() {
@@ -2926,7 +3675,7 @@ openOverlay(retryOverlay);
         }
         autoRetryText.textContent = '最近一次失败：' + (lastSyncError || '同步失败') +
             '，将在 ' + Math.round(AUTO_RETRY_DELAY / 1000) + ' 秒后自动重试…';
-autoRetry.timer = setTimeout(runAutoRetryAttempt, AUTO_RETRY_DELAY);
+        autoRetry.timer = setTimeout(runAutoRetryAttempt, AUTO_RETRY_DELAY);
     }
 
     function startAutoRetry() {
@@ -2934,7 +3683,7 @@ autoRetry.timer = setTimeout(runAutoRetryAttempt, AUTO_RETRY_DELAY);
         autoRetry.active = true;
         autoRetry.attempt = 0;
         if (autoRetry.timer) {
-            clearTimeout(autoRetry.timer);
+clearTimeout(autoRetry.timer);
             autoRetry.timer = null;
         }
         resetSyncFailures();
@@ -2958,7 +3707,7 @@ autoRetry.timer = setTimeout(runAutoRetryAttempt, AUTO_RETRY_DELAY);
         if (success) {
             toast(anyModalOpen() ? '自动同步完成，请选择保留哪一份内容' : '自动重试成功，已恢复同步');
         } else if (!silent && wasActive) {
-setState('err', '同步失败');
+            setState('err', '同步失败');
             toast('已停止自动重试');
         }
         scheduleRealtimeSave();
@@ -2967,7 +3716,7 @@ setState('err', '同步失败');
     /* ============================================================
        下拉菜单
        ============================================================ */
-    function openMenu() {
+function openMenu() {
         if (syncMenu.classList.contains('open')) return;
         syncMenu.classList.add('open');
         syncCaret.setAttribute('aria-expanded', 'true');
@@ -2985,7 +3734,7 @@ setState('err', '同步失败');
         syncMenu.classList.remove('open');
         syncCaret.setAttribute('aria-expanded', 'false');
         if (appEl) appEl.classList.remove('menu-open');
-}
+    }
 
     syncCaret.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -2995,7 +3744,7 @@ setState('err', '同步失败');
 
     syncCaret.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault();
+e.preventDefault();
             openMenu();
         }
     });
@@ -3018,14 +3767,14 @@ setState('err', '同步失败');
         if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
 
         const items = [uploadBtn, downloadBtn].filter(function (b) { return !b.disabled; });
-if (!items.length) return;
+        if (!items.length) return;
 
         e.preventDefault();
         const i = items.indexOf(document.activeElement);
         let next;
         if (e.key === 'ArrowDown') next = items[(i + 1 + items.length) % items.length];
         else next = items[(i - 1 + items.length) % items.length];
-        try { next.focus(); } catch (err) { /* 忽略 */ }
+try { next.focus(); } catch (err) { /* 忽略 */ }
     });
 
     uploadBtn.addEventListener('click', function () { doTransfer('upload'); });
@@ -3044,16 +3793,15 @@ if (!items.length) return;
 
     function updateLocalDraftNow() {
         if (draftSaveTimer) {
-clearTimeout(draftSaveTimer);
+            clearTimeout(draftSaveTimer);
             draftSaveTimer = null;
         }
         try {
             if (hasUnsavedContent()) {
                 localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
-                    text: editor.value,
-                    backend: currentBackend,
+                    text: getDocText(),
                     savedAt: Date.now()
-                }));
+}));
             } else {
                 localStorage.removeItem(LOCAL_DRAFT_KEY);
             }
@@ -3077,14 +3825,18 @@ clearTimeout(draftSaveTimer);
     function restoreLocalDraft() {
         let raw = null;
         try { raw = localStorage.getItem(LOCAL_DRAFT_KEY); } catch (e) { return false; }
-if (!raw) return false;
+        if (!raw) return false;
 
         let draft = null;
         try { draft = JSON.parse(raw); } catch (e) { clearLocalDraft(); return false; }
         if (!draft || typeof draft.text !== 'string' || !draft.text.trim()) return false;
-        if (draft.backend && draft.backend !== currentBackend) return false;
+        /* 兼容旧版 Supabase 草稿；其他来源的旧草稿直接丢弃，避免误灌入当前存储 */
+        if (draft.backend && draft.backend !== 'supabase') {
+clearLocalDraft();
+            return false;
+        }
 
-        editor.value = draft.text;
+        setDocText(draft.text);
         editor.scrollTop = 0;
         baseline = null;
         dirty = true;
@@ -3095,116 +3847,13 @@ if (!raw) return false;
         return true;
     }
 
-    /* ============================================================
-       传输方式切换：Supabase（默认） / JSONBin
-       切换前检查未保存内容；确认后清空文本框，由用户点击云同步拉取
-       ============================================================ */
+    /* 判断当前是否存在尚未保存到云端的内容 */
     function hasUnsavedContent() {
-        const v = editor.value;
+        const v = getDocText();
         if (!v.trim()) return false;
         if (dirty) return true;
         return baseline === null || v !== baseline;
     }
-
-    function showSwitchConfirm(next) {
-pendingSwitch = next;
-        backendSelect.value = currentBackend;
-
-        $('switchSub').textContent = '当前文本框中有尚未保存的内容';
-        const body = $('switchBody');
-        body.textContent = '';
-        const p1 = document.createElement('p');
-        const strong = document.createElement('strong');
-        strong.textContent = '切换到 ' + BACKEND_LABELS[next] + ' 后会清空文本框';
-        p1.appendChild(strong);
-        p1.appendChild(document.createTextNode('，当前未保存的内容将丢失。'));
-        const p2 = document.createElement('p');
-        p2.textContent = '切换完成后，请点击「云同步」拉取新数据源的最新内容。';
-        body.appendChild(p1);
-        body.appendChild(p2);
-
-        closeMenu();
-        openOverlay(switchOverlay);
-    }
-
-    function cancelSwitchConfirm() {
-        pendingSwitch = null;
-        backendSelect.value = currentBackend;
-        closeOverlay(switchOverlay);
-    }
-
-    function applyBackendSwitch(next) {
-        currentBackend = next;
-        backendSelect.value = next;
-        closeMenu();
-        cancelReady();
-if (realtimeTimer) {
-            clearTimeout(realtimeTimer);
-            realtimeTimer = null;
-        }
-
-        /* 不同数据源内容互不相通：清空文本框与会话内同步状态，避免误覆盖 */
-        editor.value = '';
-        editor.scrollTop = 0;
-        baseline = null;
-        dirty = false;
-        cloudUpdatedAt = 0;
-        cloudHasContent = null;
-        pendingCloud = null;
-        undoSnapshot = null;
-        clearLocalDraft();
-        resetSyncFailures();
-        setSaveStatus('idle', '');
-
-        if (conflictOverlay.classList.contains('open')) closeConflict();
-
-        refreshMetaNow();
-        setState('off', '未同步');
-        toast('已切换到 ' + BACKEND_LABELS[currentBackend] + '，文本框已清空，请点击云同步拉取数据');
-        startReady({ autoApply: false });
-    }
-
-    async function requestBackendSwitch(next) {
-        const seq = ++switchReqSeq;
-        if (next !== BACKEND_SUPABASE && next !== BACKEND_JSONBIN) {
-            backendSelect.value = currentBackend;
-            return;
-        }
-        if (next === currentBackend) return;
-if (busy || autoRetry.active) {
-            backendSelect.value = currentBackend;
-            return;
-        }
-
-        /* 若后台保存正在进行：等它结束再判断“未保存内容”，避免竞态 */
-        if (backgroundSavePromise) {
-            await waitForBackgroundSave();
-            if (seq !== switchReqSeq) return;
-            if (busy || autoRetry.active) {
-                backendSelect.value = currentBackend;
-                return;
-            }
-            if (next === currentBackend) return;
-        }
-
-        if (hasUnsavedContent()) {
-            showSwitchConfirm(next);
-            return;
-        }
-        applyBackendSwitch(next);
-    }
-
-    backendSelect.addEventListener('change', function () {
-        requestBackendSwitch(backendSelect.value);
-    });
-
-    $('switchCancelBtn').addEventListener('click', cancelSwitchConfirm);
-    $('switchConfirmBtn').addEventListener('click', function () {
-        const next = pendingSwitch;
-        pendingSwitch = null;
-        closeOverlay(switchOverlay);
-        if (next) applyBackendSwitch(next);
-});
 
     /* ============================================================
        冲突弹窗
@@ -3221,7 +3870,7 @@ if (busy || autoRetry.active) {
 
     function setConflictBusy(on) {
         $('conflictCancel').disabled = on;
-        $('useCloudBtn').disabled = on;
+$('useCloudBtn').disabled = on;
         $('useLocalBtn').disabled = on;
         $('useLocalBtn').textContent = on ? '上传中…' : '用本地覆盖云端';
     }
@@ -3234,7 +3883,7 @@ if (busy || autoRetry.active) {
 
         /* 超大文本不做 O(N*M) 动态规划，退化为前缀/后缀一致 + 中段整块差异 */
         if (n * m > 1200000) {
-return a.map(function (text) { return { type: 'del', text: text }; })
+            return a.map(function (text) { return { type: 'del', text: text }; })
                 .concat(b.map(function (text) { return { type: 'ins', text: text }; }));
         }
 
@@ -3245,7 +3894,7 @@ return a.map(function (text) { return { type: 'del', text: text }; })
             for (let j = m - 1; j >= 0; j--) {
                 row[j] = a[i] === b[j]
                     ? next[j + 1] + 1
-                    : Math.max(next[j], row[j + 1]);
+: Math.max(next[j], row[j + 1]);
             }
         }
 
@@ -3261,7 +3910,7 @@ return a.map(function (text) { return { type: 'del', text: text }; })
             } else {
                 ops.push({ type: 'ins', text: b[j] });
                 j++;
-}
+            }
         }
         while (i < n) ops.push({ type: 'del', text: a[i++] });
         while (j < m) ops.push({ type: 'ins', text: b[j++] });
@@ -3275,7 +3924,7 @@ return a.map(function (text) { return { type: 'del', text: text }; })
         let start = 0;
         while (start < a.length && start < b.length && a[start] === b[start]) start++;
         let endA = a.length, endB = b.length;
-        while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
+while (endA > start && endB > start && a[endA - 1] === b[endB - 1]) {
             endA--; endB--;
         }
 
@@ -3291,7 +3940,7 @@ return a.map(function (text) { return { type: 'del', text: text }; })
 
         const ops = computeLineOps(a.slice(start, endA), b.slice(start, endB));
         let pendingDel = [], pendingIns = [];
-let changes = 0, added = 0, removed = 0;
+        let changes = 0, added = 0, removed = 0;
 
         function flushChange() {
             if (!pendingDel.length && !pendingIns.length) return;
@@ -3302,7 +3951,7 @@ let changes = 0, added = 0, removed = 0;
                 rows.push({
                     equal: false,
                     left: l !== undefined ? { no: leftNo++, text: l } : null,
-                    right: r !== undefined ? { no: rightNo++, text: r } : null
+right: r !== undefined ? { no: rightNo++, text: r } : null
                 });
             }
             pendingDel = [];
@@ -3318,7 +3967,7 @@ let changes = 0, added = 0, removed = 0;
                     right: { no: rightNo++, text: op.text }
                 });
             } else if (op.type === 'del') {
-pendingDel.push(op.text);
+                pendingDel.push(op.text);
                 removed++;
             } else {
                 pendingIns.push(op.text);
@@ -3334,7 +3983,7 @@ pendingDel.push(op.text);
                 left: { no: leftNo++, text: a[endA + k] },
                 right: { no: rightNo++, text: b[endB + k] }
             });
-        }
+}
         return { rows: rows, stats: { changes: changes, added: added, removed: removed } };
     }
 
@@ -3349,7 +3998,7 @@ pendingDel.push(op.text);
         }
         const cell = row[side];
         const no = document.createElement('span');
-no.className = 'diff-no';
+        no.className = 'diff-no';
         no.textContent = cell ? String(cell.no) : '';
         const sign = document.createElement('span');
         sign.className = 'diff-sign';
@@ -3359,7 +4008,7 @@ no.className = 'diff-no';
         text.textContent = cell ? cell.text : '';
         el.appendChild(no);
         el.appendChild(sign);
-        el.appendChild(text);
+el.appendChild(text);
         return el;
     }
 
@@ -3377,7 +4026,7 @@ no.className = 'diff-no';
         localEl.textContent = '';
         const fragL = document.createDocumentFragment();
         const fragR = document.createDocumentFragment();
-let hiddenEqual = 0;
+        let hiddenEqual = 0;
 
         function flushHidden() {
             if (hiddenEqual <= 0) return;
@@ -3390,7 +4039,7 @@ let hiddenEqual = 0;
         conflictDiffRows.forEach(function (row) {
             if (conflictDiffMode === 'diff' && row.equal) {
                 hiddenEqual++;
-                return;
+return;
             }
             if (conflictDiffMode === 'diff') flushHidden();
             fragL.appendChild(createDiffRow('left', row));
@@ -3407,7 +4056,7 @@ let hiddenEqual = 0;
 
         const allBtn = $('diffAllBtn');
         const onlyBtn = $('diffOnlyBtn');
-const isAll = conflictDiffMode === 'all';
+        const isAll = conflictDiffMode === 'all';
         allBtn.classList.toggle('active', isAll);
         allBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
         onlyBtn.classList.toggle('active', !isAll);
@@ -3417,7 +4066,7 @@ const isAll = conflictDiffMode === 'all';
     $('diffAllBtn').addEventListener('click', function () {
         if (conflictDiffMode === 'all') return;
         conflictDiffMode = 'all';
-        renderConflictDiff();
+renderConflictDiff();
     });
     $('diffOnlyBtn').addEventListener('click', function () {
         if (conflictDiffMode === 'diff') return;
@@ -3434,7 +4083,7 @@ const isAll = conflictDiffMode === 'all';
     }
     $('cloudPreview').addEventListener('scroll', function () {
         syncDiffScroll(this, $('localPreview'));
-});
+    });
     $('localPreview').addEventListener('scroll', function () {
         syncDiffScroll(this, $('cloudPreview'));
     });
@@ -3445,8 +4094,7 @@ const isAll = conflictDiffMode === 'all';
         const useCloudBtn = $('useCloudBtn');
         const useLocalBtn = $('useLocalBtn');
         const subEl = $('conflictSub');
-
-        if (intent === 'download') {
+if (intent === 'download') {
             subEl.textContent = '下载前核对发现云端与本地内容不同。选择「用云端覆盖本地」将按你的意图下载，另一份会被覆盖。';
             useCloudBtn.classList.add('primary');
             useLocalBtn.classList.remove('primary');
@@ -3457,7 +4105,7 @@ const isAll = conflictDiffMode === 'all';
         } else if (intent === 'save') {
             subEl.textContent = '保存前核对发现云端与本地内容不同。选择「用本地覆盖云端」将保存当前文本框，云端旧版本会保留在历史记录中。';
             useLocalBtn.classList.add('primary');
-useCloudBtn.classList.remove('primary');
+            useCloudBtn.classList.remove('primary');
         } else {
             subEl.textContent = '云端和本地都有内容，且互不相同。请选择保留哪一份，另一份会被覆盖。';
             useLocalBtn.classList.add('primary');
@@ -3467,7 +4115,7 @@ useCloudBtn.classList.remove('primary');
         $('cloudTime').textContent = ts
             ? '云端更新于 ' + fmtTime(ts) + '（' + fmtRelative(ts) + '）'
             : '';
-        const diff = buildLineDiff(cloudText, localText);
+const diff = buildLineDiff(cloudText, localText);
         conflictDiffRows = diff.rows;
         conflictDiffStats = diff.stats;
         conflictDiffMode = 'all';
@@ -3479,7 +4127,7 @@ useCloudBtn.classList.remove('primary');
             : '内容存在细微差异';
         renderConflictDiff();
         hideConflictError();
-setConflictBusy(false);
+        setConflictBusy(false);
 
         openOverlay(conflictOverlay);
         if (intent === 'save') {
@@ -3491,7 +4139,7 @@ setConflictBusy(false);
         }
 
         /* 弹窗停留期间每秒刷新相对时间，保持“多久之前”准确 */
-        clearInterval(conflictTimer);
+clearInterval(conflictTimer);
         if (ts) {
             conflictTimer = setInterval(function () {
                 $('cloudTime').textContent =
@@ -3513,7 +4161,7 @@ setConflictBusy(false);
         pendingCloud = null;
         closeConflict();
         setState('off', '未同步');
-});
+    });
 
     $('useCloudBtn').addEventListener('click', function () {
         if (!pendingCloud) { closeConflict(); return; }
@@ -3525,7 +4173,7 @@ setConflictBusy(false);
     });
 
     $('useLocalBtn').addEventListener('click', async function () {
-        if (!pendingCloud) { closeConflict(); return; }
+if (!pendingCloud) { closeConflict(); return; }
         const baseRemote = {
             text: pendingCloud.text,
             updatedAt: pendingCloud.time,
@@ -3534,7 +4182,7 @@ setConflictBusy(false);
             manual: !!pendingCloud.manual
         };
 
-        const local = editor.value;
+        const local = getDocText();
         const capErr = await capacityError(local, baseRemote);
         if (capErr) {
             showConflictError(describeError(capErr));
@@ -3545,17 +4193,17 @@ setConflictBusy(false);
         setBusy(true, '上传中…');
         setConflictBusy(true);
         hideConflictError();
-setState('busy', '上传中…');
+        setState('busy', '上传中…');
 
         try {
-            const pushed = await pushRemote(local, baseRemote);
+            const pushed = await pushSupabase(local, baseRemote);
             pendingCloud = null;
             closeConflict();
             markSynced(local, pushed && pushed.updatedAt);
             resetSyncFailures();
             setSaveStatus('saved', '已保存 ' + fmtClock(Date.now()), 5000);
             toast('已用本地内容覆盖云端');
-        } catch (err) {
+} catch (err) {
             /* 失败不关闭弹窗：用户的选择还在，改完后可直接重试 */
             showConflictError(describeError(err));
             setState('err', '同步失败');
@@ -3573,7 +4221,8 @@ setState('busy', '上传中…');
         const openOverlays = document.querySelectorAll('.overlay.open');
         if (!openOverlays.length) return;
         const overlay = openOverlays[openOverlays.length - 1];
-const candidates = overlay.querySelectorAll(
+
+        const candidates = overlay.querySelectorAll(
             'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
         );
         const items = Array.prototype.filter.call(candidates, function (el) {
@@ -3582,7 +4231,7 @@ const candidates = overlay.querySelectorAll(
         if (!items.length) return;
 
         const first = items[0];
-        const last = items[items.length - 1];
+const last = items[items.length - 1];
         const inside = overlay.contains(document.activeElement);
 
         if (!inside) {
@@ -3601,7 +4250,7 @@ const candidates = overlay.querySelectorAll(
        需要取消请点「取消」或按 Esc */
     conflictOverlay.addEventListener('click', function (e) {
         if (e.target === conflictOverlay) e.stopPropagation();
-});
+    });
 
     /* ============================================================
        历史记录：展示最近 5 个云端版本；可查看、复制或确认后恢复
@@ -3610,26 +4259,37 @@ const candidates = overlay.querySelectorAll(
         $('historyBody').hidden = true;
         const stateEl = $('historyState');
         stateEl.hidden = false;
-        $('historyStateText').textContent = text;
+$('historyStateText').textContent = text;
         $('historyRetryBtn').hidden = !canRetry;
         $('historyCopyBtn').disabled = true;
         $('historyRestoreBtn').disabled = true;
         $('historyRestoreBtn').textContent = '恢复此版本';
         $('historySub').textContent = '最近 5 个云端版本 · 恢复需确认';
+        $('historyContent').hidden = false;
+        $('historyDiff').hidden = true;
+        $('historyDiffControls').hidden = true;
+        $('historyDiffViewBtn').disabled = true;
+        $('historyTextViewBtn').classList.add('active');
+        $('historyTextViewBtn').setAttribute('aria-pressed', 'true');
+        $('historyDiffViewBtn').classList.remove('active');
+        $('historyDiffViewBtn').setAttribute('aria-pressed', 'false');
+        historyViewMode = 'text';
+        historyDiffRows = [];
+        historyDiffMode = 'all';
     }
 
     function updateHistoryRestoreButton() {
         const btn = $('historyRestoreBtn');
         const v = historyVersions[historySelected];
         if (!v) {
-            btn.disabled = true;
+btn.disabled = true;
             btn.textContent = '恢复此版本';
             return;
         }
         if (historySelected === 0) {
             btn.disabled = true;
             btn.textContent = '当前版本';
-} else {
+        } else {
             btn.disabled = false;
             btn.textContent = '恢复此版本';
         }
@@ -3650,11 +4310,11 @@ const candidates = overlay.querySelectorAll(
             top.className = 'history-item-top';
             const badge = document.createElement('span');
             badge.className = 'history-badge';
-            badge.textContent = idx === 0 ? '当前版本' : '历史版本';
+badge.textContent = idx === 0 ? '当前版本' : '历史版本';
             const rel = document.createElement('span');
             rel.className = 'history-rel';
             rel.textContent = v.updatedAt ? fmtRelative(v.updatedAt) : '';
-top.appendChild(badge);
+            top.appendChild(badge);
             top.appendChild(rel);
 
             const time = document.createElement('span');
@@ -3675,6 +4335,109 @@ top.appendChild(badge);
         });
     }
 
+    function renderHistoryDiff() {
+        const leftEl = $('historyDiffLeft');
+const rightEl = $('historyDiffRight');
+        leftEl.textContent = '';
+        rightEl.textContent = '';
+        const fragL = document.createDocumentFragment();
+        const fragR = document.createDocumentFragment();
+        let hiddenEqual = 0;
+
+        function flushHidden() {
+            if (hiddenEqual <= 0) return;
+            const text = '… 相同内容 ' + hiddenEqual + ' 行已隐藏 …';
+            fragL.appendChild(createDiffGapRow(text));
+            fragR.appendChild(createDiffGapRow(text));
+            hiddenEqual = 0;
+        }
+
+        if (!historyDiffRows.length) {
+            fragL.appendChild(createDiffGapRow('没有差异，内容完全一致'));
+            fragR.appendChild(createDiffGapRow('没有差异，内容完全一致'));
+        } else {
+            historyDiffRows.forEach(function (row) {
+                if (historyDiffMode === 'diff' && row.equal) {
+                    hiddenEqual++;
+                    return;
+                }
+                if (historyDiffMode === 'diff') flushHidden();
+                fragL.appendChild(createDiffRow('left', row));
+fragR.appendChild(createDiffRow('right', row));
+            });
+            if (historyDiffMode === 'diff') flushHidden();
+        }
+
+        leftEl.appendChild(fragL);
+        rightEl.appendChild(fragR);
+        leftEl.scrollTop = 0;
+        leftEl.scrollLeft = 0;
+        rightEl.scrollTop = 0;
+        rightEl.scrollLeft = 0;
+
+        const allBtn = $('historyDiffAllBtn');
+        const onlyBtn = $('historyDiffOnlyBtn');
+        const isAll = historyDiffMode === 'all';
+        allBtn.classList.toggle('active', isAll);
+        allBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+        onlyBtn.classList.toggle('active', !isAll);
+        onlyBtn.setAttribute('aria-pressed', isAll ? 'false' : 'true');
+    }
+
+    function renderHistoryDetail() {
+        const v = historyVersions[historySelected];
+        if (!v) return;
+        const isCurrent = historySelected === 0;
+        const current = historyVersions[0] || { text: '', updatedAt: 0 };
+        const vText = v.text || '';
+const currentText = current.text || '';
+
+        $('historyDetailTitle').textContent = isCurrent ? '当前版本详情' : '历史版本详情';
+        const timePart = v.updatedAt ? fmtTime(v.updatedAt) + ' · ' + fmtRelative(v.updatedAt) : '时间未知';
+        $('historyDetailTime').textContent = timePart + ' · ' + vText.length + ' 字符 · ' +
+            countLines(vText) + ' 行 · ' + formatSize(byteLength(vText));
+
+        const showDiff = historyViewMode === 'diff' && !isCurrent;
+        const textBtn = $('historyTextViewBtn');
+        const diffBtn = $('historyDiffViewBtn');
+        diffBtn.disabled = isCurrent;
+        diffBtn.title = isCurrent ? '当前版本无需对比' : '与当前版本逐行对比';
+        textBtn.classList.toggle('active', !showDiff);
+        textBtn.setAttribute('aria-pressed', !showDiff ? 'true' : 'false');
+        diffBtn.classList.toggle('active', showDiff);
+        diffBtn.setAttribute('aria-pressed', showDiff ? 'true' : 'false');
+
+        const contentEl = $('historyContent');
+        contentEl.hidden = showDiff;
+$('historyDiff').hidden = !showDiff;
+        $('historyDiffControls').hidden = !showDiff;
+
+        if (!showDiff) {
+            historyDiffRows = [];
+            contentEl.textContent = vText || '（空内容）';
+            contentEl.scrollTop = 0;
+            $('historyCopyBtn').disabled = false;
+            updateHistoryRestoreButton();
+            return;
+        }
+
+        const diff = buildLineDiff(vText, currentText);
+        historyDiffRows = diff.rows;
+        $('historyDiffLeftStat').textContent = vText.length + ' 字符 · ' + countLines(vText) + ' 行';
+        $('historyDiffRightStat').textContent = currentText.length + ' 字符 · ' + countLines(currentText) + ' 行';
+        if (diff.stats.changes) {
+            $('historyDiffSummary').textContent = '差异 ' + diff.stats.changes + ' 处 · 当前版本 +' +
+                diff.stats.added + ' 行 / 所选版本 -' + diff.stats.removed + ' 行';
+        } else if (vText === currentText) {
+            $('historyDiffSummary').textContent = '与当前版本内容完全一致';
+        } else {
+$('historyDiffSummary').textContent = '内容存在细微差异';
+        }
+        renderHistoryDiff();
+        $('historyCopyBtn').disabled = false;
+        updateHistoryRestoreButton();
+    }
+
     function selectHistoryVersion(idx) {
         if (!historyVersions[idx]) return;
         historySelected = idx;
@@ -3682,21 +4445,49 @@ top.appendChild(badge);
         const buttons = $('historyList').querySelectorAll('.history-item');
         for (let i = 0; i < buttons.length; i++) {
             const on = i === idx;
-buttons[i].classList.toggle('active', on);
+            buttons[i].classList.toggle('active', on);
             buttons[i].setAttribute('aria-selected', on ? 'true' : 'false');
         }
 
-        const v = historyVersions[idx];
-        $('historyDetailTitle').textContent = idx === 0 ? '当前版本详情' : '历史版本详情';
-        const timePart = v.updatedAt ? fmtTime(v.updatedAt) + ' · ' + fmtRelative(v.updatedAt) : '时间未知';
-        $('historyDetailTime').textContent = timePart + ' · ' + v.text.length + ' 字符 · ' +
-            countLines(v.text) + ' 行 · ' + formatSize(byteLength(v.text));
-        const contentEl = $('historyContent');
-        contentEl.textContent = v.text || '（空内容）';
-        contentEl.scrollTop = 0;
-        $('historyCopyBtn').disabled = false;
-        updateHistoryRestoreButton();
+        renderHistoryDetail();
     }
+
+    function syncHistoryDiffScroll(src, dst) {
+        if (historyDiffScrollSync) return;
+        historyDiffScrollSync = true;
+        dst.scrollTop = src.scrollTop;
+        dst.scrollLeft = src.scrollLeft;
+        requestAnimationFrame(function () { historyDiffScrollSync = false; });
+    }
+
+    $('historyDiffLeft').addEventListener('scroll', function () {
+syncHistoryDiffScroll(this, $('historyDiffRight'));
+    });
+    $('historyDiffRight').addEventListener('scroll', function () {
+        syncHistoryDiffScroll(this, $('historyDiffLeft'));
+    });
+    $('historyTextViewBtn').addEventListener('click', function () {
+        if (historyViewMode === 'text') return;
+        historyViewMode = 'text';
+        renderHistoryDetail();
+    });
+    $('historyDiffViewBtn').addEventListener('click', function () {
+        if (historySelected === 0) return;
+        if (historyViewMode === 'diff') return;
+        historyViewMode = 'diff';
+        historyDiffMode = 'all';
+        renderHistoryDetail();
+    });
+    $('historyDiffAllBtn').addEventListener('click', function () {
+        if (historyDiffMode === 'all') return;
+        historyDiffMode = 'all';
+        renderHistoryDiff();
+    });
+    $('historyDiffOnlyBtn').addEventListener('click', function () {
+        if (historyDiffMode === 'diff') return;
+        historyDiffMode = 'diff';
+        renderHistoryDiff();
+});
 
     async function loadHistory() {
         const seq = ++historyReqSeq;
@@ -3705,9 +4496,10 @@ buttons[i].classList.toggle('active', on);
         showHistoryState('正在读取云端历史版本…', false);
 
         try {
-            const remote = await pullRemote();
+            const remote = await pullSupabase();
             if (seq !== historyReqSeq || !historyOverlay.classList.contains('open')) return;
-const versions = (remote && Array.isArray(remote.history))
+
+            const versions = (remote && Array.isArray(remote.history))
                 ? remote.history.slice(0, HISTORY_LIMIT)
                 : [];
             if (!versions.length) {
@@ -3725,7 +4517,7 @@ const versions = (remote && Array.isArray(remote.history))
             $('historyBody').hidden = false;
             $('historyState').hidden = true;
             $('historySub').textContent = '云端最近保留 ' + versions.length + ' 个版本 · 恢复需确认';
-            renderHistoryList();
+renderHistoryList();
             selectHistoryVersion(0);
         } catch (err) {
             if (seq !== historyReqSeq) return;
@@ -3736,7 +4528,7 @@ const versions = (remote && Array.isArray(remote.history))
     async function openHistory() {
         if (busy) {
             toast('正在同步中，请稍候');
-return;
+            return;
         }
         if (autoRetry.active) {
             toast('请先停止自动重试，再查看历史记录');
@@ -3755,9 +4547,12 @@ return;
         restoreReqSeq++;
         historyVersions = [];
         historySelected = 0;
+        historyViewMode = 'text';
+        historyDiffMode = 'all';
+        historyDiffRows = [];
         pendingRestore = null;
         closeOverlay(historyOverlay);
-    }
+}
 
     /* ---------- 恢复历史版本（二次确认 + 覆盖前先核对云端） ---------- */
     function openRestoreConfirm() {
@@ -3768,7 +4563,7 @@ return;
         $('restoreSub').textContent = '将用所选版本替换云端当前内容和文本框';
         const body = $('restoreBody');
         body.textContent = '';
-const p1 = document.createElement('p');
+        const p1 = document.createElement('p');
         p1.textContent = '所选版本：' + (v.updatedAt ? fmtTime(v.updatedAt) : '时间未知') +
             ' · ' + v.text.length + ' 字符';
         body.appendChild(p1);
@@ -3782,7 +4577,7 @@ const p1 = document.createElement('p');
             const keep = document.createElement('strong');
             keep.textContent = '恢复前云端当前版本会保留在历史记录中。';
             p2.appendChild(keep);
-        }
+}
         body.appendChild(p2);
 
         if (hasUnsavedContent()) {
@@ -3796,7 +4591,7 @@ const p1 = document.createElement('p');
         setTimeout(function () {
             if (restoreOverlay.classList.contains('open')) {
                 try { $('restoreCancelBtn').focus(); } catch (e) { /* 忽略 */ }
-}
+            }
         }, 0);
     }
 
@@ -3813,20 +4608,20 @@ const p1 = document.createElement('p');
     }
 
     async function performHistoryRestore(target, seq) {
-        closeMenu();
+closeMenu();
         cancelReady();
         busy = true;
         setBusy(true, '恢复中…');
         setState('busy', '恢复中…');
 
         try {
-            const remote = await pullRemote();
+            const remote = await pullSupabase();
             if (seq !== restoreReqSeq) return;
 
             const remoteText = (remote && typeof remote.text === 'string') ? remote.text : '';
             const remoteTime = (remote && Number(remote.updatedAt)) || 0;
             const remoteHistory = (remote && Array.isArray(remote.history)) ? remote.history : [];
-const remoteHistoryAt = (remote && Number(remote.historyAt)) || remoteTime;
+            const remoteHistoryAt = (remote && Number(remote.historyAt)) || remoteTime;
             const text = target.text;
 
             if (remoteText !== text) {
@@ -3838,21 +4633,21 @@ const remoteHistoryAt = (remote && Number(remote.historyAt)) || remoteTime;
                     manual: !!(remote && remote.manual)
                 };
                 const capErr = await capacityError(text, baseRemote);
-                if (capErr) {
+if (capErr) {
                     setState('err', '恢复失败');
                     toast(describeError(capErr));
                     return;
                 }
-                const pushed = await pushRemote(text, baseRemote);
+                const pushed = await pushSupabase(text, baseRemote);
                 if (seq !== restoreReqSeq) return;
                 cloudUpdatedAt = (pushed && Number(pushed.updatedAt)) || Date.now();
                 cloudHasContent = text.trim() !== '';
             } else {
                 cloudUpdatedAt = remoteText.trim() !== '' ? remoteTime : 0;
-cloudHasContent = remoteText.trim() !== '';
+                cloudHasContent = remoteText.trim() !== '';
             }
 
-            editor.value = text;
+            setDocText(text);
             editor.scrollTop = 0;
             baseline = text;
             dirty = false;
@@ -3864,7 +4659,7 @@ cloudHasContent = remoteText.trim() !== '';
             setState('ok', '已同步');
             resetSyncFailures();
             setSaveStatus('saved', '已恢复 ' + fmtClock(Date.now()), 5000);
-            toast(remoteText === text ? '该版本已是云端当前内容' : '已恢复所选历史版本');
+toast(remoteText === text ? '该版本已是云端当前内容' : '已恢复所选历史版本');
         } catch (err) {
             setState('err', '恢复失败');
             toast(describeError(err));
@@ -3878,7 +4673,7 @@ cloudHasContent = remoteText.trim() !== '';
     $('restoreCancelBtn').addEventListener('click', cancelRestoreConfirm);
     $('restoreOverlay').addEventListener('click', function (e) {
         if (e.target === restoreOverlay) cancelRestoreConfirm();
-});
+    });
     $('restoreConfirmBtn').addEventListener('click', function () {
         if (!pendingRestore || busy) {
             if (!pendingRestore) cancelRestoreConfirm();
@@ -3892,8 +4687,7 @@ cloudHasContent = remoteText.trim() !== '';
         const seq = restoreReqSeq;
         performHistoryRestore(target, seq);
     });
-
-    function legacyCopyText(text) {
+function legacyCopyText(text) {
         try {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -3912,7 +4706,7 @@ cloudHasContent = remoteText.trim() !== '';
     }
 
     function copyPlainText(text) {
-if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
             return navigator.clipboard.writeText(text).then(function () {
                 return true;
             }, function () {
@@ -3924,7 +4718,7 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
 
     $('historyBtn').addEventListener('click', openHistory);
     $('historyCloseBtn').addEventListener('click', closeHistory);
-    $('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
+$('historyRetryBtn').addEventListener('click', function () { loadHistory(); });
     $('historyCopyBtn').addEventListener('click', function () {
         const v = historyVersions[historySelected];
         if (!v) return;
@@ -3936,7 +4730,7 @@ if (navigator.clipboard && navigator.clipboard.writeText) {
         if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
         if (!historyVersions.length) return;
         e.preventDefault();
-const dir = e.key === 'ArrowDown' ? 1 : -1;
+        const dir = e.key === 'ArrowDown' ? 1 : -1;
         const next = (historySelected + dir + historyVersions.length) % historyVersions.length;
         selectHistoryVersion(next);
         const btn = $('historyList').querySelector('.history-item[data-index="' + next + '"]');
@@ -3944,7 +4738,7 @@ const dir = e.key === 'ArrowDown' ? 1 : -1;
     });
     historyOverlay.addEventListener('click', function (e) {
         if (e.target === historyOverlay) closeHistory();
-    });
+});
 
     /* ---------- 关于（低干扰小弹窗） ---------- */
     function openAbout() {
@@ -3962,7 +4756,7 @@ const dir = e.key === 'ArrowDown' ? 1 : -1;
 
     $('retryCancelBtn').addEventListener('click', function () {
         closeRetryPrompt();
-});
+    });
     $('retryAcceptBtn').addEventListener('click', function () {
         closeOverlay(retryOverlay);
         startAutoRetry();
@@ -3975,6 +4769,14 @@ const dir = e.key === 'ArrowDown' ? 1 : -1;
        事件绑定
        ============================================================ */
     editor.addEventListener('input', function () {
+        if (viewMode === 'section' && sectionRange) {
+/* 章节视图：把编辑后的章节内容写回完整纯文本的对应范围 */
+            const nextSection = editor.value;
+            fullText = fullText.slice(0, sectionRange.start) + nextSection + fullText.slice(sectionRange.end);
+            sectionRange.end = sectionRange.start + nextSection.length;
+        } else {
+            fullText = editor.value;
+        }
         dirty = true;
         /* 继续编辑后，上一次覆盖的撤销点即失效，避免把新输入一起撤掉 */
         if (undoSnapshot) {
@@ -3986,13 +4788,27 @@ const dir = e.key === 'ArrowDown' ? 1 : -1;
         scheduleLocalDraftSave();
     });
 
+    /* 左侧目录与视图切换 */
+    outlineAddRootBtn.addEventListener('click', function () { insertOutlineHeading(false); });
+    outlineAddChildBtn.addEventListener('click', function () { insertOutlineHeading(true); });
+    viewFullBtn.addEventListener('click', function () {
+        if (viewMode !== 'full') showFullView();
+    });
+    viewSectionBtn.addEventListener('click', handleViewSectionClick);
+outlineMobileBtn.addEventListener('click', function () {
+        if (outlinePanel.classList.contains('open')) closeOutlineDrawer();
+        else openOutlineDrawer();
+    });
+    outlineBackdrop.addEventListener('click', closeOutlineDrawer);
+
     syncBtn.addEventListener('click', function () { doSync(); });
 
     realtimeSave.addEventListener('change', function () {
         try {
             localStorage.setItem(REALTIME_PREF_KEY, realtimeSave.checked ? '1' : '0');
         } catch (e) { /* 忽略 */ }
-if (realtimeSave.checked) {
+
+        if (realtimeSave.checked) {
             if (hasPendingLocalChanges()) {
                 scheduleRealtimeSave();
             } else {
@@ -4009,7 +4825,7 @@ if (realtimeSave.checked) {
 
     /* Ctrl / Cmd + Enter 直接同步 */
     editor.addEventListener('keydown', function (e) {
-        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
             doSync();
         }
@@ -4025,7 +4841,7 @@ if (realtimeSave.checked) {
     });
 
     document.addEventListener('keydown', function (e) {
-if (e.key !== 'Escape') return;
+        if (e.key !== 'Escape') return;
 
         /* 菜单优先关闭 */
         if (syncMenu.classList.contains('open')) {
@@ -4043,11 +4859,7 @@ if (e.key !== 'Escape') return;
             return;
         }
         if (historyOverlay.classList.contains('open')) {
-            closeHistory();
-            return;
-        }
-        if (switchOverlay.classList.contains('open')) {
-            cancelSwitchConfirm();
+closeHistory();
             return;
         }
         if (retryOverlay.classList.contains('open')) {
@@ -4058,14 +4870,16 @@ if (e.key !== 'Escape') return;
             pendingCloud = null;
             closeConflict();
             setState('off', '未同步');
+            return;
         }
+        if (outlinePanel.classList.contains('open')) closeOutlineDrawer();
     });
 
     /* 有未同步内容时拦截刷新 / 关闭，避免误触后直接丢失 */
-window.addEventListener('beforeunload', function (e) {
+    window.addEventListener('beforeunload', function (e) {
         updateLocalDraftNow();
-        if (!editor.value.trim()) return;
-        if (editor.value === baseline) return;
+        if (!getDocText().trim()) return;
+        if (getDocText() === baseline) return;
         e.preventDefault();
         e.returnValue = '';
         return '';
@@ -4077,7 +4891,7 @@ window.addEventListener('beforeunload', function (e) {
 
     /* 底栏「云端更新于」相对时间每 30 秒刷新一次，跨分钟及时更新 */
     setInterval(function () {
-        if (cloudUpdatedAt) renderCloudMeta();
+if (cloudUpdatedAt) renderCloudMeta();
     }, 30000);
 
     /* 每 10 秒自动保存一次（仅在有未保存改动时触发，静默进行） */
@@ -4088,10 +4902,9 @@ window.addEventListener('beforeunload', function (e) {
     /* ============================================================
        初始化
        ============================================================ */
-    backendSelect.value = currentBackend;
     try {
         realtimeSave.checked = localStorage.getItem(REALTIME_PREF_KEY) === '1';
-} catch (e) { /* 忽略 */ }
+    } catch (e) { /* 忽略 */ }
     setState('off', '未同步');
     if (!restoreLocalDraft()) refreshMetaNow();
     try {
@@ -4099,34 +4912,28 @@ window.addEventListener('beforeunload', function (e) {
     } catch (e) { /* 忽略 */ }
 
     /* ============================================================
-       云端就绪 / 启动加载
-       autoApply = true（打开页面）：立即拉取当前后端内容；若用户还没
-       有输入，成功后直接把内容填入文本框并设为「已同步」；若用户在
-       拉取期间已开始输入，则不覆盖，仅提示云端有更新。失败时保持
-       空白并提示重试，且不计入连续同步失败次数。
-       autoApply = false（切换数据源后）：沿用原有就绪缓存逻辑，仅
-       缓存云端内容，文本框保持清空，等待用户点击云同步后再拉取。
+       启动加载
+       打开页面立即拉取 Supabase 当前内容；若用户还没有输入，成功后
+       直接把内容填入文本框并设为「已同步」；若用户在拉取期间已开始
+       输入，则不覆盖，仅提示云端有更新。失败时保持空白并提示重试，
+       且不计入连续同步失败次数。
        就绪期间点击云同步会中断就绪请求并重新发起完整同步；若期间
-       发生过正式同步、后台保存、切换或再次加载，则通过请求编号丢弃
-       过期结果。
+       发生过正式同步、后台保存或再次加载，则通过请求编号丢弃过期结果。
        ============================================================ */
-    function startReady(opts) {
-        opts = opts || {};
-        const autoApply = opts.autoApply === true;
+function startReady() {
         cancelReady();
 
         const reqId = readyReqId;
-        const backend = currentBackend;
 
-        setState('busy', autoApply ? '正在读取云端…' : '就绪中…');
+        setState('busy', '正在读取云端…');
 
         readyAbort = (typeof AbortController !== 'undefined')
-? new AbortController()
+            ? new AbortController()
             : null;
 
-        pullRemoteFor(backend, readyAbort ? readyAbort.signal : undefined)
+        pullSupabase(readyAbort ? readyAbort.signal : undefined)
             .then(function (remote) {
-                /* 期间已发生正式同步、后台保存、切换传输方式或再次发起就绪请求 → 丢弃 */
+                /* 期间已发生正式同步、后台保存或再次发起就绪请求 → 丢弃 */
                 if (reqId !== readyReqId) return;
 
                 const cloudText = (remote && typeof remote.text === 'string') ? remote.text : '';
@@ -4138,102 +4945,79 @@ window.addEventListener('beforeunload', function (e) {
                 readyAbort = null;
                 cloudHasContent = cloudText.trim() !== '';
                 cloudUpdatedAt = cloudHasContent ? cloudTime : 0;
-
-                if (autoApply) {
-                    const userHasContent = dirty || editor.value !== '';
-                    if (!userHasContent) {
-/* 用户尚未输入：展示云端最新内容，不弹 Toast，不覆盖任何本地草稿 */
-                        readyCloud = null;
-                        editor.value = cloudText;
-                        editor.scrollTop = 0;
-                        baseline = cloudText;
-                        dirty = false;
-                        undoSnapshot = null;
-                        clearLocalDraft();
-                        setSaveStatus('idle', '');
-                        refreshMetaNow();
-                        setState('ok', '已同步');
-                        resetSyncFailures();
-                        return;
-                    }
-
-                    /* 恢复的本地草稿 / 拉取期间输入的内容与云端一致：直接对齐基线并清除草稿 */
-                    if (cloudText === editor.value) {
-                        readyCloud = null;
-                        baseline = cloudText;
-                        dirty = false;
-                        undoSnapshot = null;
-                        clearLocalDraft();
-                        setSaveStatus('idle', '');
-renderCloudMeta();
-                        setState('ok', '已同步');
-                        resetSyncFailures();
-                        return;
-                    }
-
-                    /* 用户在拉取期间已开始输入 / 恢复了本地草稿：保留用户内容，不自动覆盖 */
-                    readyCloud = {
-                        text: cloudText,
-                        time: cloudTime,
-                        history: cloudHistory,
-                        historyAt: cloudHistoryAt,
-                        manual: cloudManual,
-                        fetchedAt: Date.now(),
-                        backend: backend
-                    };
-                    updateLocalDraftNow();
-                    renderCloudMeta();
-                    setState('off', '待同步');
-                    if (cloudHasContent) {
-                        toast('云端有更新，点击云同步核对');
-                    }
+const userHasContent = dirty || getDocText() !== '';
+                if (!userHasContent) {
+                    /* 用户尚未输入：展示云端最新内容，不弹 Toast，不覆盖任何本地草稿 */
+                    readyCloud = null;
+                    setDocText(cloudText);
+                    editor.scrollTop = 0;
+                    baseline = cloudText;
+                    dirty = false;
+                    undoSnapshot = null;
+                    clearLocalDraft();
+                    setSaveStatus('idle', '');
+                    refreshMetaNow();
+                    setState('ok', '已同步');
+                    resetSyncFailures();
                     return;
                 }
 
+                /* 恢复的本地草稿 / 拉取期间输入的内容与云端一致：直接对齐基线并清除草稿 */
+                if (cloudText === getDocText()) {
+                    readyCloud = null;
+                    baseline = cloudText;
+                    dirty = false;
+                    undoSnapshot = null;
+                    clearLocalDraft();
+                    setSaveStatus('idle', '');
+renderCloudMeta();
+                    setState('ok', '已同步');
+                    resetSyncFailures();
+                    return;
+                }
+
+                /* 用户在拉取期间已开始输入 / 恢复了本地草稿：保留用户内容，不自动覆盖 */
                 readyCloud = {
                     text: cloudText,
                     time: cloudTime,
-history: cloudHistory,
+                    history: cloudHistory,
                     historyAt: cloudHistoryAt,
                     manual: cloudManual,
-                    fetchedAt: Date.now(),
-                    backend: backend
+                    fetchedAt: Date.now()
                 };
+                updateLocalDraftNow();
                 renderCloudMeta();
-                setState('ok', '已就绪');
+                setState('off', '待同步');
+                if (cloudHasContent) {
+                    toast('云端有更新，点击云同步核对');
+                }
             })
             .catch(function (err) {
                 if (reqId !== readyReqId) return;
                 readyAbort = null;
-                /* 被正式同步、后台保存或切换方式主动打断 → 状态由新流程接管，不改变 */
+                /* 被正式同步或后台保存主动打断 → 状态由新流程接管，不改变 */
                 if (err && err.name === 'AbortError') return;
 
                 /* 首次配置类错误直接体现在状态徽标上，便于排查 */
-                if (err && (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
+if (err && (err.sbCode === 'PGRST205' || err.sbCode === '42P01' ||
                     (err.sbMessage && /Could not find the table/i.test(err.sbMessage)))) {
                     setState('err', '数据表未就绪');
-                    if (autoApply) toast('读取失败，点击云同步重试');
+                    toast('读取失败，点击云同步重试');
                     return;
                 }
                 if (err && err.sbCode === '42501') {
                     setState('err', '权限不足');
-if (autoApply) toast('读取失败，点击云同步重试');
-                    return;
-                }
-
-                if (autoApply) {
-                    /* 启动后台拉取失败：不计入连续同步失败次数，等待用户主动点击云同步 */
-                    setState('err', '读取失败');
                     toast('读取失败，点击云同步重试');
                     return;
                 }
 
-                /* 切换数据源后的就绪失败不打扰用户，保持未同步，点击时走完整逻辑 */
-                setState('off', '未同步');
+                /* 启动后台拉取失败：不计入连续同步失败次数，等待用户主动点击云同步 */
+                setState('err', '读取失败');
+                toast('读取失败，点击云同步重试');
             });
     }
 
-    startReady({ autoApply: true });
+    startReady();
 })();
 
 /* ============ 主题切换：与站内其他页面共用 cipher_theme_v2 ============ */
